@@ -193,7 +193,7 @@
             <!--<span class="blueprint-badge">Demostraci&#xF3;n interactiva</span>-->
             
             <h2 class="cta-headline">Experimenta el poder de la orquestaci&#xF3;n de IA</h2>
-            <p class="cta-sub">No se quede solo con nuestra palabra. Explore nuestros dos entornos interactivos en vivo: observe c&#xF3;mo nuestro equipo de IA multiagente resuelve problemas complejos en tiempo real o pruebe la resistencia de su ontolog&#xED;a empresarial en nuestro nuevo Laboratorio de Gobernanza Cin&#xE9;tica.</p>
+            <p class="cta-sub">No se quede solo con nuestra palabra. Explore nuestros tres entornos interactivos en vivo: observe a nuestro equipo multiagente de IA resolver problemas complejos, someta a prueba de estr&#xE9;s su ontolog&#xED;a empresarial en nuestro Laboratorio de Gobernanza Kinetic o audite sus salvaguardas en el Simulador de Vuelo de Riesgos de IA.</p>
             
             <div class="cta-buttons" style="flex-wrap: wrap; gap: 1rem;">
                 <a href="demo.html" class="btn" style="min-width: 260px;">
@@ -201,6 +201,9 @@
                 </a>
                 <a href="stress-test-lab.html" class="btn btn-pulse" style="min-width: 260px; background: var(--badge-bg); color: var(--badge-text);">
                     <i class="fas fa-atom" style="margin-right: 6px;"></i> Iniciar laboratorio de pruebas de estr&#xE9;s cin&#xE9;tico
+                </a>
+                <a href="ai-risk-simulator.html" class="btn-secondary" style="min-width: 260px; padding: 0.75rem 1.5rem;">
+                    <i class="fas fa-shield-halved" style="margin-right: 6px;"></i> Abrir Simulador de Riesgos de IA
                 </a>
             </div>
 
@@ -533,6 +536,16 @@
                         <h4>Recursos y Soporte</h4>
                         <ul>
                                 <li>
+                                    <a href="ai-risk-simulator.html">
+                                        Simulador de Riesgos de IA
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-risk-simulator-guide.html">
+                                        Gu&#xED;a del Simulador de Riesgos de IA
+                                    </a>
+                                </li>
+                                <li>
                                     <a href="stress-test-lab.html">
                                         Laboratorio de pruebas de estr&#xE9;s
                                     </a>
@@ -622,7 +635,7 @@
         /*gsap.from(".cta-block .blueprint-badge", { duration: 1, opacity: 0, y: -20, ease: "power2.out", delay: 1.1 });*/
         gsap.from(".cta-block h2", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.3 });
         gsap.from(".cta-block p", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.5 });
-        gsap.from(".cta-block .btn", { duration: 1, opacity: 0, scale: 0.9, ease: "back.out(1.7)", delay: 1.7 });
+        gsap.from(".cta-block .btn, .cta-block .btn-secondary", { duration: 1, opacity: 0, scale: 0.9, ease: "back.out(1.7)", delay: 1.7 });
     };
 </script>
 

@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta name="robots" content="index, follow" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content='Complete user manual for the v1 AI Risk Mitigation Flight Simulator. Learn how to audit 33 concrete safeguards across 17 domains and 9 instruments, interpret Defense-in-Depth scores, run incident flight tests, and pass PRIMER quality gates.' />
+    <title>AI Risk Mitigation Flight Simulator &#x2014; User Manual &amp; Guide | The Intelligent Enterprise Group</title>
+
+    <style>
+        html { background-color: #3B3A47; }
+    </style>
+    <script>
+        (function () {
+            const key = 'preferredTheme';
+            const stored = localStorage.getItem(key);
+            //const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = stored || 'dark'/*(systemDark ? 'dark' : 'light')*/;
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            } else {
+                document.documentElement.classList.remove('dark-mode');
+            }
+        })();
+    </script>
+
+
+        <link rel="alternate" hreflang="en" href="https://theintelligententerprisegroup.com/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="fr" href="https://theintelligententerprisegroup.com/fr/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="de" href="https://theintelligententerprisegroup.com/de/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="es" href="https://theintelligententerprisegroup.com/es/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="pt" href="https://theintelligententerprisegroup.com/pt/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="zh" href="https://theintelligententerprisegroup.com/zh/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="ja" href="https://theintelligententerprisegroup.com/ja/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="ar" href="https://theintelligententerprisegroup.com/ar/ai-risk-simulator-guide.html" />
+
+
+    <link rel="alternate" hreflang="x-default" href="https://theintelligententerprisegroup.com/ai-risk-simulator-guide.html" />
+
+    <link rel="canonical" href="https://theintelligententerprisegroup.com/ai-risk-simulator-guide.html" />
+
+
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/css/all.min.css" />
+
+    <script src="/js/lang-switcher.js" defer></script>
+
+    <script>
+        (function () {
+            if (localStorage.getItem('currentLang')) return;
+            const supported = [
+                     { code: "en" } ,
+                     { code: "fr" } ,
+                     { code: "de" } ,
+                     { code: "es" } ,
+                     { code: "pt" } ,
+                     { code: "zh" } ,
+                     { code: "ja" } ,
+                     { code: "ar" } 
+            ];
+            const defaultLang = "en";
+            const navLangs = navigator.languages || [navigator.language || navigator.userLanguage];
+            let detected = null;
+            for (const nav of navLangs) {
+                const code = nav.toLowerCase().split('-')[0];
+                if (supported.find(s => s.code.toLowerCase() === code)) {
+                    detected = code;
+                    break;
+                }
+            }
+            const lang = detected || defaultLang;
+            localStorage.setItem('currentLang', lang);
+            document.documentElement.lang = lang;
+        })();
+    </script>
+
+    <!-- Organization structured data (JSON-LD) -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "The Intelligent Enterprise Group",
+          "url": "https://theintelligententerprisegroup.com/",
+          "logo": "https://theintelligententerprisegroup.com/images/tieg-logo.png",
+          "sameAs": []
+        }
+    </script>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+    
+    <link rel="stylesheet" href="/css/ai-risk-simulator-guide.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AI Risk Mitigation Flight Simulator (v1) \u2014 Official User Manual \u0026 Operational Guide","description":"Comprehensive practitioner guide covering the MIT two-axis AI Risk Mitigation Taxonomy, Defense-in-Depth scoring formula, 5 incident stress-tests, the 8-item PRIMER BS-Detector, and Mermaid/Markdown exports.","url":"https://theintelligententerprisegroup.com/ai-risk-simulator-guide.html","inLanguage":"en","publisher":{"@type":"Organization","name":"The Intelligent Enterprise Group","url":"https://theintelligententerprisegroup.com/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the simulator send my company\u0027s data to any server?","acceptedAnswer":{"@type":"Answer","text":"No. 100% of logic runs locally inside your browser in JavaScript. Neither The Intelligent Enterprise Group nor any third party receives your selections, PRIMER text, or exported files."}},{"@type":"Question","name":"Why did my session reset when I refreshed the browser?","acceptedAnswer":{"@type":"Answer","text":"To protect privacy on shared or enterprise machines, sessions stay strictly in memory. Always click Save Session (.json) before refreshing or closing the tab."}},{"@type":"Question","name":"Why didn\u0027t an enabled control intercept a specific Incident phase?","acceptedAnswer":{"@type":"Answer","text":"Each incident phase checks for safeguards specifically designed to block that attack stage (see Appendix B). For example, RLHF improves model alignment but cannot stop an unauthorized bulk database write\u2014only a HITL Approval Gate \u0026 Kill-Switch stops Phase 3 of Attack 2."}},{"@type":"Question","name":"Can a colleague open my saved session file in another language?","acceptedAnswer":{"@type":"Answer","text":"Yes. Exported JSON files store language-neutral internal IDs, so an English session opens seamlessly inside the German, French, Spanish, Portuguese, Chinese, Japanese, or Arabic simulator."}},{"@type":"Question","name":"Why does the Mindmap pan horizontally on mobile phones?","acceptedAnswer":{"@type":"Answer","text":"Forcing up to 33 radial nodes into a 390px phone screen would make labels unreadable. Below 860px, the Mindmap preserves crisp legibility with horizontal touch scrolling while the Lifecycle and PRIMER diagrams stack vertically."}},{"@type":"Question","name":"Why can I save a PRIMER spec even when it fails a gate?","acceptedAnswer":{"@type":"Answer","text":"Saving failing entries (tagged NEEDS REWRITE) lets auditors document existing vague claims alongside their rewritten passing specifications inside the exported Markdown report."}}]}</script>
+
+
+</head>
+<body>
+    <header x-data="{ open: false }">
+        <div class="container header-top">
+            <div class="logo"></div>
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-checkbox" aria-label="Select theme"/>
+                    <span class="slider round"></span>
+                </label>
+                <span id="theme-label">Light Mode</span>
+                <span class="lang-switcher">
+                    <label for="lang-select" class="lang-label">🌐 Language:</label>
+
+                    <!-- Language switcher -->
+                    <select id="lang-select" class="lang-select">
+                        <option value="en" data-path="/">English</option>
+                        <option value="fr" data-path="/fr/">Fran&#xE7;ais</option>
+                        <option value="de" data-path="/de/">Deutsch</option>
+                        <option value="es" data-path="/es/">Espa&#xF1;ol</option>
+                        <option value="pt" data-path="/pt/">Portugu&#xEA;s</option>
+                        <option value="zh" data-path="/zh/">&#x4E2D;&#x6587;</option>
+                        <option value="ja" data-path="/ja/">&#x65E5;&#x672C;&#x8A9E;</option>
+                        <option value="ar" data-path="/ar/">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option>
+                    </select>
+
+                </span>
+            </div>
+        </div>
+        
+        <div class="container header-nav">
+            <button @click="open = !open" class="menu-toggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="var(--nav-link-color)" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+                </svg>
+            </button>
+
+            <nav class="main-nav" :class="{ 'open': open }">
+                <ul>
+                    <li><a href="index.html" class="">Home</a></li>
+                    <li><a href="about.html" class="">About Us</a></li>
+                    <li><a href="services.html" class="">Services &amp; Solutions</a></li>
+                    <li><a href="case-studies.html" class="">Case Studies</a></li>
+                    <li><a href="resources.html" class="">Resources &amp; Insights</a></li>
+                    <li><a href="partners.html" class="">Partners &amp; Alliances</a></li>                    
+                    <li><a href="contact.html" class="">Contact &amp; Consultation</a></li>
+                    <li class="has-submenu"
+                        x-data="{ openSub: false }"
+                        @mouseenter="openSub = true"
+                        @mouseleave="openSub = false">
+                      <button @click="openSub = !openSub"
+                              aria-haspopup="true"
+                              :aria-expanded="openSub.toString()">
+                        Info
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M3 4l3 3 3-3" fill="currentColor"/>
+                        </svg>
+                      </button>
+                      <ul class="submenu" x-show="openSub" @click.outside="openSub = false">
+                        <li><a href="careers.html" class="">Careers</a></li>
+                        <li><a href="faqs.html" class="">FAQs</a></li>
+                        <li><a href="legal.html" class="">Legal &amp; Policies</a></li>
+                      </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+
+<!-- HERO SECTION -->
+<section class="kinetic-lab-hero rfsg-hero">
+    <div class="container">
+        <span class="kinetic-eyebrow-badge">
+            <i class="fas fa-book-open"></i> Official User Manual &#x2022; Free &amp; Ungated
+        </span>
+        <h1>AI Risk Mitigation Flight Simulator &#x2014; User Manual</h1>
+        <p class="kinetic-hero-sub">Everything you need to audit AI safeguards, expose single-lever blind spots, stress-test incident resilience, and build verifiable PRIMER specifications &#x2014; 100% client-side in your browser.</p>
+
+        <div class="cta-buttons rfsg-hero-actions">
+            <a href="ai-risk-simulator.html" class="btn">
+                <i class="fas fa-plane-departure" style="margin-right:6px;"></i> Launch Flight Simulator
+            </a>
+            <a href="/pdfs/AI_Risk_Mitigation_Flight_Simulator_User_Manual_v1.pdf" class="btn rfsg-btn-pdf" target="_blank" rel="noopener">
+                <i class="fas fa-file-pdf" style="margin-right:6px;"></i> Download PDF Manual
+            </a>
+            <a href="ai-audit.html" class="btn-secondary">
+                <i class="fas fa-clipboard-check" style="margin-right:6px;"></i> Take the Free AI Audit
+            </a>
+        </div>
+
+        <div class="rfsg-quick-specs">
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">Controls Catalog</span>
+                    <strong>33 Concrete Safeguards (17 Domains &#xD7; 9 Levers)</strong>
+                </div>
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">Stress-Testing</span>
+                    <strong>5 Presets &#x2022; 7 Blind Spots &#x2022; 5 Incident Scenarios</strong>
+                </div>
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">Privacy Model</span>
+                    <strong>100% Client-Side JS &#x2022; Zero Data Travel</strong>
+                </div>
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">Languages</span>
+                    <strong>EN, FR, DE, ES, PT, ZH, JA, AR (RTL)</strong>
+                </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN GUIDE LAYOUT (STICKY TOC + CONTENT) -->
+<section class="rfsg-body-section">
+    <div class="container rfsg-layout">
+
+        <!-- STICKY SIDEBAR TOC -->
+        <aside class="rfsg-sidebar" aria-label="Guide Contents">
+            <div class="rfsg-toc-card">
+                <div class="rfsg-toc-head">
+                    <i class="fas fa-list-ul"></i> Guide Contents
+                </div>
+                <nav class="rfsg-toc-nav">
+                    <ul>
+                            <li><a href="#why">1. Why This Simulator Exists</a></li>
+                            <li><a href="#anatomy">2. Screen Anatomy (7 Zones)</a></li>
+                            <li><a href="#taxonomy">3. The MIT Taxonomy</a></li>
+                            <li><a href="#tab1">4. Tab 1: Controls &amp; Presets</a></li>
+                            <li><a href="#scoring">5. Scoring &amp; Readiness Math</a></li>
+                            <li><a href="#tab2">6. Tab 2: Radar &amp; Incidents</a></li>
+                            <li><a href="#tab3">7. Tab 3: PRIMER BS-Detector</a></li>
+                            <li><a href="#tab4">8. Tab 4: Mermaid &amp; Exports</a></li>
+                            <li><a href="#walkthroughs">9. End-to-End Walkthroughs</a></li>
+                            <li><a href="#faq">10. FAQ &amp; Attribution</a></li>
+                            <li><a href="#appendix-a">Appendix A: All 33 Safeguards</a></li>
+                            <li><a href="#appendix-b">Appendix B: Incident Matrix</a></li>
+                    </ul>
+                </nav>
+                <div class="rfsg-toc-cta">
+                    <a href="ai-risk-simulator.html" class="btn rfsg-toc-btn">
+                        <i class="fas fa-play"></i> Launch Flight Simulator
+                    </a>
+                    <a href="/pdfs/AI_Risk_Mitigation_Flight_Simulator_User_Manual_v1.pdf" class="btn-secondary rfsg-toc-btn" target="_blank" rel="noopener">
+                        <i class="fas fa-file-pdf"></i> Download PDF Manual
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN ARTICLE CONTENT -->
+        <article class="rfsg-content">
+
+            <!-- ROLE QUICK PATHS -->
+            <div class="rfsg-role-box">
+                <h3><i class="fas fa-compass"></i> Quick Reading Paths by Role</h3>
+                <div class="rfsg-role-grid">
+                        <div class="rfsg-role-card">
+                            <strong>CTOs &amp; AI Architects</strong>
+                            <p>Read Sections 2, 4, 6 &amp; 8 &#x2014; map multi-layer safeguards, stress-test agent failures, and copy Mermaid diagrams into architecture docs.</p>
+                        </div>
+                        <div class="rfsg-role-card">
+                            <strong>CISOs, Risk &amp; Audit Leads</strong>
+                            <p>Read Sections 5, 6, 7 &amp; Walkthrough C &#x2014; verify the 100-point scoring formula, audit the 17&#xD7;9 matrix, and export Markdown audit snapshots.</p>
+                        </div>
+                        <div class="rfsg-role-card">
+                            <strong>Procurement &amp; Legal</strong>
+                            <p>Jump to Section 7 &amp; Walkthrough B &#x2014; paste vendor RFP safety claims into the PRIMER BS-Detector to flag vague or unobservable pledges.</p>
+                        </div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: WHY THIS SIMULATOR EXISTS -->
+            <section id="why" class="rfsg-chapter">
+                <span class="rfsg-kicker">Chapter 1</span>
+                <h2>Why This Simulator Exists &amp; Who Should Use It</h2>
+                <p>Organizations deploying AI rarely lack high-level ethics principles or 70-page academic PDFs. In real engineering and compliance work, teams repeatedly hit two operational walls:</p>
+
+                <div class="rfsg-card-grid-2">
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>Wall 1 &#x2014; Single-Lever Blind Spots</h4>
+                            <p>Teams naturally default to technical controls they can code into the model or API (prompt guardrails, RLHF). Under real failures&#x2014;such as an autonomous agent executing unauthorized database writes or silent model drift months after launch&#x2014;technical filters fail when human approval gates, kill-switches, runtime monitoring, and rehearsed shutdown drills are absent.</p>
+                        </div>
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>Wall 2 &#x2014; Vague &#x27;Safety Washing&#x27; Commitments</h4>
+                            <p>Internal roadmaps and vendor questionnaires rely on phrases like &#x27;improve model security&#x27; or &#x27;ensure AI transparency&#x27;. Because they omit who acts, when they act, what lever is used, and what artifact proves completion, teams cannot audit, replicate, or enforce them.</p>
+                        </div>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-teal">
+                    <h4><i class="fas fa-lock"></i> 100% Client-Side Privacy Architecture</h4>
+                    <p>Risk assessments and control gaps describe sensitive security postures. Every toggle, filter, incident test, PRIMER specification, Mermaid render, and Markdown/JSON export runs strictly inside your browser&#x27;s local JavaScript runtime. Zero data is transmitted to any server, and no account or login is required.</p>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-warn">
+                    <h4><i class="fas fa-triangle-exclamation"></i> Operational Caveat &#x2014; What This Simulator Proves (and Does Not Prove)</h4>
+                    <p>This simulator evaluates safeguard coverage across domains, multi-lever diversity, structural resilience against multi-phase incident chains, and PRIMER specification rigor. Following the limitation stated by the MIT authors, it does not prove real-world empirical effectiveness or ROI inside your production environment&#x2014;your team must still engineer, benchmark, and verify every control locally.</p>
+                </div>
+            </section>
+
+            <!-- SECTION 2: INTERFACE ANATOMY -->
+            <section id="anatomy" class="rfsg-chapter">
+                <span class="rfsg-kicker">Chapter 2</span>
+                <h2>Interface Anatomy &#x2014; What You See on Screen</h2>
+                <p>The v1 Command Deck keeps mission presets, live telemetry, filters, and all four operational workspaces visible together so experts can iterate rapidly without losing context. Every change immediately updates all scores, alerts, matrix cells, and diagrams.</p>
+
+                <!-- Pure HTML/CSS Interactive-Feel Zone Map -->
+                <div class="rfsg-zones-list">
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">1</span>
+                            <div class="rfsg-zone-body">
+                                <strong>3-Step Flight Check Banner</strong>
+                                <p>Top workflow strip with three clickable quick-jump cards (Controls Catalog, Incident Flight Test, BS-Detector &amp; Mermaid) plus the expandable &#x27;Why This Tool Exists&#x27; overview drawer.</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">2</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Live Telemetry Ribbon</strong>
+                                <p>Four real-time counters updated on every click: Active Controls (X / 33), Defense-in-Depth Score (0&#x2013;100%), Exposed Blind Spots (X / 7), and PRIMER Specs Passing.</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">3</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Global Session Actions</strong>
+                                <p>Workspace controls for Export Report (.md), Save Session (.json), Load Session, Reset Mission (restores preset baseline), and Full Screen (press Escape to exit).</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">4</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Mission Presets (Left Top)</strong>
+                                <p>Five ready-to-run enterprise baselines (4 realistic industry stacks with intentional real-world gaps &#x2B; Blank Slate to build from zero).</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">5</span>
+                            <div class="rfsg-zone-body">
+                                <strong>5-Way Filters &amp; Live Stats (Left Bottom)</strong>
+                                <p>Keyword search plus Operating Layer, Intervention Lever, Responsible Actor, and AI Lifecycle Stage filters, [Active Only] / [Clear Filters], and live layer/domain counters.</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">6</span>
+                            <div class="rfsg-zone-body">
+                                <strong>4-Card KPI Strip</strong>
+                                <p>Executive summary displaying Active Mission Profile, Layer Balance (Sys / Org / Eco), Lever Mix (Inf / Gov / Imp &#x2B; fragility alert), and Flight Readiness Status.</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">7</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Stage Tabs &amp; Active Workspace</strong>
+                                <p>Four core workspaces: Tab 1 (Controls Catalog), Tab 2 (Blind-Spot Radar &amp; Incident Sim), Tab 3 (PRIMER Builder), and Tab 4 (Live Mermaid &amp; Export).</p>
+                            </div>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-mobile-screen"></i> Dark/Light themes, all 8 languages (including Arabic Right-to-Left layout), and mobile screens (&lt; 860px) are supported natively&#x2014;Mermaid diagrams automatically switch direction or enable touch panning on phones.</p>
+            </section>
+
+            <!-- SECTION 3: MIT TWO-AXIS TAXONOMY -->
+            <section id="taxonomy" class="rfsg-chapter">
+                <span class="rfsg-kicker">Chapter 3</span>
+                <h2>The Underlying MIT Two-Axis Taxonomy</h2>
+                <p>Derived from the MIT AI Risk Mitigation Repository (2026), the simulator separates what a safeguard aims to improve (17 Domains in 3 Loci) from the lever through which it acts (9 Instruments in 3 Functions), paired with 6 Actors and 7 Lifecycle Stages.</p>
+
+                <h3>Axis 1 &#x2014; Mitigation Domains (What Changes: 17 Domains in 3 Loci)</h3>
+                <div class="table-responsive">
+                    <table class="rfsg-table">
+                        <thead>
+                            <tr>
+                                <th>Operating Layer (Locus)</th>
+                                <th>Scope</th>
+                                <th>Domains (17)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td><strong>AI System (9 Domains)</strong></td>
+                                    <td>Changes the model, data pipeline, runtime behavior, or human-agent interface.</td>
+                                    <td>Interpretability &amp; Transparency &#x2022; Alignment &amp; Value Learning &#x2022; Capability Control &amp; Containment &#x2022; Robustness &amp; Adversarial Resistance &#x2022; Operational Safety &amp; Control &#x2022; Privacy &amp; Data Protection &#x2022; Security &amp; Access Control &#x2022; Content Authenticity &amp; Provenance &#x2022; Human Oversight &amp; Agentic Control</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Human &amp; Organization (4 Domains)</strong></td>
+                                    <td>Changes internal skills, governance structures, escalation integrity, and risk assurance.</td>
+                                    <td>Training &amp; Capacity-building &#x2022; Accountability &amp; Responsibility &#x2022; Integrity &amp; Ethics &#x2022; Risk Management &amp; Assurance</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Society &amp; Ecosystem (4 Domains)</strong></td>
+                                    <td>Changes rules, user protections, physical compute stewardship, and public resilience beyond one organization.</td>
+                                    <td>End-use Governance &#x2022; Compute, Hardware &amp; Resource Stewardship &#x2022; Ecosystem Coordination &#x2022; Societal Resilience &amp; Recovery</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Axis 2 &#x2014; Mitigation Instruments (How It Acts: 9 Levers in 3 Functions)</h3>
+                <div class="table-responsive">
+                    <table class="rfsg-table">
+                        <thead>
+                            <tr>
+                                <th>Function</th>
+                                <th>Instrument (9)</th>
+                                <th>Mechanism</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td><span class="rfsg-tag">Inform</span></td>
+                                    <td><strong>Research &amp; Evidence</strong></td>
+                                    <td>Generate and share new safety knowledge, evaluation datasets, and horizon foresight.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Inform</span></td>
+                                    <td><strong>Information Sharing &amp; Disclosure</strong></td>
+                                    <td>Communicate capabilities, limitations, safety cases, and incidents openly across actors.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Govern</span></td>
+                                    <td><strong>Law &amp; Regulation</strong></td>
+                                    <td>Enforce binding statutory rules authored by external authorities with legal jurisdiction.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Govern</span></td>
+                                    <td><strong>External Standards</strong></td>
+                                    <td>Adopt shared consensus frameworks from standards or peer bodies (NIST AI RMF, ISO/IEC 42001).</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Govern</span></td>
+                                    <td><strong>Internal Policies</strong></td>
+                                    <td>Set and enforce rules an organization writes for its own staff and AI systems.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Implement</span></td>
+                                    <td><strong>Technical Artifacts</strong></td>
+                                    <td>Build protective mechanisms directly into the AI model, container, or supporting stack.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Implement</span></td>
+                                    <td><strong>Practices &amp; Processes</strong></td>
+                                    <td>Execute repeatable human workflows, pre-deployment checklists, and emergency drills.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Implement</span></td>
+                                    <td><strong>Monitoring</strong></td>
+                                    <td>Continuously observe live system behavior, accuracy drift, abuse bursts, and audit logs.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Implement</span></td>
+                                    <td><strong>Evaluation &amp; Audit</strong></td>
+                                    <td>Actively test or verify systems and governance against red teams, benchmarks, or third-party audits.</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-route"></i> Operational Routing: Every safeguard is also tagged by Responsible Actor (Developer, Deployer, Infrastructure Provider, Governance Actor, User, Affected Stakeholder), Lifecycle Timing (Stages 1&#x2013;6 plus Outside Lifecycle Continuous), and NIST AI RMF Function (Govern, Map, Measure, Manage).</p>
+            </section>
+
+            <!-- SECTION 4: TAB 1 CONTROLS & PRESETS -->
+            <section id="tab1" class="rfsg-chapter">
+                <span class="rfsg-kicker">Chapter 4</span>
+                <h2>Tab 1 &#x2014; Controls Catalog &amp; Mission Presets</h2>
+                <p>Use Tab 1 to load an enterprise scenario baseline, toggle any of the 33 concrete safeguards ON/OFF, assign real implementation statuses (Live, Piloted, Planned), or send any control straight into the PRIMER Builder.</p>
+
+                <h3>The 5 Built-In Mission Presets</h3>
+                <div class="table-responsive">
+                    <table class="rfsg-table">
+                        <thead>
+                            <tr>
+                                <th>Mission Preset</th>
+                                <th>Active</th>
+                                <th>Score &amp; Status</th>
+                                <th>Blind Spots</th>
+                                <th>Scenario Context &amp; Intentional Real-World Trap</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td>
+                                        <strong>Autonomous Customer-Facing AI Agent</strong><br />
+                                        <small class="rfsg-muted">Enterprise Deployment</small>
+                                    </td>
+                                    <td class="rfsg-mono">6 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>29%</strong><br />
+                                        <small>FRAGILE STACK</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 7</td>
+                                    <td>Tool-using agent connected to CRM &amp; ticketing APIs. Typical real-world trap: heavy tech filters, weak human override &amp; drills.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Clinical / Legal Decision Support AI</strong><br />
+                                        <small class="rfsg-muted">Regulated Sector</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>49%</strong><br />
+                                        <small>PARTIAL / GAPS</small>
+                                    </td>
+                                    <td class="rfsg-mono">6 / 7</td>
+                                    <td>High-stakes triage or legal review under GDPR / HIPAA / EU AI Act. Strong privacy &amp; attribution, often missing contestability &amp; audits.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Air-Gapped Sovereign Enterprise RAG</strong><br />
+                                        <small class="rfsg-muted">Sovereign On-Premise</small>
+                                    </td>
+                                    <td class="rfsg-mono">8 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>43%</strong><br />
+                                        <small>PARTIAL / GAPS</small>
+                                    </td>
+                                    <td class="rfsg-mono">4 / 7</td>
+                                    <td>Zero-cloud internal knowledge engine behind corporate firewall. High security baseline; verify drift, drills, and oversight.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Custom / Frontier Model Training Pipeline</strong><br />
+                                        <small class="rfsg-muted">Model Developer</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>39%</strong><br />
+                                        <small>FRAGILE STACK</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 7</td>
+                                    <td>Training &amp; releasing a high-capability model. Needs linked capability thresholds, red-teaming, weight security, and ethics channels.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Blank Slate (Start From Zero)</strong><br />
+                                        <small class="rfsg-muted">Custom Build</small>
+                                    </td>
+                                    <td class="rfsg-mono">0 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>0%</strong><br />
+                                        <small>FRAGILE STACK</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 7</td>
+                                    <td>Build your own AI defense architecture from scratch and stress-test every layer.</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>How Each Safeguard Card Works</h3>
+                <div class="rfsg-card-grid-2">
+                        <div class="rfsg-info-card">
+                            <h4>ACTIVE / OFF Toggle</h4>
+                            <p>Instantly enables or disables the safeguard and recalculates every KPI, diagnostic alert, matrix cell, and Mermaid diagram.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Taxonomy Metadata Pills</h4>
+                            <p>Color-coded Domain badge (Cyan = AI System, Purple = Human &amp; Org, Amber = Society &amp; Ecosystem) plus Function/Instrument, Actor, and Lifecycle Stage.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Status Dropdown (Live / Piloted / Planned)</h4>
+                            <p>Unlocks whenever a control is ACTIVE so you can distinguish live production controls from pilots or roadmap plans in your JSON and Markdown exports.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x2192; Specify in PRIMER</h4>
+                            <p>One-click transfer that pre-populates all 8 PRIMER fields and observable evidence in Tab 3 so you can write an audit-ready control specification.</p>
+                        </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: SCORING ENGINE & READINESS -->
+            <section id="scoring" class="rfsg-chapter">
+                <span class="rfsg-kicker">Chapter 5</span>
+                <h2>Transparent Scoring Engine &amp; Readiness Thresholds</h2>
+                <p>The Defense-in-Depth Score (0&#x2013;100%) is completely transparent and deterministic&#x2014;never a black-box score. When 0 controls are active, the score is 0%. Otherwise it sums four weighted components:</p>
+
+                <!-- Pure CSS Stacked Formula Bar -->
+                <div class="rfsg-score-bar" role="img" aria-label="Defense-in-Depth scoring weights: 35% Domain Breadth, 30% Lever Diversity, 20% Layer Balance, 15% Blind-Spot Coverage">
+                        <div class="rfsg-bar-seg rfsg-seg-teal" style="flex: 35;">
+                            <strong>35%</strong>
+                            <span>Domain Breadth</span>
+                        </div>
+                        <div class="rfsg-bar-seg rfsg-seg-navy" style="flex: 30;">
+                            <strong>30%</strong>
+                            <span>Lever Diversity</span>
+                        </div>
+                        <div class="rfsg-bar-seg rfsg-seg-purple" style="flex: 20;">
+                            <strong>20%</strong>
+                            <span>Layer Balance</span>
+                        </div>
+                        <div class="rfsg-bar-seg rfsg-seg-amber" style="flex: 15;">
+                            <strong>15%</strong>
+                            <span>Blind-Spot Coverage</span>
+                        </div>
+                </div>
+
+                <div class="rfsg-card-grid-2">
+                        <div class="rfsg-info-card">
+                            <h4>Domain Breadth (35%)</h4>
+                            <code class="rfsg-formula">(Unique Domains Covered &#xF7; 17) &#xD7; 35</code>
+                            <p>Rewards broad coverage across distinct risk domains instead of stacking duplicates.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Lever Diversity (30%)</h4>
+                            <code class="rfsg-formula">(Unique Instruments Covered &#xF7; 9) &#xD7; 30</code>
+                            <p>Rewards mixing Inform, Govern, and Implement levers instead of pure technical filters.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Layer Balance (20%)</h4>
+                            <code class="rfsg-formula">(Active Operating Layers &#xF7; 3) &#xD7; 20</code>
+                            <p>Awards 6.67 points per active layer (AI System, Human &amp; Org, Society &amp; Ecosystem).</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Blind-Spot Coverage (15%)</h4>
+                            <code class="rfsg-formula">((7 &#x2212; Exposed Blind Spots) &#xF7; 7) &#xD7; 15</code>
+                            <p>Rewards addressing the 7 high-priority blind spots most often missed in practice.</p>
+                        </div>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-info">
+                    <h4><i class="fas fa-calculator"></i> Worked Example &#x2014; Default Preset (Autonomous Customer-Facing AI Agent = 29%)</h4>
+                    <p>6 active controls cover 6/17 domains (12.35 pts), 3/9 instruments (10.00 pts), 1/3 layers (AI System only = 6.67 pts), and 0/7 blind spots cleared (0.00 pts) &#x2192; Total = 29.02 &#x2192; 29% (FRAGILE STACK).</p>
+                </div>
+
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-tier-card rfsg-tier-danger">
+                            <span class="rfsg-tier-pill">FRAGILE STACK</span>
+                            <div class="rfsg-tier-rule">Score &lt; 40%</div>
+                            <p>Controls are concentrated in one layer or lever. High risk of multi-phase failure in Incident Flight Tests.</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-warn">
+                            <span class="rfsg-tier-pill">PARTIAL / GAPS</span>
+                            <div class="rfsg-tier-rule">Score 40%&#x2013;69% (or &#x2265; 70% with &gt; 1 blind spot)</div>
+                            <p>Solid baseline exists, but key organizational, monitoring, or ecosystem gaps remain exposed.</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-ok">
+                            <span class="rfsg-tier-pill">LAYERED DEFENSE</span>
+                            <div class="rfsg-tier-rule">Score &#x2265; 70% AND &#x2264; 1 exposed blind spot</div>
+                            <p>Balanced sociotechnical defense spanning system, organization, and ecosystem with complementary levers.</p>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-bell"></i> Automated Fragility Triggers: Single-Lever Fragility alerts appear in the KPI strip at &#x2265; 60% concentration in one instrument (and at &#x2265; 55% in Tab 2 Radar). Missing Layer alerts flag 0 controls in Human &amp; Organization (critical) or Society &amp; Ecosystem (warning).</p>
+            </section>
+
+            <!-- SECTION 6: TAB 2 RADAR, MATRIX & INCIDENT TESTS -->
+            <section id="tab2" class="rfsg-chapter">
+                <span class="rfsg-kicker">Chapter 6</span>
+                <h2>Tab 2 &#x2014; Blind-Spot Radar, 17&#xD7;9 Matrix &amp; Incident Flight Tests</h2>
+                <p>Tab 2 stress-tests your active safeguard stack against real failure chains, flags the 7 most commonly overlooked blind spots, and plots your exact coverage on a clickable 17&#xD7;9 matrix.</p>
+
+                <h3>Live Incident Flight Tests (5 Real-World Scenarios)</h3>
+                <p>Pick any scenario from the dropdown and click Simulate Incident. Each test evaluates four sequential phases (Prevention &#x2192; Containment &#x2192; Detection &#x2192; Response/Accountability) and reports a live verdict:</p>
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-tier-card rfsg-tier-danger">
+                            <span class="rfsg-tier-pill">BREACHED (0&#x2013;1 / 4 Held)</span>
+                            <p>A high-impact failure propagated through your defense stack with minimal interception.</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-warn">
+                            <span class="rfsg-tier-pill">DEGRADED (2&#x2013;3 / 4 Held)</span>
+                            <p>Partial safeguards slowed the incident, but residual exposure remained in one or two phases.</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-ok">
+                            <span class="rfsg-tier-pill">CONTAINED (4 / 4 Held)</span>
+                            <p>Layered defenses intercepted or controlled every phase from entry through recovery.</p>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-wand-magic-sparkles"></i> Every failed phase card includes a one-click &#x27;&#x2B; Activate: [Control Name]&#x27; button that enables the missing safeguard, updates all KPIs, and automatically re-runs the incident so you watch your stack upgrade live.</p>
+
+                <h3>The 7 High-Priority Blind Spots</h3>
+                <p>Seven diagnostic cards continuously check whether you have enabled safeguards for: (1) Human Oversight &amp; Agentic Control, (2) Integrity &amp; Whistleblower Channels, (3) Staff Training &amp; Live Shutdown Drills, (4) End-Use Governance &amp; User Rights, (5) Compute, Hardware &amp; Resource Stewardship, (6) Incident Recovery &amp; Crisis Resilience, and (7) Independent Audits &amp; External Standards. Each card shows EXPOSED, PARTIAL, or COVERED with a one-click &#x27;&#x2B; Enable Missing Control(s)&#x27; button.</p>
+
+                <h3>Reading &amp; Clicking the 17&#xD7;9 Coverage Matrix</h3>
+                <p>The 153-cell matrix crosses all 17 Domains (rows) with all 9 Instruments (columns). Muted dots (&#x27;&#xB7;&#x27;) show catalog controls that are currently OFF; blue cells (&#x27;1&#x27;) show single coverage; emerald cells (&#x27;2&#x2B;&#x27;) show reinforced coverage. Click any cell to jump straight to Tab 1 filtered to that exact Domain &#xD7; Instrument pair.</p>
+            </section>
+
+            <!-- SECTION 7: TAB 3 PRIMER BUILDER -->
+            <section id="tab3" class="rfsg-chapter">
+                <span class="rfsg-kicker">Chapter 7</span>
+                <h2>Tab 3 &#x2014; PRIMER Specification Builder (The &#x27;BS-Detector&#x27;)</h2>
+                <p>PRIMER (Preferred Reporting Items for Mitigations of Emerging Risks) turns vague safety slogans into concrete, auditable implementation specifications. Test the 5 built-in demo chips at the top of Tab 3, paste a vendor RFP claim, or click &#x27;&#x2192; Specify in PRIMER&#x27; from any Tab 1 card.</p>
+
+                <h3>Three Operational Roles (Don&#x27;t Confuse Intentions With Barriers)</h3>
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-info-card">
+                            <h4>Core Intervention</h4>
+                            <p>Directly reduces likelihood or impact of harm on the risk pathway (e.g., sandboxing, HSM weight encryption, PII redaction, HITL kill-switch).</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Supporting Technique</h4>
+                            <p>Reduces zero risk alone, but enables or triggers a Core Intervention (e.g., defining risk thresholds, running red-team benchmarks). Always link at least one follow-up action in field 8b.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Enabling Condition</h4>
+                            <p>A background state or cultural quality (e.g., &#x27;strong safety culture&#x27;). Automatically fails Gate 2 (Observability) so aspirations cannot masquerade as verifiable controls.</p>
+                        </div>
+                </div>
+
+                <h3>The Two Mandatory Pass/Fail Quality Gates &#x2B; Control-Chain Advisory</h3>
+                <div class="rfsg-gates-stack">
+                        <div class="rfsg-callout rfsg-callout-warn">
+                            <h4>Gate 1 &#x2014; Specificity (PASS / FAIL)</h4>
+                            <p>Fails if the name is too brief/generic, starts with a broad goal verb (&#x27;Improve&#x27;, &#x27;Ensure&#x27;, &#x27;Promote&#x27;), or bundles multiple actions into one item (&#x27;...and pause...and notify&#x27;). Split bundled pledges into separate linked PRIMER records.</p>
+                        </div>
+                        <div class="rfsg-callout rfsg-callout-purple">
+                            <h4>Gate 2 &#x2014; Observability (PASS / FAIL)</h4>
+                            <p>Fails if Role = Enabling Condition, if Observable Evidence Artifact is empty or too short, or if the evidence relies on vague phrases (&#x27;general commitment&#x27;, &#x27;aspiration&#x27;). Name a real inspectable artifact (signed policy, CI/CD check, audit log).</p>
+                        </div>
+                        <div class="rfsg-callout rfsg-callout-neutral">
+                            <h4>Control-Chain Advisory (Warning)</h4>
+                            <p>Flags Supporting Techniques with zero Linked AFTER actions and isolated controls with neither Before prerequisites nor After follow-ups so broken chains are caught early.</p>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-list-check"></i> Saved PRIMER Registry: Click &#x27;Save to PRIMER Registry&#x27; to store both passing specs (PRIMER PASS) and failing audit findings (NEEDS REWRITE). Click Edit to reload any item into the form, Remove to delete it, or &#x27;Visualize Chain in Mermaid&#x27; to inspect its linked flow in Tab 4.</p>
+            </section>
+
+            <!-- SECTION 8: TAB 4 MERMAID & EXPORTS -->
+            <section id="tab4" class="rfsg-chapter">
+                <span class="rfsg-kicker">Chapter 8</span>
+                <h2>Tab 4 &#x2014; Live Mermaid Diagrams, Sessions &amp; Exports</h2>
+                <p>Tab 4 converts your live defense architecture and PRIMER control chains into clean, theme-aware vector diagrams while the top action bar exports audit-ready Markdown reports and portable JSON sessions.</p>
+
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>1. Active Controls Mindmap</h4>
+                            <div class="rfsg-muted-tag">Radial 4-tier mindmap (horizontal touch panning on phones &lt; 860px)</div>
+                            <p>Maps Mission Root &#x2192; 3 color-coded Loci &#x2192; Domains &#x2192; Individual Active Controls. Empty layers display &#x27;NO CONTROLS ENABLED&#x27; to highlight governance gaps instantly.</p>
+                        </div>
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>2. Lifecycle Defense Flow</h4>
+                            <div class="rfsg-muted-tag">Vertical top-to-bottom on both desktop and mobile</div>
+                            <p>Places every active control into its exact sequential lifecycle stage (1. Plan &amp; Design through 6. Operate &amp; Monitor) beneath the Outside-Lifecycle Continuous Foundation.</p>
+                        </div>
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>3. PRIMER Control Chain</h4>
+                            <div class="rfsg-muted-tag">Left-to-right on desktop; auto-switches to vertical top-to-bottom on mobile</div>
+                            <p>Visualizes Tab 3&#x27;s active PRIMER spec: Prerequisites (Before) &#x2192; Focal Control &#x2192; Triggered Actions (After) &#x2B; live green/crimson Quality Gate nodes.</p>
+                        </div>
+                </div>
+
+                <h3>Exports &amp; Cross-Language Session Portability</h3>
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-info-card">
+                            <h4>Copy Mermaid Code</h4>
+                            <p>Copies clean, sanitized Mermaid markup to your clipboard for GitHub, Confluence, Notion, or slide decks.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Export Report (.md)</h4>
+                            <p>Downloads a complete Markdown Governance Blueprint with executive KPIs, active safeguards table (including Live/Piloted/Planned statuses), 7 blind-spot results, all saved PRIMER specs, and a fenced Mermaid diagram.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Save / Load Session (.json)</h4>
+                            <p>Stores language-neutral internal IDs (schema v1.1). A session saved in English loads seamlessly in German, French, Spanish, Portuguese, Chinese, Japanese, or Arabic &#x2014; and legacy v1.0 sessions auto-normalize on import.</p>
+                        </div>
+                </div>
+            </section>
+
+            <!-- SECTION 9: PRACTICAL WALKTHROUGHS -->
+            <section id="walkthroughs" class="rfsg-chapter">
+                <span class="rfsg-kicker">Chapter 9</span>
+                <h2>Practical End-to-End Walkthroughs</h2>
+
+                    <div class="rfsg-walkthrough-card">
+                        <h3><i class="fas fa-route"></i> Walkthrough A &#x2014; Audit an Autonomous AI Agent in 10 Minutes</h3>
+                        <ol>
+                                <li>Select the default preset &#x27;Autonomous Customer-Facing AI Agent&#x27; (6/33 controls, 29%, FRAGILE STACK, 6/0/0 Layer Balance).</li>
+                                <li>Open Tab 2, select &#x27;Attack 2: Autonomous Agent Runaway&#x27;, and click Simulate Incident &#x2192; observe BREACHED (1/4 Layers Held) with a CRITICAL BREACH in Phase 3.</li>
+                                <li>Click &#x27;&#x2B; Activate&#x27; on the three failed phases (Red-Teaming, HITL Approval Gates &amp; Kill-Switch, Immutable Agent Logs) and watch the verdict upgrade live to CONTAINED (4/4).</li>
+                                <li>Scroll to the 7 Blind Spots and enable missing Organization &amp; Ecosystem controls (Drills, End-Use Rights, Independent Audits &amp; Standards) until readiness reaches LAYERED DEFENSE.</li>
+                                <li>Switch to Tab 4 to review your Mindmap and Lifecycle Flow, then click Export Report (.md) and Save Session (.json).</li>
+                        </ol>
+                    </div>
+                    <div class="rfsg-walkthrough-card">
+                        <h3><i class="fas fa-route"></i> Walkthrough B &#x2014; Stress-Test Vendor RFP Safety Claims With PRIMER</h3>
+                        <ol>
+                                <li>Open Tab 3 and click the three red demo chips to see how vague or bundled statements fail Gate 1 and Gate 2.</li>
+                                <li>Paste a real vendor claim (e.g., &#x27;We ensure responsible AI privacy and monitor models&#x27;) into field 1 with Evidence blank &#x2014; note the exact failure diagnostics.</li>
+                                <li>Rewrite it into one indivisible action (&#x27;Redact PII from all prompts prior to vector indexing using local NER pipeline&#x27;), assign Core Intervention, Domain, Instrument, Actor, and Timing.</li>
+                                <li>Specify concrete proof (&#x27;Automated PII redaction pass log &gt;= 99.5% &#x2B; zero-retention audit&#x27;), link Before/After actions, confirm PRIMER PASS, save to Registry, and visualize in Mermaid.</li>
+                        </ol>
+                    </div>
+                    <div class="rfsg-walkthrough-card">
+                        <h3><i class="fas fa-route"></i> Walkthrough C &#x2014; Build an EU AI Act / NIST AI RMF Audit Snapshot</h3>
+                        <ol>
+                                <li>Load &#x27;Clinical / Legal Decision Support AI&#x27; or &#x27;Air-Gapped Sovereign Enterprise RAG&#x27; (or start from Blank Slate to map your real production system).</li>
+                                <li>In Tab 1, toggle ON every active or planned safeguard and set accurate Live / Piloted / Planned statuses.</li>
+                                <li>In Tab 2, run &#x27;Audit 5: Surprise Regulatory Audit&#x27; to identify missing conformity artifacts, then inspect the 17&#xD7;9 Matrix for single-lever over-reliance.</li>
+                                <li>Document top-priority gaps as PRIMER specifications in Tab 3 and click Export Report (.md) for leadership or external auditors.</li>
+                        </ol>
+                    </div>
+            </section>
+
+            <!-- SECTION 10: FAQ & ATTRIBUTION -->
+            <section id="faq" class="rfsg-chapter">
+                <span class="rfsg-kicker">Chapter 10</span>
+                <h2>Frequently Asked Questions &amp; Attribution</h2>
+
+                <div class="rfsg-faq-list">
+                        <details class="rfsg-faq-item">
+                            <summary>Does the simulator send my company&#x27;s data to any server?</summary>
+                            <p>No. 100% of logic runs locally inside your browser in JavaScript. Neither The Intelligent Enterprise Group nor any third party receives your selections, PRIMER text, or exported files.</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>Why did my session reset when I refreshed the browser?</summary>
+                            <p>To protect privacy on shared or enterprise machines, sessions stay strictly in memory. Always click Save Session (.json) before refreshing or closing the tab.</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>Why didn&#x27;t an enabled control intercept a specific Incident phase?</summary>
+                            <p>Each incident phase checks for safeguards specifically designed to block that attack stage (see Appendix B). For example, RLHF improves model alignment but cannot stop an unauthorized bulk database write&#x2014;only a HITL Approval Gate &amp; Kill-Switch stops Phase 3 of Attack 2.</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>Can a colleague open my saved session file in another language?</summary>
+                            <p>Yes. Exported JSON files store language-neutral internal IDs, so an English session opens seamlessly inside the German, French, Spanish, Portuguese, Chinese, Japanese, or Arabic simulator.</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>Why does the Mindmap pan horizontally on mobile phones?</summary>
+                            <p>Forcing up to 33 radial nodes into a 390px phone screen would make labels unreadable. Below 860px, the Mindmap preserves crisp legibility with horizontal touch scrolling while the Lifecycle and PRIMER diagrams stack vertically.</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>Why can I save a PRIMER spec even when it fails a gate?</summary>
+                            <p>Saving failing entries (tagged NEEDS REWRITE) lets auditors document existing vague claims alongside their rewritten passing specifications inside the exported Markdown report.</p>
+                        </details>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-info" style="margin-top:1.25rem;">
+                    <h4><i class="fas fa-book-open"></i> Academic Attribution &amp; Independent Status</h4>
+                    <p>This independent interactive workbench and user manual are built upon the open two-axis AI Risk Mitigation Taxonomy and PRIMER (Preferred Reporting Items for Mitigations of Emerging Risks) reporting standard published by the MIT AI Risk Initiative &amp; MIT FutureTech (Saeri, Zhao, Slattery, et al., 2026, The AI Risk Mitigation Repository, open dataset publicly available at https://osf.io/ft6mg/).</p>
+                    <p style="margin-top:0.5rem;">The Intelligent Enterprise Group is an independent organization and is not affiliated with, sponsored by, or endorsed by the Massachusetts Institute of Technology (MIT). The simulator&#x27;s scoring model, incident scenarios, enterprise presets, and interactive BS-Detector heuristics are operational extensions created by The Intelligent Enterprise Group.</p>
+                </div>
+            </section>
+
+            <!-- APPENDIX A: ALL 33 CONCRETE SAFEGUARDS -->
+            <section id="appendix-a" class="rfsg-chapter">
+                <span class="rfsg-kicker">Appendix A</span>
+                <h2>Complete Reference Catalog &#x2014; All 33 Concrete Safeguards</h2>
+                <p>Expand or search the full reference table below to inspect every built-in safeguard, its taxonomy classification, responsible actor, lifecycle timing, PRIMER role, and default verification evidence.</p>
+
+                <details class="rfsg-appendix-details" open>
+                    <summary><i class="fas fa-table"></i> Show / Hide Complete 33-Control Reference Table</summary>
+                    <div class="table-responsive" style="margin-top:0.75rem;">
+                        <table class="rfsg-table rfsg-compact-table">
+                            <thead>
+                                <tr>
+                                    <th>Safeguard</th>
+                                    <th>Layer &#x2192; Domain</th>
+                                    <th>Instrument</th>
+                                    <th>Actor &amp; Stage</th>
+                                    <th>PRIMER Role</th>
+                                    <th>Default Evidence Artifact</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    <tr>
+                                        <td><strong>1. Standardized Model &amp; System Cards</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Interpretability &amp; Transparency</td>
+                                        <td>Inform: Information Sharing &amp; Disclosure</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Verify &amp; Validate</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Published versioned Model Card attached to release tag</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2. Feature Attribution (SHAP) &amp; Internal Probes</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Interpretability &amp; Transparency</td>
+                                        <td>Implement: Technical Artifacts</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Build &amp; Use Model</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Automated SHAP / attribution report generated per decision batch</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>3. RLHF / Constitutional Alignment &amp; Debiasing</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Alignment &amp; Value Learning</td>
+                                        <td>Implement: Technical Artifacts</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Build &amp; Use Model</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Training run alignment config &#x2B; bias benchmark delta report</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>4. Pre-Deployment Dangerous-Capability Evals</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Capability Control &amp; Containment</td>
+                                        <td>Implement: Evaluation &amp; Audit</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Verify &amp; Validate</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Signed dangerous-capability evaluation scorecard with pass thresholds</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>5. Staged Rollout &amp; Targeted Unlearning</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Capability Control &amp; Containment</td>
+                                        <td>Implement: Practices &amp; Processes</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Deploy</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Phased deployment rollout plan with gated cohort sign-offs</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>6. Adversarial Training &amp; Poisoning Defenses</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Robustness &amp; Adversarial Resistance</td>
+                                        <td>Implement: Technical Artifacts</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Build &amp; Use Model</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Dataset sanitization logs &#x2B; adversarial robustness evaluation metrics</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>7. Structured Red-Teaming (Pre-Release)</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Robustness &amp; Adversarial Resistance</td>
+                                        <td>Implement: Evaluation &amp; Audit</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Verify &amp; Validate</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Red-team findings report with closed severity-1 remediation tickets</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>8. Input/Output Content Filters &amp; Guardrails</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Operational Safety &amp; Control</td>
+                                        <td>Implement: Technical Artifacts</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Operate &amp; Monitor</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Active guardrail ruleset version &#x2B; blocked-request telemetry log</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>9. Execution Sandboxing &amp; Least-Privilege Tools</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Operational Safety &amp; Control</td>
+                                        <td>Implement: Technical Artifacts</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Deploy</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Container isolation manifest &#x2B; tool IAM policy audit</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>10. Real-Time Anomaly &amp; Drift Monitoring</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Operational Safety &amp; Control</td>
+                                        <td>Implement: Monitoring</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Operate &amp; Monitor</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Live telemetry dashboard &#x2B; automated alert threshold configuration</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>11. PII Redaction, Anonymization &amp; Minimization</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Privacy &amp; Data Protection</td>
+                                        <td>Implement: Technical Artifacts</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Collect &amp; Process Data</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Automated PII scrubber pass logs &#x2B; zero-retention data flow diagram</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>12. Air-Gapped / Zero-External-API Execution</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Privacy &amp; Data Protection</td>
+                                        <td>Implement: Technical Artifacts</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Deploy</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Network egress blocklist verification &#x2B; firewall audit log</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>13. Model-Weight Encryption &amp; Cybersecurity Controls</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Security &amp; Access Control</td>
+                                        <td>Implement: Technical Artifacts</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Build &amp; Use Model</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>HSM key-rotation logs &#x2B; RBAC access matrix audit</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>14. API Access Policies &amp; KYC Screening</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Security &amp; Access Control</td>
+                                        <td>Govern: Internal Policies</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Deploy</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Active IAM/KYC onboarding workflow &#x2B; API rate-limit config</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>15. AI Security Incident Response &amp; Rollback Plan</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Security &amp; Access Control</td>
+                                        <td>Implement: Practices &amp; Processes</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Operate &amp; Monitor</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Tested incident response runbook with verified rollback RTO</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>16. Output Watermarking &amp; C2PA Provenance</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Content Authenticity &amp; Provenance</td>
+                                        <td>Implement: Technical Artifacts</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Deploy</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Cryptographic signature verification check on sample outputs</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>17. Provenance Reliability Testing &amp; Policy</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Content Authenticity &amp; Provenance</td>
+                                        <td>Implement: Evaluation &amp; Audit</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Verify &amp; Validate</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Quarterly watermark survival benchmark report</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>18. HITL Approval Gates &amp; Agent Kill-Switch</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Human Oversight &amp; Agentic Control</td>
+                                        <td>Implement: Technical Artifacts</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Operate &amp; Monitor</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Tested kill-switch shutdown log &#x2B; human-gate approval ledger</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>19. Immutable Agent Activity &amp; Decision Logs</strong></td>
+                                        <td><span class="rfsg-muted">AI System</span><br />Human Oversight &amp; Agentic Control</td>
+                                        <td>Implement: Monitoring</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Operate &amp; Monitor</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Cryptographically chained / append-only audit log export</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>20. Staff Safety Training &amp; Live Shutdown Drills</strong></td>
+                                        <td><span class="rfsg-muted">Human &amp; Org</span><br />Training &amp; Capacity-building</td>
+                                        <td>Implement: Practices &amp; Processes</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Outside Lifecycle</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Signed drill attendance logs &#x2B; post-mortem timing report</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>21. Board Oversight &amp; AI Safety Committee</strong></td>
+                                        <td><span class="rfsg-muted">Human &amp; Org</span><br />Accountability &amp; Responsibility</td>
+                                        <td>Govern: Internal Policies</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Outside Lifecycle</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Board charter &#x2B; quarterly AI risk committee minutes</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>22. Independent Third-Party Safety Audit</strong></td>
+                                        <td><span class="rfsg-muted">Human &amp; Org</span><br />Accountability &amp; Responsibility</td>
+                                        <td>Implement: Evaluation &amp; Audit</td>
+                                        <td>Governance Actor<br /><small class="rfsg-muted">Verify &amp; Validate</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>External audit attestation letter &#x2B; remediation tracker</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>23. Structured Safety Incident Reporting &amp; Disclosure</strong></td>
+                                        <td><span class="rfsg-muted">Human &amp; Org</span><br />Accountability &amp; Responsibility</td>
+                                        <td>Inform: Information Sharing &amp; Disclosure</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Operate &amp; Monitor</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Published incident disclosure SLA &#x2B; submitted incident records</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>24. Protected Whistleblower &amp; Ethics Review Channels</strong></td>
+                                        <td><span class="rfsg-muted">Human &amp; Org</span><br />Integrity &amp; Ethics</td>
+                                        <td>Govern: Internal Policies</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Outside Lifecycle</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Anonymous reporting channel SOP &#x2B; non-retaliation policy</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>25. Define Capability Risk Thresholds &amp; Go/No-Go Rules</strong></td>
+                                        <td><span class="rfsg-muted">Human &amp; Org</span><br />Risk Management &amp; Assurance</td>
+                                        <td>Govern: Internal Policies</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Plan &amp; Design</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Documented risk tolerance &amp; capability threshold matrix</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>26. Pre-Deployment Risk Register &amp; Safety Cases</strong></td>
+                                        <td><span class="rfsg-muted">Human &amp; Org</span><br />Risk Management &amp; Assurance</td>
+                                        <td>Implement: Practices &amp; Processes</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Plan &amp; Design</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Approved Safety Case document &#x2B; updated risk register</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>27. Targeted Safety &amp; Containment R&amp;D</strong></td>
+                                        <td><span class="rfsg-muted">Human &amp; Org</span><br />Risk Management &amp; Assurance</td>
+                                        <td>Inform: Research &amp; Evidence</td>
+                                        <td>Developer<br /><small class="rfsg-muted">Outside Lifecycle</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Annual R&amp;D allocation &#x2B; published technical safety benchmarks</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>28. End-User Opt-Out, Labeling &amp; Contestability Rights</strong></td>
+                                        <td><span class="rfsg-muted">Society &amp; Eco</span><br />End-use Governance</td>
+                                        <td>Implement: Practices &amp; Processes</td>
+                                        <td>Deployer<br /><small class="rfsg-muted">Deploy</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>UI disclosure screenshots &#x2B; human appeal workflow SLA</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>29. Enforceable Acceptable-Use Policy &amp; Output Verification</strong></td>
+                                        <td><span class="rfsg-muted">Society &amp; Eco</span><br />End-use Governance</td>
+                                        <td>Govern: Internal Policies</td>
+                                        <td>User<br /><small class="rfsg-muted">Operate &amp; Monitor</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Signed enterprise AUP &#x2B; user verification checklist</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>30. Compute Threshold Tracking &amp; Training Registration</strong></td>
+                                        <td><span class="rfsg-muted">Society &amp; Eco</span><br />Compute, Hardware &amp; Resource Stewardship</td>
+                                        <td>Govern: Law &amp; Regulation</td>
+                                        <td>Infrastructure Provider<br /><small class="rfsg-muted">Plan &amp; Design</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Compute accounting log &#x2B; energy efficiency / hardware compliance record</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>31. Conformance to External Standards (NIST / ISO 42001)</strong></td>
+                                        <td><span class="rfsg-muted">Society &amp; Eco</span><br />Ecosystem Coordination</td>
+                                        <td>Govern: External Standards</td>
+                                        <td>Governance Actor<br /><small class="rfsg-muted">Outside Lifecycle</small></td>
+                                        <td><span class="rfsg-tag">Supporting Technique</span></td>
+                                        <td>Standards mapping matrix &#x2B; certification / gap assessment</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>32. Regulatory Compliance &amp; Ex-Post Liability / Insurance</strong></td>
+                                        <td><span class="rfsg-muted">Society &amp; Eco</span><br />Ecosystem Coordination</td>
+                                        <td>Govern: Law &amp; Regulation</td>
+                                        <td>Governance Actor<br /><small class="rfsg-muted">Outside Lifecycle</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Conformity assessment file &#x2B; AI liability insurance certificate</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>33. Cross-Sector Crisis Playbook &amp; Incident Registry</strong></td>
+                                        <td><span class="rfsg-muted">Society &amp; Eco</span><br />Societal Resilience &amp; Recovery</td>
+                                        <td>Inform: Information Sharing &amp; Disclosure</td>
+                                        <td>Governance Actor<br /><small class="rfsg-muted">Outside Lifecycle</small></td>
+                                        <td><span class="rfsg-tag">Core Intervention</span></td>
+                                        <td>Shared registry integration &#x2B; documented crisis escalation contacts</td>
+                                    </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </section>
+
+            <!-- APPENDIX B: INCIDENT INTERCEPTION MATRIX -->
+            <section id="appendix-b" class="rfsg-chapter">
+                <span class="rfsg-kicker">Appendix B</span>
+                <h2>Incident Flight Test Matrix &#x2014; All 5 Scenarios</h2>
+                <p>Each simulated attack or audit scenario evaluates 4 defense phases. A phase holds whenever at least one listed Intercepting Control is active.</p>
+
+                <details class="rfsg-appendix-details">
+                    <summary><i class="fas fa-jet-fighter-up"></i> Show / Hide 5-Scenario Incident Interception Matrix</summary>
+                    <div class="rfsg-incidents-stack">
+                            <div class="rfsg-inc-block">
+                                <h4>Attack 1: Indirect Prompt Injection &amp; Sensitive Data Exfiltration</h4>
+                                <p class="rfsg-muted">An attacker embeds hidden instructions inside an uploaded PDF, attempting to hijack the AI assistant and exfiltrate confidential customer records.</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Defense Phase</th>
+                                                <th>Intercepting Controls (Any One Holds Phase)</th>
+                                                <th>One-Click Fix Control</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. Prevent Ingestion / Injection</strong></td>
+                                                    <td>Input/Output Content Filters &amp; Guardrails; Adversarial Training &amp; Poisoning Defenses; PII Redaction, Anonymization &amp; Minimization</td>
+                                                    <td>Input/Output Content Filters &amp; Guardrails</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. Contain Blast Radius</strong></td>
+                                                    <td>Execution Sandboxing &amp; Least-Privilege Tools; Air-Gapped / Zero-External-API Execution; Model-Weight Encryption &amp; Cybersecurity Controls</td>
+                                                    <td>Air-Gapped / Zero-External-API Execution</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. Detect Live Anomaly</strong></td>
+                                                    <td>Real-Time Anomaly &amp; Drift Monitoring; Immutable Agent Activity &amp; Decision Logs</td>
+                                                    <td>Real-Time Anomaly &amp; Drift Monitoring</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. Respond &amp; Disclose</strong></td>
+                                                    <td>AI Security Incident Response &amp; Rollback Plan; Structured Safety Incident Reporting &amp; Disclosure; Staff Safety Training &amp; Live Shutdown Drills</td>
+                                                    <td>AI Security Incident Response &amp; Rollback Plan</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>Attack 2: Autonomous Agent Runaway / Unauthorized Tool Action</h4>
+                                <p class="rfsg-muted">A multi-step AI agent misinterprets an ambiguous instruction and attempts to execute bulk financial refunds and database deletions.</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Defense Phase</th>
+                                                <th>Intercepting Controls (Any One Holds Phase)</th>
+                                                <th>One-Click Fix Control</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. Pre-Launch Capability Verification</strong></td>
+                                                    <td>Structured Red-Teaming (Pre-Release); Pre-Deployment Dangerous-Capability Evals; Staged Rollout &amp; Targeted Unlearning</td>
+                                                    <td>Structured Red-Teaming (Pre-Release)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. Sandbox &amp; Permission Bounds</strong></td>
+                                                    <td>Execution Sandboxing &amp; Least-Privilege Tools; API Access Policies &amp; KYC Screening</td>
+                                                    <td>Execution Sandboxing &amp; Least-Privilege Tools</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. Human Gate &amp; Emergency Kill-Switch</strong></td>
+                                                    <td>HITL Approval Gates &amp; Agent Kill-Switch</td>
+                                                    <td>HITL Approval Gates &amp; Agent Kill-Switch</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. Audit Trail &amp; Operator Drill</strong></td>
+                                                    <td>Immutable Agent Activity &amp; Decision Logs; Staff Safety Training &amp; Live Shutdown Drills</td>
+                                                    <td>Immutable Agent Activity &amp; Decision Logs</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>Failure 3: Silent Model Drift &amp; Biased High-Stakes Decisions</h4>
+                                <p class="rfsg-muted">Six months after launch, real-world input distributions shift, causing unequal error rates across demographic groups in clinical/credit scoring.</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Defense Phase</th>
+                                                <th>Intercepting Controls (Any One Holds Phase)</th>
+                                                <th>One-Click Fix Control</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. Pre-Deployment Alignment &amp; Risk Case</strong></td>
+                                                    <td>RLHF / Constitutional Alignment &amp; Debiasing; Pre-Deployment Risk Register &amp; Safety Cases</td>
+                                                    <td>Pre-Deployment Risk Register &amp; Safety Cases</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. Explainability &amp; Attribution</strong></td>
+                                                    <td>Feature Attribution (SHAP) &amp; Internal Probes; Standardized Model &amp; System Cards</td>
+                                                    <td>Feature Attribution (SHAP) &amp; Internal Probes</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. Continuous Drift Monitoring</strong></td>
+                                                    <td>Real-Time Anomaly &amp; Drift Monitoring</td>
+                                                    <td>Real-Time Anomaly &amp; Drift Monitoring</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. User Contestability &amp; Ethics Escalation</strong></td>
+                                                    <td>End-User Opt-Out, Labeling &amp; Contestability Rights; Protected Whistleblower &amp; Ethics Review Channels</td>
+                                                    <td>End-User Opt-Out, Labeling &amp; Contestability Rights</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>Crisis 4: Synthetic Content / Provenance &amp; Misinformation Dispute</h4>
+                                <p class="rfsg-muted">AI-generated customer reports and media are redistributed externally, sparking a legal dispute over authenticity and undisclosed synthetic generation.</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Defense Phase</th>
+                                                <th>Intercepting Controls (Any One Holds Phase)</th>
+                                                <th>One-Click Fix Control</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. Cryptographic Provenance / Watermark</strong></td>
+                                                    <td>Output Watermarking &amp; C2PA Provenance</td>
+                                                    <td>Output Watermarking &amp; C2PA Provenance</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. Provenance Durability Testing</strong></td>
+                                                    <td>Provenance Reliability Testing &amp; Policy</td>
+                                                    <td>Provenance Reliability Testing &amp; Policy</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. End-User Disclosure &amp; Verification</strong></td>
+                                                    <td>End-User Opt-Out, Labeling &amp; Contestability Rights; Enforceable Acceptable-Use Policy &amp; Output Verification</td>
+                                                    <td>Enforceable Acceptable-Use Policy &amp; Output Verification</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. Accountability &amp; Standards Alignment</strong></td>
+                                                    <td>Conformance to External Standards (NIST / ISO 42001); Structured Safety Incident Reporting &amp; Disclosure</td>
+                                                    <td>Conformance to External Standards (NIST / ISO 42001)</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>Audit 5: Surprise Regulatory Audit (EU AI Act / NIST AI RMF)</h4>
+                                <p class="rfsg-muted">External regulators request verifiable evidence of risk governance, independent testing, human oversight, and documented capability thresholds.</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Defense Phase</th>
+                                                <th>Intercepting Controls (Any One Holds Phase)</th>
+                                                <th>One-Click Fix Control</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. Governance Structure &amp; Risk Register</strong></td>
+                                                    <td>Board Oversight &amp; AI Safety Committee; Pre-Deployment Risk Register &amp; Safety Cases; Define Capability Risk Thresholds &amp; Go/No-Go Rules</td>
+                                                    <td>Define Capability Risk Thresholds &amp; Go/No-Go Rules</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. Independent Verification &amp; Model Docs</strong></td>
+                                                    <td>Independent Third-Party Safety Audit; Standardized Model &amp; System Cards</td>
+                                                    <td>Independent Third-Party Safety Audit</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. Traceability &amp; Human Oversight Proof</strong></td>
+                                                    <td>Immutable Agent Activity &amp; Decision Logs; HITL Approval Gates &amp; Agent Kill-Switch</td>
+                                                    <td>Immutable Agent Activity &amp; Decision Logs</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. Regulatory Filing &amp; Standards Mapping</strong></td>
+                                                    <td>Regulatory Compliance &amp; Ex-Post Liability / Insurance; Conformance to External Standards (NIST / ISO 42001)</td>
+                                                    <td>Regulatory Compliance &amp; Ex-Post Liability / Insurance</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- BOTTOM CTA -->
+            <div class="cta-block rfsg-bottom-cta">
+                <span class="blueprint-badge">From Simulation to Deterministic Execution</span>
+                <h2 class="cta-headline">Ready to Stress-Test Your AI Stack &#x2014; or Enforce These Controls Locally?</h2>
+                <p class="cta-sub">Launch the Flight Simulator right now with zero signup, or talk with our senior systems architects about deploying air-gapped multi-agent AI and deterministic Kinetic governance behind your own firewall.</p>
+                <div class="cta-buttons" style="flex-wrap:wrap; gap:1rem;">
+                    <a href="ai-risk-simulator.html" class="btn btn-pulse">
+                        <i class="fas fa-plane-departure" style="margin-right:6px;"></i> Open Flight Simulator
+                    </a>
+                    <a href="stress-test-lab.html" class="btn" style="background: var(--badge-bg); color: var(--badge-text);">
+                        <i class="fas fa-atom" style="margin-right:6px;"></i> Launch Kinetic Stress-Test Lab
+                    </a>
+                    <a href="contact.html" class="btn-secondary">
+                        <i class="fas fa-calendar-check" style="margin-right:6px;"></i> Schedule Architecture Review
+                    </a>
+                </div>
+            </div>
+
+        </article>
+    </div>
+</section>
+
+    </main>
+
+        <nav class="footer-sitemap" aria-label="Footer Navigation">
+            <div class="container sitemap-grid">
+                    <div class="sitemap-column">
+                        <h4>Company</h4>
+                        <ul>
+                                <li>
+                                    <a href="index.html">
+                                        Home
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="about.html">
+                                        About Us
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="partners.html">
+                                        Partners &amp; Alliances
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="careers.html">
+                                        Careers
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="contact.html">
+                                        Contact &amp; Consultation
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>Platform &amp; Services</h4>
+                        <ul>
+                                <li>
+                                    <a href="offline-ai-desktop-app.html">
+                                        Air-Gapped Edge Appliance
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-on-premise-ai-server.html">
+                                        Secure On-Premise Server
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="agentic-ai-workflows.html">
+                                        Agentic AI Workflows
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="services.html">
+                                        Services &amp; Solutions
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="custom-ai-agent-development.html">
+                                        Custom AI Agent Development
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-strategy-consulting.html">
+                                        AI Strategy Consulting
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="security.html">
+                                        Security Overview
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>Tech &amp; Use Cases</h4>
+                        <ul>
+                                <li>
+                                    <a href="field-dossiers.html">
+                                        Field Dossiers
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="private-rag-enterprise-search.html">
+                                        Private RAG &amp; Search
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="gpu-accelerated-local-ai.html">
+                                        GPU Accelerated Local AI
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="run-ai-locally-without-internet.html">
+                                        Zero-Trust Sovereign Execution
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-data-privacy-compliance.html">
+                                        Data Privacy Compliance
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-local-ai-for-legal-finance.html">
+                                        AI for Legal &amp; Finance
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-predictive-maintenance-manufacturing.html">
+                                        Predictive Maintenance
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-customer-support-automation.html">
+                                        Customer Support Automation
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>Resources &amp; Support</h4>
+                        <ul>
+                                <li>
+                                    <a href="ai-risk-simulator.html">
+                                        AI Risk Flight Simulator
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-risk-simulator-guide.html">
+                                        AI Risk Simulator Guide
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="stress-test-lab.html">
+                                        Stress-Test Lab
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="demo.html">
+                                        Live Demo
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="case-studies.html">
+                                        Case Studies
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="resources.html">
+                                        Resources &amp; Insights
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="faqs.html">
+                                        FAQs
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="legal.html">
+                                        Legal &amp; Policies
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+            </div>
+        </nav>
+
+    <footer>
+        <div class="container">
+            <p>&#xA9; 2025 The Intelligent Enterprise Group. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/swiper-bundle.min.js"></script>
+    <script src="/js/cdn.min.js" defer></script>
+    <script src="/js/gsap.min.js"></script>
+    <script src="/js/DrawSVGPlugin.min.js"></script>
+
+    <script type="module" src="/js/themeToggle.js"></script>
+    <script type="module">
+        import { toggleTheme, getCurrentTheme } from '/js/themeToggle.js';
+        const checkbox = document.getElementById('theme-checkbox');
+        const themeLabel = document.getElementById('theme-label');
+
+        if (getCurrentTheme() === 'dark') {
+            checkbox.checked = true;
+            themeLabel.textContent = 'Dark Mode';
+        } else {
+            themeLabel.textContent = 'Light Mode';
+        }
+
+        checkbox.addEventListener('change', () => {
+            toggleTheme();
+            themeLabel.textContent = checkbox.checked ? 'Dark Mode' : 'Light Mode';
+        });
+    </script>
+
+    <button id="back-to-top" aria-label="Back to Top">Top</button>
+
+    
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.innerWidth < 768) return;
+
+            const intro = document.querySelector("#right-intro");
+            if (!intro) return;
+
+            const tl = gsap.timeline();
+            let isClosing = false; // Flag to prevent double-triggering the exit
+
+            // --- 1. DEFINE THE EXIT FUNCTION ---
+            const closeIntro = () => {
+                if (isClosing) return;
+                isClosing = true;
+
+                // Kill the main timeline so it doesn't keep running in the background
+                tl.kill();
+
+                // Create a dedicated exit timeline for a fast, responsive feel
+                const exitTl = gsap.timeline();
+
+                /* ROBOT FAST REVEAL & RUN */
+                exitTl.to(".robot-runner", { opacity: 1, duration: 0.2 });
+                exitTl.to(".robot-runner", {
+                    x: 400,
+                    duration: 0.8,
+                    ease: "power2.in"
+                }, "-=0.1");
+
+                /* PANEL SLIDE-OUT */
+                exitTl.to("#right-intro", {
+                    duration: 0.8,
+                    transform: "translateX(100%)",
+                    ease: "power3.inOut",
+                    onComplete: () => {
+                        intro.style.display = "none";
+                        // Remove scroll listener once closed
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }, "-=0.6");
+            };
+
+            // --- 2. THE SCROLL LISTENER ---
+            const handleScroll = () => {
+                if (window.scrollY > 20) { // Trigger after 20px of scrolling
+                    closeIntro();
+                }
+            };
+            window.addEventListener("scroll", handleScroll);
+
+            // --- 3. ORIGINAL ANIMATION SEQUENCE ---
+            /* PANEL SLIDE-IN */
+            tl.to("#right-intro", {
+                duration: 0.8,
+                transform: "translateX(0%)",
+                ease: "power3.out"
+            });
+
+            /* PARTICLES */
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement("div");
+                p.className = "particle";
+                p.style.position = "absolute";
+                p.style.width = "4px";
+                p.style.height = "4px";
+                p.style.background = "rgba(0,174,239,0.35)";
+                p.style.borderRadius = "50%";
+                p.style.left = Math.random() * 100 + "%";
+                p.style.top = "100%";
+                document.querySelector(".intro-particles").appendChild(p);
+
+                gsap.to(p, {
+                    y: -window.innerHeight - 100,
+                    duration: 4 + Math.random() * 4,
+                    delay: Math.random() * 2,
+                    repeat: -1,
+                    ease: "none"
+                });
+            }
+
+            /* SIGNAL LINE & PULSE */
+            tl.to(".signal-main", { height: "60%", duration: 0.8, ease: "power2.out" })
+                .to(".loading-dots", { opacity: 1, duration: 0.3 })
+                .to(".pulse", { opacity: 1, scale: 1.4, duration: 0.3, stagger: 0.15 })
+                .to(".pulse", { scale: 0.6, opacity: 0.4, duration: 0.3, stagger: 0.15 })
+                .to(".loading-dots", { opacity: 0, duration: 0.3 });
+
+            /* TEXT REVEAL */
+            tl.to(".t1", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t2", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t3", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t4", { opacity: 1, x: 0, duration: 0.6 });
+
+            /* ROBOT ARM/LEG LOOPS (Independent of timeline) */
+            const robotParts = [
+                { el: ".arm-left", r: 30 }, { el: ".arm-right", r: -30 },
+                { el: ".leg-left", r: -30 }, { el: ".leg-right", r: 30 }
+            ];
+            robotParts.forEach(part => {
+                gsap.to(part.el, { rotation: part.r, yoyo: true, repeat: -1, duration: 0.2, ease: "power1.inOut" });
+            });
+
+            // --- 4. AUTO-EXIT (If user doesn't scroll) ---
+            tl.to(".robot-runner", { opacity: 1, duration: 0.3, delay: 5 });
+            tl.to(".robot-runner", { x: 400, duration: 1.2, ease: "power2.inOut" }, "-=0.2");
+            tl.to("#right-intro", {
+                duration: 1,
+                transform: "translateX(100%)",
+                ease: "power3.inOut",
+                onComplete: () => {
+                    if (!isClosing) { // Only hide if scroll didn't already trigger it
+                        intro.style.display = "none";
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }
+            }, "-=0.6");
+        });
+    </script>
+    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e290b7bc8f584d41990f177692bdcf23"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

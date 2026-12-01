@@ -193,7 +193,7 @@
             <!--<span class="blueprint-badge">&#x4E92;&#x52A8;&#x6F14;&#x793A;</span>-->
             
             <h2 class="cta-headline">&#x4F53;&#x9A8C; AI &#x7F16;&#x6392;&#x7684;&#x5F3A;&#x5927;&#x80FD;&#x529B;</h2>
-            <p class="cta-sub">&#x8033;&#x542C;&#x4E3A;&#x865A;&#xFF0C;&#x773C;&#x89C1;&#x4E3A;&#x5B9E;&#x3002;&#x63A2;&#x7D22;&#x6211;&#x4EEC;&#x7684;&#x4E24;&#x4E2A;&#x5B9E;&#x65F6;&#x4EA4;&#x4E92;&#x73AF;&#x5883;&#xFF1A;&#x89C2;&#x770B;&#x6211;&#x4EEC;&#x7684;&#x591A;&#x667A;&#x80FD;&#x4F53;AI&#x56E2;&#x961F;&#x5B9E;&#x65F6;&#x89E3;&#x51B3;&#x590D;&#x6742;&#x96BE;&#x9898;&#xFF0C;&#x6216;&#x5728;&#x6211;&#x4EEC;&#x5168;&#x65B0;&#x7684;&#x52A8;&#x529B;&#x5B66;&#x6CBB;&#x7406;&#x5B9E;&#x9A8C;&#x5BA4;&#x4E2D;&#x5BF9;&#x60A8;&#x7684;&#x4E1A;&#x52A1;&#x672C;&#x4F53;&#x8FDB;&#x884C;&#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x3002;</p>
+            <p class="cta-sub">&#x773C;&#x89C1;&#x4E3A;&#x5B9E;&#x3002;&#x6B22;&#x8FCE;&#x4F53;&#x9A8C;&#x6211;&#x4EEC;&#x7684;&#x4E09;&#x5927;&#x5B9E;&#x65F6;&#x4EA4;&#x4E92;&#x73AF;&#x5883;&#xFF1A;&#x89C2;&#x770B;&#x4E3B;&#x6743;&#x591A;&#x667A;&#x80FD;&#x4F53; AI &#x56E2;&#x961F;&#x5B9E;&#x65F6;&#x653B;&#x514B;&#x590D;&#x6742;&#x4E1A;&#x52A1;&#x96BE;&#x9898;&#xFF0C;&#x5728; Kinetic &#x6CBB;&#x7406;&#x5B9E;&#x9A8C;&#x5BA4;&#x5BF9;&#x4F01;&#x4E1A;&#x672C;&#x4F53;&#x89C4;&#x5219;&#x8FDB;&#x884C;&#x538B;&#x529B;&#x6D4B;&#x8BD5;&#xFF0C;&#x6216;&#x5728; AI &#x98CE;&#x9669;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;&#x4E2D;&#x5168;&#x9762;&#x5BA1;&#x8BA1;&#x60A8;&#x7684; AI &#x5B89;&#x5168;&#x9632;&#x62A4;&#x4F53;&#x7CFB;&#x3002;</p>
             
             <div class="cta-buttons" style="flex-wrap: wrap; gap: 1rem;">
                 <a href="demo.html" class="btn" style="min-width: 260px;">
@@ -201,6 +201,9 @@
                 </a>
                 <a href="stress-test-lab.html" class="btn btn-pulse" style="min-width: 260px; background: var(--badge-bg); color: var(--badge-text);">
                     <i class="fas fa-atom" style="margin-right: 6px;"></i> &#x542F;&#x52A8;&#x52A8;&#x529B;&#x5B66;&#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x5B9E;&#x9A8C;&#x5BA4;
+                </a>
+                <a href="ai-risk-simulator.html" class="btn-secondary" style="min-width: 260px; padding: 0.75rem 1.5rem;">
+                    <i class="fas fa-shield-halved" style="margin-right: 6px;"></i> &#x542F;&#x52A8; AI &#x98CE;&#x9669;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;
                 </a>
             </div>
 
@@ -533,6 +536,16 @@
                         <h4>&#x8D44;&#x6E90;&#x4E0E;&#x652F;&#x6301;</h4>
                         <ul>
                                 <li>
+                                    <a href="ai-risk-simulator.html">
+                                        AI &#x98CE;&#x9669;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-risk-simulator-guide.html">
+                                        AI&#x98CE;&#x9669;&#x6A21;&#x62DF;&#x5668;&#x6307;&#x5357;
+                                    </a>
+                                </li>
+                                <li>
                                     <a href="stress-test-lab.html">
                                         &#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x5B9E;&#x9A8C;&#x5BA4;
                                     </a>
@@ -622,7 +635,7 @@
         /*gsap.from(".cta-block .blueprint-badge", { duration: 1, opacity: 0, y: -20, ease: "power2.out", delay: 1.1 });*/
         gsap.from(".cta-block h2", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.3 });
         gsap.from(".cta-block p", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.5 });
-        gsap.from(".cta-block .btn", { duration: 1, opacity: 0, scale: 0.9, ease: "back.out(1.7)", delay: 1.7 });
+        gsap.from(".cta-block .btn, .cta-block .btn-secondary", { duration: 1, opacity: 0, scale: 0.9, ease: "back.out(1.7)", delay: 1.7 });
     };
 </script>
 

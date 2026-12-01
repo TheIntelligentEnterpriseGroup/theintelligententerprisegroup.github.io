@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+    <meta name="robots" content="index, follow" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content='&#x57FA;&#x4E8E; MIT AI &#x98CE;&#x9669;&#x7F13;&#x89E3;&#x77E5;&#x8BC6;&#x5E93;&#x4E0E; PRIMER &#x6807;&#x51C6;&#x7684;&#x7EAF;&#x524D;&#x7AEF;&#x4EA4;&#x4E92;&#x5F0F; AI &#x98CE;&#x9669;&#x7F13;&#x89E3;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;&#x3002;&#x5BA1;&#x8BA1;&#x63A7;&#x5236;&#x63AA;&#x65BD;&#x8986;&#x76D6;&#x7387;&#x3001;&#x8BC6;&#x522B;&#x6CBB;&#x7406;&#x76F2;&#x70B9;&#x3001;&#x8FD0;&#x884C;&#x5B89;&#x5168;&#x4E8B;&#x4EF6;&#x6A21;&#x62DF;&#xFF0C;&#x5E76;&#x5BFC;&#x51FA;&#x53EF;&#x5BA1;&#x8BA1;&#x7684; PRIMER &#x89C4;&#x8303;&#x3002;' />
+    <title>AI &#x98CE;&#x9669;&#x7F13;&#x89E3;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668; | The Intelligent Enterprise Group</title>
+
+    <style>
+        html { background-color: #3B3A47; }
+    </style>
+    <script>
+        (function () {
+            const key = 'preferredTheme';
+            const stored = localStorage.getItem(key);
+            //const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = stored || 'dark'/*(systemDark ? 'dark' : 'light')*/;
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            } else {
+                document.documentElement.classList.remove('dark-mode');
+            }
+        })();
+    </script>
+
+
+        <link rel="alternate" hreflang="en" href="https://theintelligententerprisegroup.com/ai-risk-simulator.html" />
+        <link rel="alternate" hreflang="fr" href="https://theintelligententerprisegroup.com/fr/ai-risk-simulator.html" />
+        <link rel="alternate" hreflang="de" href="https://theintelligententerprisegroup.com/de/ai-risk-simulator.html" />
+        <link rel="alternate" hreflang="es" href="https://theintelligententerprisegroup.com/es/ai-risk-simulator.html" />
+        <link rel="alternate" hreflang="pt" href="https://theintelligententerprisegroup.com/pt/ai-risk-simulator.html" />
+        <link rel="alternate" hreflang="zh" href="https://theintelligententerprisegroup.com/zh/ai-risk-simulator.html" />
+        <link rel="alternate" hreflang="ja" href="https://theintelligententerprisegroup.com/ja/ai-risk-simulator.html" />
+        <link rel="alternate" hreflang="ar" href="https://theintelligententerprisegroup.com/ar/ai-risk-simulator.html" />
+
+
+    <link rel="alternate" hreflang="x-default" href="https://theintelligententerprisegroup.com/ai-risk-simulator.html" />
+
+    <link rel="canonical" href="https://theintelligententerprisegroup.com/zh/ai-risk-simulator.html" />
+
+
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/css/all.min.css" />
+
+    <script src="/js/lang-switcher.js" defer></script>
+
+    <script>
+        (function () {
+            if (localStorage.getItem('currentLang')) return;
+            const supported = [
+                     { code: "en" } ,
+                     { code: "fr" } ,
+                     { code: "de" } ,
+                     { code: "es" } ,
+                     { code: "pt" } ,
+                     { code: "zh" } ,
+                     { code: "ja" } ,
+                     { code: "ar" } 
+            ];
+            const defaultLang = "zh";
+            const navLangs = navigator.languages || [navigator.language || navigator.userLanguage];
+            let detected = null;
+            for (const nav of navLangs) {
+                const code = nav.toLowerCase().split('-')[0];
+                if (supported.find(s => s.code.toLowerCase() === code)) {
+                    detected = code;
+                    break;
+                }
+            }
+            const lang = detected || defaultLang;
+            localStorage.setItem('currentLang', lang);
+            document.documentElement.lang = lang;
+        })();
+    </script>
+
+    <!-- Organization structured data (JSON-LD) -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "The Intelligent Enterprise Group",
+          "url": "https://theintelligententerprisegroup.com/",
+          "logo": "https://theintelligententerprisegroup.com/images/tieg-logo.png",
+          "sameAs": []
+        }
+    </script>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+    
+    <link rel="stylesheet" href="/css/ai-risk-simulator.css" />
+    <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"WebApplication","name":"AI \u98CE\u9669\u7F13\u89E3\u98DE\u884C\u6A21\u62DF\u5668","applicationCategory":"BusinessApplication","operatingSystem":"\u4EFB\u610F\u7CFB\u7EDF\uFF08\u6D4F\u89C8\u5668\u672C\u5730\u8FD0\u884C\uFF09","url":"https://theintelligententerprisegroup.com/zh/ai-risk-simulator.html","description":"\u7EAF\u524D\u7AEF\u4EA4\u4E92\u5F0F AI \u98CE\u9669\u7F13\u89E3\u98DE\u884C\u6A21\u62DF\u5668\uFF0C\u6DB5\u76D6 17 \u4E2A\u9886\u57DF\u4E0E 9 \u7C7B\u5DE5\u5177\u7684\u5177\u4F53\u9632\u62A4\u63AA\u65BD\u3001\u76F2\u70B9\u8BCA\u65AD\u77E9\u9635\u3001\u5B89\u5168\u4E8B\u4EF6\u6A21\u62DF\u53CA PRIMER \u62A5\u544A\u6807\u51C6\u3002","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"The Intelligent Enterprise Group","url":"https://theintelligententerprisegroup.com/"}}
+    </script>
+
+
+</head>
+<body>
+    <header x-data="{ open: false }">
+        <div class="container header-top">
+            <div class="logo"></div>
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-checkbox" aria-label="Select theme"/>
+                    <span class="slider round"></span>
+                </label>
+                <span id="theme-label">浅色模式</span>
+                <span class="lang-switcher">
+                    <label for="lang-select" class="lang-label">🌐 语言：</label>
+
+                    <!-- Language switcher -->
+                    <select id="lang-select" class="lang-select">
+                        <option value="en" data-path="/">English</option>
+                        <option value="fr" data-path="/fr/">Fran&#xE7;ais</option>
+                        <option value="de" data-path="/de/">Deutsch</option>
+                        <option value="es" data-path="/es/">Espa&#xF1;ol</option>
+                        <option value="pt" data-path="/pt/">Portugu&#xEA;s</option>
+                        <option value="zh" data-path="/zh/">&#x4E2D;&#x6587;</option>
+                        <option value="ja" data-path="/ja/">&#x65E5;&#x672C;&#x8A9E;</option>
+                        <option value="ar" data-path="/ar/">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option>
+                    </select>
+
+                </span>
+            </div>
+        </div>
+        
+        <div class="container header-nav">
+            <button @click="open = !open" class="menu-toggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="var(--nav-link-color)" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+                </svg>
+            </button>
+
+            <nav class="main-nav" :class="{ 'open': open }">
+                <ul>
+                    <li><a href="index.html" class="">&#x9996;&#x9875;</a></li>
+                    <li><a href="about.html" class="">&#x5173;&#x4E8E;&#x6211;&#x4EEC;</a></li>
+                    <li><a href="services.html" class="">&#x670D;&#x52A1;&#x4E0E;&#x89E3;&#x51B3;&#x65B9;&#x6848;</a></li>
+                    <li><a href="case-studies.html" class="">&#x6848;&#x4F8B;&#x7814;&#x7A76;</a></li>
+                    <li><a href="resources.html" class="">&#x8D44;&#x6E90;&#x4E0E;&#x6D1E;&#x5BDF;</a></li>
+                    <li><a href="partners.html" class="">&#x5408;&#x4F5C;&#x4F19;&#x4F34;&#x4E0E;&#x8054;&#x76DF;</a></li>                    
+                    <li><a href="contact.html" class="">&#x8054;&#x7CFB;&#x4E0E;&#x54A8;&#x8BE2;</a></li>
+                    <li class="has-submenu"
+                        x-data="{ openSub: false }"
+                        @mouseenter="openSub = true"
+                        @mouseleave="openSub = false">
+                      <button @click="openSub = !openSub"
+                              aria-haspopup="true"
+                              :aria-expanded="openSub.toString()">
+                        &#x4FE1;&#x606F;
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M3 4l3 3 3-3" fill="currentColor"/>
+                        </svg>
+                      </button>
+                      <ul class="submenu" x-show="openSub" @click.outside="openSub = false">
+                        <li><a href="careers.html" class="">&#x804C;&#x4E1A;&#x673A;&#x4F1A;</a></li>
+                        <li><a href="faqs.html" class="">&#x5E38;&#x89C1;&#x95EE;&#x9898;</a></li>
+                        <li><a href="legal.html" class="">&#x6CD5;&#x5F8B;&#x4E0E;&#x653F;&#x7B56;</a></li>
+                      </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+
+<section class="kinetic-lab-hero rfs-hero">
+    <div class="container">
+        <span class="kinetic-eyebrow-badge">
+            <i class="fas fa-shield-halved"></i> &#x4EA4;&#x4E92;&#x5F0F;&#x6CBB;&#x7406;&#x5DE5;&#x4F5C;&#x53F0; &#x2022; 100% &#x6D4F;&#x89C8;&#x5668;&#x672C;&#x5730;&#x8FD0;&#x884C;
+        </span>
+        <h1>AI &#x98CE;&#x9669;&#x7F13;&#x89E3;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;</h1>
+        <p class="kinetic-hero-sub">&#x5728;&#x6B63;&#x5F0F;&#x90E8;&#x7F72;&#x524D;&#x5BF9;&#x60A8;&#x7684; AI &#x5B89;&#x5168;&#x9632;&#x62A4;&#x4F53;&#x7CFB;&#x8FDB;&#x884C;&#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x3002;&#x8DE8;&#x8D8A; AI &#x7CFB;&#x7EDF;&#x3001;&#x7EC4;&#x7EC7;&#x7BA1;&#x7406;&#x4E0E;&#x793E;&#x4F1A;&#x751F;&#x6001;&#x4E09;&#x4E2A;&#x5C42;&#x9762;&#x6620;&#x5C04;&#x5177;&#x4F53;&#x63A7;&#x5236;&#x63AA;&#x65BD;&#xFF0C;&#x8BC6;&#x522B;&#x5355;&#x4E00;&#x624B;&#x6BB5;&#x4F9D;&#x8D56;&#x5BFC;&#x81F4;&#x7684;&#x76F2;&#x70B9;&#xFF0C;&#x6A21;&#x62DF;&#x771F;&#x5B9E;&#x6545;&#x969C;&#x4E0E;&#x653B;&#x51FB;&#x4E8B;&#x4EF6;&#xFF0C;&#x5E76;&#x751F;&#x6210;&#x53EF;&#x5BA1;&#x8BA1;&#x7684; PRIMER &#x89C4;&#x8303;&#x2014;&#x2014;&#x5168;&#x7A0B;&#x65E0;&#x4EFB;&#x4F55;&#x6570;&#x636E;&#x79BB;&#x5F00;&#x60A8;&#x7684;&#x6D4F;&#x89C8;&#x5668;&#x3002;</p>
+    </div>
+</section>
+
+<section class="kinetic-lab-section">
+    <div class="kinetic-workbench-container rfs-workbench" id="rfs-workbench">
+
+        <!-- 3-STEP QUICK GUIDE BANNER -->
+        <div class="kinetic-guide-banner">
+            <div class="guide-banner-top">
+                <div class="guide-banner-title">
+                    <i class="fas fa-plane-departure"></i>
+                    <span>&#x4E09;&#x6B65;&#x98DE;&#x884C;&#x524D;&#x68C0;&#x67E5;&#xFF1A;&#x5982;&#x4F55;&#x4F7F;&#x7528;&#x672C;&#x6A21;&#x62DF;&#x5668;</span>
+                </div>
+                <div class="guide-banner-actions">
+                    <button type="button" class="guide-help-toggle-btn" id="rfs-explainer-btn">
+                        <i class="fas fa-circle-info"></i> &#x4E3A;&#x4EC0;&#x4E48;&#x5F00;&#x53D1;&#x6B64;&#x5DE5;&#x5177;
+                    </button>
+                    <a href="ai-risk-simulator-guide.html" class="guide-help-toggle-btn" style="text-decoration:none;">
+                        <i class="fas fa-book-open"></i> &#x7528;&#x6237;&#x624B;&#x518C;
+                    </a>
+                </div>
+            </div>
+
+            <div class="guide-explainer-drawer" id="rfs-explainer-drawer" style="display:none;">
+                <strong>专为一线实践者打造，而非学术文献综述：</strong> 大多数 AI 治理 PDF 充斥着数百页抽象原则。本模拟器将 <em>MIT FutureTech AI Risk Mitigation Repository</em> 中真正实用的三大工具转化为可操作的工作台：(1) 涵盖 17 个领域与 9 类杠杆的具体防护措施目录，(2) 具备实时事件压力测试的<strong>领域 × 手段</strong>双轴盲点诊断矩阵，以及 (3) 用于识破空泛“安全洗白（Safety Washing）”的 <strong>PRIMER</strong> 报告标准。<strong>没有任何数据会离开您的浏览器</strong>——所有计算均在本地 JavaScript 中完成。
+            </div>
+
+            <div class="guide-steps-grid">
+                <div class="guide-step-card active" data-goto-tab="catalog">
+                    <div class="gs-header">
+                        <span class="gs-title">1. &#x914D;&#x7F6E;&#x4EFB;&#x52A1;&#x573A;&#x666F;&#x4E0E;&#x63A7;&#x5236;&#x63AA;&#x65BD;</span>
+                        <span class="gs-action-pill">&#x63A7;&#x5236;&#x63AA;&#x65BD;&#x76EE;&#x5F55;</span>
+                    </div>
+                    <p class="gs-desc">&#x9009;&#x62E9;&#x8D34;&#x8FD1;&#x5B9E;&#x6218;&#x7684;&#x4F01;&#x4E1A;&#x9884;&#x8BBE;&#x6216;&#x4ECE;&#x7A7A;&#x767D;&#x65B9;&#x6848;&#x5F00;&#x59CB;&#xFF0C;&#x5728; AI &#x7CFB;&#x7EDF;&#x3001;&#x7EC4;&#x7EC7;&#x4E0E;&#x751F;&#x6001;&#x4E09;&#x4E2A;&#x5C42;&#x7EA7;&#x542F;&#x7528;&#x5177;&#x4F53;&#x5B89;&#x5168;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#x3002;</p>
+                </div>
+                <div class="guide-step-card" data-goto-tab="radar">
+                    <div class="gs-header">
+                        <span class="gs-title">2. &#x5BA1;&#x8BA1;&#x76F2;&#x70B9;&#x5E76;&#x8FD0;&#x884C;&#x538B;&#x529B;&#x6D4B;&#x8BD5;</span>
+                        <span class="gs-action-pill gold">&#x4E8B;&#x4EF6;&#x98DE;&#x884C;&#x6D4B;&#x8BD5;</span>
+                    </div>
+                    <p class="gs-desc">&#x67E5;&#x770B;&#x5B9E;&#x65F6;&#x201C;&#x9886;&#x57DF; &#xD7; &#x624B;&#x6BB5;&#x201D;&#x8986;&#x76D6;&#x77E9;&#x9635;&#xFF0C;&#x6392;&#x67E5; 7 &#x7C7B;&#x6700;&#x5E38;&#x88AB;&#x5FFD;&#x89C6;&#x7684;&#x6CBB;&#x7406;&#x7F3A;&#x53E3;&#xFF0C;&#x5E76;&#x5411;&#x60A8;&#x7684;&#x9632;&#x5FA1;&#x4F53;&#x7CFB;&#x53D1;&#x8D77;&#x771F;&#x5B9E;&#x6545;&#x969C;&#x4E0E;&#x653B;&#x51FB;&#x6A21;&#x62DF;&#x3002;</p>
+                </div>
+                <div class="guide-step-card" data-goto-tab="primer">
+                    <div class="gs-header">
+                        <span class="gs-title">3. &#x4F7F;&#x7528; PRIMER &#x8D28;&#x68C0;&#x5E76;&#x5BFC;&#x51FA;</span>
+                        <span class="gs-action-pill emerald">&#x7A7A;&#x6CDB;&#x58F0;&#x660E;&#x68C0;&#x6D4B;&#x5668; &amp; Mermaid</span>
+                    </div>
+                    <p class="gs-desc">&#x5C06;&#x6A21;&#x7CCA;&#x7684;&#x5B89;&#x5168;&#x627F;&#x8BFA;&#x8F6C;&#x5316;&#x4E3A;&#x53EF;&#x6838;&#x67E5;&#x7684; PRIMER &#x89C4;&#x8303;&#xFF0C;&#x5B9E;&#x65F6;&#x6E32;&#x67D3; Mermaid &#x67B6;&#x6784;&#x56FE;&#xFF0C;&#x5E76;&#x5BFC;&#x51FA;&#x4E3A; Markdown &#x6216; JSON &#x6587;&#x4EF6;&#x3002;</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIVE TELEMETRY RIBBON -->
+        <div class="kinetic-telemetry-ribbon">
+            <div class="rfs-telemetry-metrics">
+                <div class="telemetry-item">
+                    <span class="telemetry-label">&#x5DF2;&#x542F;&#x7528;&#x63A7;&#x5236;&#x9879;:</span>
+                    <span class="telemetry-value accent-cyan" id="rfs-kpi-controls">—</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">&#x7EB5;&#x6DF1;&#x9632;&#x5FA1;&#x8BC4;&#x5206;:</span>
+                    <span class="telemetry-value accent-emerald" id="rfs-kpi-score">0%</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">&#x66B4;&#x9732;&#x7684;&#x76F2;&#x70B9;:</span>
+                    <span class="telemetry-value accent-crimson" id="rfs-kpi-blindspots">—</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="telemetry-label">&#x901A;&#x8FC7;&#x7684; PRIMER &#x89C4;&#x8303;:</span>
+                    <span class="telemetry-value" id="rfs-kpi-primer">0</span>
+                </div>
+            </div>
+            <div class="rfs-telemetry-actions">
+                <button type="button" class="kinetic-util-btn" id="rfs-btn-export-md">
+                    <i class="fas fa-file-arrow-down"></i> &#x5BFC;&#x51FA;&#x62A5;&#x544A; (.md)
+                </button>
+                <button type="button" class="kinetic-util-btn rfs-util-secondary" id="rfs-btn-export-json">
+                    <i class="fas fa-floppy-disk"></i> &#x4FDD;&#x5B58;&#x4F1A;&#x8BDD; (.json)
+                </button>
+                <label class="kinetic-util-btn rfs-util-secondary" style="cursor:pointer;">
+                    <i class="fas fa-folder-open"></i> &#x52A0;&#x8F7D;&#x4F1A;&#x8BDD;
+                    <input type="file" id="rfs-import-json" accept=".json" style="display:none;" />
+                </label>
+                <button type="button" class="kinetic-util-btn rfs-util-secondary" id="rfs-btn-reset">
+                    <i class="fas fa-rotate-left"></i> &#x91CD;&#x7F6E;&#x4EFB;&#x52A1;
+                </button>
+                <button type="button" class="kinetic-util-btn" id="rfs-btn-fullscreen">
+                    <i class="fas fa-expand"></i> <span id="rfs-fullscreen-label">&#x5168;&#x5C4F;&#x663E;&#x793A;</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN COCKPIT GRID -->
+        <div class="kinetic-main-grid rfs-main-grid">
+
+            <!-- LEFT DECK: MISSION PRESETS + FILTERS -->
+            <aside class="kinetic-left-deck">
+                <div class="deck-panel">
+                    <div class="deck-panel-header">
+                        <i class="fas fa-crosshairs"></i>
+                        <span>&#x4EFB;&#x52A1;&#x9884;&#x8BBE;&#xFF08;&#x4F01;&#x4E1A;&#x5E94;&#x7528;&#x573A;&#x666F;&#xFF09;</span>
+                    </div>
+                    <div class="scenario-selector-list" id="rfs-preset-list">
+                        <!-- Rendered dynamically from SimData.Presets -->
+                    </div>
+                </div>
+
+                <div class="deck-panel">
+                    <div class="deck-panel-header">
+                        <i class="fas fa-sliders"></i>
+                        <span>&#x7B5B;&#x9009;&#x5177;&#x4F53;&#x63A7;&#x5236;&#x63AA;&#x65BD;</span>
+                    </div>
+                    <div class="deck-controls-body">
+                        <div class="control-group">
+                            <label for="rfs-search" class="control-label-row">
+                                <span><i class="fas fa-magnifying-glass"></i> &#x641C;&#x7D22;&#x9632;&#x62A4;&#x63AA;&#x65BD;</span>
+                            </label>
+                            <input type="text" id="rfs-search" class="rfs-input" placeholder="&#x4F8B;&#x5982;&#xFF1A;&#x62A4;&#x680F;&#x3001;&#x7D27;&#x6025;&#x505C;&#x6B62;&#x3001;C2PA&#x3001;&#x5BA1;&#x8BA1;..." />
+                        </div>
+
+                        <div class="control-group">
+                            <label for="rfs-filter-locus" class="control-label-row"><span>&#x4F5C;&#x7528;&#x5C42;&#x7EA7;&#xFF08;Locus&#xFF09;</span></label>
+                            <select id="rfs-filter-locus" class="sector-select"></select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="rfs-filter-instrument" class="control-label-row"><span>&#x5E72;&#x9884;&#x6760;&#x6746;&#xFF08;&#x624B;&#x6BB5;&#xFF09;</span></label>
+                            <select id="rfs-filter-instrument" class="sector-select"></select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="rfs-filter-actor" class="control-label-row"><span>&#x8D23;&#x4EFB;&#x4E3B;&#x4F53;</span></label>
+                            <select id="rfs-filter-actor" class="sector-select"></select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="rfs-filter-stage" class="control-label-row"><span>AI &#x751F;&#x547D;&#x5468;&#x671F;&#x9636;&#x6BB5;</span></label>
+                            <select id="rfs-filter-stage" class="sector-select"></select>
+                        </div>
+
+                        <div class="control-quick-btns">
+                            <button type="button" class="kinetic-action-btn outline" id="rfs-filter-active-only">
+                                <i class="fas fa-check-double"></i> &#x4EC5;&#x770B;&#x5DF2;&#x542F;&#x7528;
+                            </button>
+                            <button type="button" class="kinetic-action-btn outline" id="rfs-filter-clear">
+                                <i class="fas fa-eraser"></i> &#x6E05;&#x7A7A;&#x7B5B;&#x9009;
+                            </button>
+                        </div>
+
+                        <div class="metamodel-mini-stats" id="rfs-layer-breakdown">
+                            <!-- Live layer breakdown rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT CENTER STAGE -->
+            <div class="kinetic-center-stage">
+
+                <!-- 4-CARD KPI STRIP -->
+                <div class="kinetic-kpi-strip">
+                    <div class="kpi-card">
+                        <span class="kpi-title">&#x5F53;&#x524D;&#x4EFB;&#x52A1;&#x914D;&#x7F6E;</span>
+                        <span class="kpi-main-val rfs-kpi-mission" id="rfs-active-mission-name">—</span>
+                        <span class="kpi-sub-val" id="rfs-active-mission-focus">&#x8BF7;&#x5728;&#x5DE6;&#x4FA7;&#x9009;&#x62E9;&#x4E00;&#x4E2A;&#x573A;&#x666F;&#x9884;&#x8BBE;</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-title">&#x5C42;&#x7EA7;&#x5747;&#x8861;&#xFF08;&#x7CFB;&#x7EDF; / &#x7EC4;&#x7EC7; / &#x751F;&#x6001;&#xFF09;</span>
+                        <span class="kpi-main-val accent-cyan" id="rfs-layer-ratio">0 / 0 / 0</span>
+                        <span class="kpi-sub-val" id="rfs-layer-verdict">&#x6B63;&#x5728;&#x68C0;&#x67E5;&#x5C42;&#x7EA7;&#x8986;&#x76D6;...</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-title">&#x624B;&#x6BB5;&#x7EC4;&#x5408;&#xFF08;&#x544A;&#x77E5; / &#x6CBB;&#x7406; / &#x5B9E;&#x65BD;&#xFF09;</span>
+                        <span class="kpi-main-val" id="rfs-func-ratio">0 / 0 / 0</span>
+                        <span class="kpi-sub-val" id="rfs-func-verdict">&#x6B63;&#x5728;&#x68C0;&#x67E5;&#x5355;&#x4E00;&#x624B;&#x6BB5;&#x8106;&#x5F31;&#x6027;...</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-title">&#x98DE;&#x884C;&#x5C31;&#x7EEA;&#x72B6;&#x6001;</span>
+                        <span class="kpi-tier-badge tier-lvl-2" id="rfs-readiness-badge">&#x8BCA;&#x65AD;&#x4E2D;...</span>
+                        <span class="kpi-sub-val" id="rfs-readiness-hint">&#x8BF7;&#x5728;&#x6807;&#x7B7E;&#x9875; 2 &#x8FD0;&#x884C;&#x4E8B;&#x4EF6;&#x538B;&#x529B;&#x6D4B;&#x8BD5;</span>
+                    </div>
+                </div>
+
+                <!-- STAGE TABS PANEL -->
+                <div class="stage-panel">
+                    <div class="stage-tabs-header">
+                        <div class="stage-tab-buttons" role="tablist">
+                            <button type="button" class="stage-tab-btn active" data-tab="catalog">
+                                <i class="fas fa-toolbox"></i> 1. &#x63A7;&#x5236;&#x63AA;&#x65BD;&#x76EE;&#x5F55;
+                            </button>
+                            <button type="button" class="stage-tab-btn" data-tab="radar">
+                                <i class="fas fa-bullseye"></i> 2. &#x76F2;&#x70B9;&#x96F7;&#x8FBE;&#x4E0E;&#x4E8B;&#x4EF6;&#x6A21;&#x62DF;
+                                <span class="tab-count-badge" id="rfs-tab-blindspot-badge">7</span>
+                            </button>
+                            <button type="button" class="stage-tab-btn" data-tab="primer">
+                                <i class="fas fa-clipboard-check"></i> 3. PRIMER &#x6784;&#x5EFA;&#x5668;&#xFF08;&#x7A7A;&#x6CDB;&#x58F0;&#x660E;&#x68C0;&#x6D4B;&#xFF09;
+                                <span class="tab-count-badge" id="rfs-tab-primer-badge">0</span>
+                            </button>
+                            <button type="button" class="stage-tab-btn" data-tab="mermaid">
+                                <i class="fas fa-diagram-project"></i> 4. &#x5B9E;&#x65F6; Mermaid &#x56FE;&#x8868;&#x4E0E;&#x5BFC;&#x51FA;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 1: CONCRETE CONTROLS CATALOG -->
+                    <div class="rfs-tab-pane active" id="rfs-pane-catalog">
+                        <div class="rfs-pane-toolbar">
+                            <div class="rfs-pane-intro"><strong>工具 1 — 可落地防护措施菜单：</strong> 开启或关闭具体控制项、跟踪实施状态（<em>计划中 / 试点中 / 已上线</em>），或将任意控制项一键导入 <strong>PRIMER 规范构建器</strong>。</div>
+                            <span class="rfs-result-count" id="rfs-catalog-count">&#x6B63;&#x5728;&#x52A0;&#x8F7D;&#x63A7;&#x5236;&#x63AA;&#x65BD;...</span>
+                        </div>
+                        <div class="rfs-catalog-grid" id="rfs-catalog-grid">
+                            <!-- Rendered dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: BLIND-SPOT RADAR & INCIDENT FLIGHT TEST -->
+                    <div class="rfs-tab-pane" id="rfs-pane-radar" style="display:none;">
+                        <div class="rfs-radar-section">
+                            <!-- INCIDENT FLIGHT SIMULATOR -->
+                            <div class="rfs-incident-box">
+                                <div class="rfs-section-head">
+                                    <div>
+                                        <h3><i class="fas fa-jet-fighter-up"></i> &#x5B9E;&#x65F6;&#x4E8B;&#x4EF6;&#x98DE;&#x884C;&#x6D4B;&#x8BD5;&#xFF08;&#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x5F53;&#x524D;&#x9632;&#x7EBF;&#xFF09;</h3>
+                                        <p>&#x9009;&#x62E9;&#x4E00;&#x4E2A;&#x771F;&#x5B9E;&#x7684; AI &#x6545;&#x969C;&#x6216;&#x653B;&#x51FB;&#x573A;&#x666F;&#xFF0C;&#x9488;&#x5BF9;&#x60A8;&#x5F53;&#x524D;&#x542F;&#x7528;&#x7684;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#x8FD0;&#x884C;&#x6A21;&#x62DF;&#xFF0C;&#x67E5;&#x770B;&#x54EA;&#x4E9B;&#x9632;&#x7EBF;&#x6210;&#x529F;&#x62E6;&#x622A;&#x3001;&#x54EA;&#x4E9B;&#x73AF;&#x8282;&#x51FA;&#x73B0;&#x7A81;&#x7834;&#x3002;</p>
+                                    </div>
+                                </div>
+
+                                <div class="rfs-incident-controls">
+                                    <select id="rfs-incident-select" class="sector-select rfs-incident-dropdown"></select>
+                                    <button type="button" class="kinetic-action-btn gold rfs-run-sim-btn" id="rfs-run-incident-btn">
+                                        <i class="fas fa-play"></i> &#x8FD0;&#x884C;&#x4E8B;&#x4EF6;&#x6A21;&#x62DF;
+                                    </button>
+                                </div>
+
+                                <div id="rfs-incident-results" class="rfs-incident-results" style="display:none;">
+                                    <!-- Simulation trace rendered here -->
+                                </div>
+                            </div>
+
+                            <!-- DIAGNOSTIC ALERTS -->
+                            <div id="rfs-diagnostic-alerts" class="rfs-alerts-stack"></div>
+
+                            <!-- 7 HIGH-PRIORITY BLIND SPOTS -->
+                            <div class="rfs-subsection">
+                                <h3><i class="fas fa-eye-slash"></i> 7 &#x5927;&#x9AD8;&#x4F18;&#x5148;&#x7EA7;&#x76F2;&#x70B9;&#xFF08;&#x5B9E;&#x8DF5;&#x4E2D;&#x5E38;&#x88AB;&#x5FFD;&#x89C6;&#xFF09;</h3>
+                                <div class="rfs-blindspot-grid" id="rfs-blindspot-grid"></div>
+                            </div>
+
+                            <!-- DOMAIN x INSTRUMENT MATRIX -->
+                            <div class="rfs-subsection">
+                                <div class="rfs-section-head">
+                                    <div>
+                                        <h3><i class="fas fa-table-cells"></i> &#x5B9E;&#x65F6;&#x201C;&#x9886;&#x57DF; &#xD7; &#x624B;&#x6BB5;&#x201D;&#x8986;&#x76D6;&#x77E9;&#x9635;&#xFF08;17 &#xD7; 9&#xFF09;</h3>
+                                        <p>&#x70B9;&#x51FB;&#x4EFB;&#x610F;&#x9AD8;&#x4EAE;&#x6216;&#x7A7A;&#x767D;&#x5355;&#x5143;&#x683C;&#xFF0C;&#x5373;&#x53EF;&#x5C06;&#x63A7;&#x5236;&#x76EE;&#x5F55;&#x7CBE;&#x51C6;&#x7B5B;&#x9009;&#x81F3;&#x8BE5;&#x9886;&#x57DF;&#x4E0E;&#x624B;&#x6BB5;&#x7EC4;&#x5408;&#x3002;</p>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="rfs-matrix-table" id="rfs-matrix-table"></table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: PRIMER SPEC BUILDER & BS-DETECTOR -->
+                    <div class="rfs-tab-pane" id="rfs-pane-primer" style="display:none;">
+                        <div class="rfs-primer-layout">
+                            <div class="rfs-primer-presets-bar">
+                                <span class="rfs-presets-label"><i class="fas fa-flask-vial"></i> &#x4F7F;&#x7528;&#x771F;&#x5B9E;&#x6848;&#x4F8B;&#x6D4B;&#x8BD5;&#x7A7A;&#x6CDB;&#x58F0;&#x660E;&#x68C0;&#x6D4B;&#x5668;&#xFF1A;</span>
+                                <div class="rfs-preset-chips" id="rfs-primer-demo-chips">
+                                    <!-- Populated dynamically from SimData.PrimerDemoChips -->
+                                </div>
+                            </div>
+
+                            <div class="rfs-primer-grid">
+                                <!-- LEFT: 8-ITEM FORM -->
+                                <div class="rfs-primer-form-card">
+                                    <h3><i class="fas fa-pen-to-square"></i> 8 &#x9879; PRIMER &#x89C4;&#x8303;&#x8868;&#x5355;</h3>
+
+                                    <div class="rfs-form-group-label">&#x8EAB;&#x4EFD;&#x6807;&#x8BC6;</div>
+                                    <div class="rfs-field">
+                                        <label for="p-name">1. &#x7F13;&#x89E3;&#x63AA;&#x65BD;&#x540D;&#x79F0;&#xFF08;&#x9762;&#x5411;&#x5177;&#x4F53;&#x52A8;&#x4F5C;&#x3001;&#x5355;&#x4E00;&#x4E0D;&#x53EF;&#x62C6;&#x5206;&#x7684;&#x5E72;&#x9884;&#xFF09;</label>
+                                        <input type="text" id="p-name" class="rfs-input" placeholder="&#x4F8B;&#x5982;&#xFF1A;&#x5728;&#x6A21;&#x578B;&#x8BAD;&#x7EC3;&#x524D;&#x5B9A;&#x4E49;&#x5371;&#x9669;&#x80FD;&#x529B;&#x98CE;&#x9669;&#x9608;&#x503C;" />
+                                    </div>
+                                    <div class="rfs-field-row">
+                                        <div class="rfs-field">
+                                            <label for="p-role">2. &#x63AA;&#x65BD;&#x89D2;&#x8272;</label>
+                                            <select id="p-role" class="sector-select"></select>
+                                        </div>
+                                        <div class="rfs-field">
+                                            <label for="p-status">&#x5B9E;&#x65BD;&#x72B6;&#x6001;</label>
+                                            <select id="p-status" class="sector-select"></select>
+                                        </div>
+                                    </div>
+
+                                    <div class="rfs-form-group-label">&#x6CBB;&#x7406;&#x76EE;&#x7684;</div>
+                                    <div class="rfs-field">
+                                        <label for="p-risk">3. &#x9488;&#x5BF9;&#x98CE;&#x9669;&#xFF08;&#x5177;&#x4F53;&#x5371;&#x5BB3;&#x6216;&#x5931;&#x6548;&#x6A21;&#x5F0F;&#xFF09;</label>
+                                        <select id="p-risk" class="sector-select"></select>
+                                    </div>
+                                    <div class="rfs-field-row">
+                                        <div class="rfs-field">
+                                            <label for="p-domain">4. &#x76EE;&#x6807;&#xFF08;&#x7F13;&#x89E3;&#x9886;&#x57DF;&#xFF09;</label>
+                                            <select id="p-domain" class="sector-select"></select>
+                                        </div>
+                                        <div class="rfs-field">
+                                            <label for="p-instrument">5. &#x673A;&#x5236;&#xFF08;&#x7F13;&#x89E3;&#x624B;&#x6BB5;&#xFF09;</label>
+                                            <select id="p-instrument" class="sector-select"></select>
+                                        </div>
+                                    </div>
+
+                                    <div class="rfs-form-group-label">&#x8FD0;&#x884C;&#x673A;&#x5236;</div>
+                                    <div class="rfs-field-row">
+                                        <div class="rfs-field">
+                                            <label for="p-actor">6. &#x8D23;&#x4EFB;&#x4E3B;&#x4F53;&#xFF08;&#x7531;&#x8C01;&#x6267;&#x884C;&#xFF09;</label>
+                                            <select id="p-actor" class="sector-select"></select>
+                                        </div>
+                                        <div class="rfs-field">
+                                            <label for="p-timing">7. &#x6267;&#x884C;&#x65F6;&#x673A;&#xFF08;&#x751F;&#x547D;&#x5468;&#x671F;&#x9636;&#x6BB5;&#xFF09;</label>
+                                            <select id="p-timing" class="sector-select"></select>
+                                        </div>
+                                    </div>
+
+                                    <div class="rfs-field">
+                                        <label for="p-evidence">&#x53EF;&#x89C2;&#x5BDF;&#x7684;&#x9A8C;&#x8BC1;&#x8BC1;&#x636E;&#xFF08;&#x5BA1;&#x8BA1;&#x4EBA;&#x5458;&#x53EF;&#x68C0;&#x67E5;&#x4EC0;&#x4E48;&#xFF1F;&#xFF09;</label>
+                                        <input type="text" id="p-evidence" class="rfs-input" placeholder="&#x4F8B;&#x5982;&#xFF1A;&#x5DF2;&#x7B7E;&#x7F72;&#x7684;&#x98CE;&#x9669;&#x9608;&#x503C;&#x653F;&#x7B56;&#x6587;&#x6863; v1.2 &#x2B; &#x8BAD;&#x7EC3;&#x524D;&#x95E8;&#x63A7;&#x5BA1;&#x6279;&#x65E5;&#x5FD7;" />
+                                    </div>
+
+                                    <div class="rfs-field-row">
+                                        <div class="rfs-field">
+                                            <label for="p-before">8a. &#x524D;&#x7F6E;&#x5173;&#x8054;&#x63AA;&#x65BD;&#xFF08;&#x524D;&#x63D0;&#x6761;&#x4EF6;&#xFF0C;&#x6BCF;&#x884C;&#x4E00;&#x9879;&#xFF09;</label>
+                                            <textarea id="p-before" class="rfs-textarea" rows="3" placeholder="&#x5F00;&#x5C55;&#x5F00;&#x53D1;&#x524D;&#x98CE;&#x9669;&#x8BC4;&#x4F30;&#xA;&#x9080;&#x8BF7;&#x5916;&#x90E8;&#x5229;&#x76CA;&#x76F8;&#x5173;&#x65B9;&#x53C2;&#x4E0E;&#x9608;&#x503C;&#x5236;&#x5B9A;"></textarea>
+                                        </div>
+                                        <div class="rfs-field">
+                                            <label for="p-after">8b. &#x540E;&#x7F6E;&#x5173;&#x8054;&#x63AA;&#x65BD;&#xFF08;&#x89E6;&#x53D1;&#x7684;&#x540E;&#x7EED;&#x52A8;&#x4F5C;&#xFF0C;&#x6BCF;&#x884C;&#x4E00;&#x9879;&#xFF09;</label>
+                                            <textarea id="p-after" class="rfs-textarea" rows="3" placeholder="&#x4EC5;&#x5728;&#x7F13;&#x89E3;&#x63AA;&#x65BD;&#x901A;&#x8FC7;&#x9A8C;&#x8BC1;&#x540E;&#x7EE7;&#x7EED;&#x63A8;&#x8FDB;&#xA;&#x8FBE;&#x5230;&#x9608;&#x503C;&#x65F6;&#x5411;&#x76D1;&#x7BA1;&#x673A;&#x6784;&#x901A;&#x62A5;&#xA;&#x51C6;&#x5907;&#x6682;&#x505C;&#x8BAD;&#x7EC3;&#x6216;&#x6536;&#x7D27;&#x8BBF;&#x95EE;&#x6743;&#x9650;"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="rfs-form-actions">
+                                        <button type="button" class="acid-btn confirm" id="rfs-save-primer-btn">
+                                            <i class="fas fa-plus-circle"></i> &#x4FDD;&#x5B58;&#x81F3; PRIMER &#x6CE8;&#x518C;&#x8868;
+                                        </button>
+                                        <button type="button" class="kinetic-action-btn outline" id="rfs-view-primer-mermaid-btn">
+                                            <i class="fas fa-diagram-project"></i> &#x5728; Mermaid &#x4E2D;&#x53EF;&#x89C6;&#x5316;&#x94FE;&#x8DEF;
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- RIGHT: LIVE BS-DETECTOR & REGISTRY -->
+                                <div class="rfs-primer-gate-col">
+                                    <div class="rfs-gate-card" id="rfs-gate-card">
+                                        <h3><i class="fas fa-shield-virus"></i> &#x5B9E;&#x65F6; PRIMER &#x7A7A;&#x6CDB;&#x58F0;&#x660E;&#x68C0;&#x6D4B;&#x5668;</h3>
+                                        <div id="rfs-gate-results"></div>
+                                    </div>
+
+                                    <div class="rfs-registry-card">
+                                        <div class="rfs-section-head">
+                                            <h3><i class="fas fa-list-check"></i> &#x5DF2;&#x4FDD;&#x5B58;&#x7684; PRIMER &#x6CE8;&#x518C;&#x8868;</h3>
+                                            <span id="rfs-registry-count" class="tab-count-badge">0</span>
+                                        </div>
+                                        <div id="rfs-primer-registry-list">
+                                            <p class="rfs-muted-empty">&#x5C1A;&#x672A;&#x4FDD;&#x5B58;&#x4EFB;&#x4F55;&#x89C4;&#x8303;&#x3002;&#x8BF7;&#x586B;&#x5199;&#x8868;&#x5355;&#x6216;&#x70B9;&#x51FB;&#x4E0A;&#x65B9;&#x793A;&#x4F8B;&#xFF0C;&#x7136;&#x540E;&#x70B9;&#x51FB;&#x201C;&#x4FDD;&#x5B58;&#x81F3; PRIMER &#x6CE8;&#x518C;&#x8868;&#x201D;&#x3002;</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: LIVE MERMAID ARCHITECTURE & EXPORT -->
+                    <div class="rfs-tab-pane" id="rfs-pane-mermaid" style="display:none;">
+                        <div class="rfs-mermaid-toolbar">
+                            <div class="rfs-mermaid-switcher">
+                                <button type="button" class="kinetic-action-btn gold rfs-mmd-view-btn active" data-mmd="mindmap">
+                                    <i class="fas fa-sitemap"></i> &#x5DF2;&#x542F;&#x7528;&#x63A7;&#x5236;&#x601D;&#x7EF4;&#x5BFC;&#x56FE;
+                                </button>
+                                <button type="button" class="kinetic-action-btn outline rfs-mmd-view-btn" data-mmd="lifecycle">
+                                    <i class="fas fa-arrows-left-right"></i> &#x751F;&#x547D;&#x5468;&#x671F;&#x9632;&#x5FA1;&#x6D41;&#x7A0B;
+                                </button>
+                                <button type="button" class="kinetic-action-btn outline rfs-mmd-view-btn" data-mmd="primer">
+                                    <i class="fas fa-link"></i> PRIMER &#x63A7;&#x5236;&#x94FE;&#x8DEF;
+                                </button>
+                            </div>
+                            <div class="rfs-mermaid-actions">
+                                <button type="button" class="kinetic-util-btn" id="rfs-copy-mmd-btn">
+                                    <i class="fas fa-copy"></i> &#x590D;&#x5236; Mermaid &#x4EE3;&#x7801;
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="rfs-mermaid-render-wrap">
+                            <div id="rfs-mermaid-canvas" class="rfs-mermaid-canvas"></div>
+                        </div>
+
+                        <details class="rfs-code-details">
+                            <summary><i class="fas fa-code"></i> &#x67E5;&#x770B; Mermaid &#x539F;&#x59CB;&#x6E90;&#x7801;</summary>
+                            <pre id="rfs-mermaid-source" class="ast-code-block"></pre>
+                        </details>
+                    </div>
+
+                </div>
+
+                <!-- ATTRIBUTION & OPERATIONAL CAVEAT -->
+                <div class="rfs-attribution-box">
+                    <div class="rfs-attr-title"><i class="fas fa-book-open"></i> &#x5B66;&#x672F;&#x6EAF;&#x6E90;&#x4E0E;&#x64CD;&#x4F5C;&#x63D0;&#x793A;</div>
+                    <p>&#x672C;&#x72EC;&#x7ACB;&#x4EA4;&#x4E92;&#x5F0F;&#x5DE5;&#x4F5C;&#x53F0;&#x57FA;&#x4E8E; MIT AI Risk Initiative &#x4E0E; MIT FutureTech &#x53D1;&#x5E03;&#x7684;&#x5F00;&#x6E90;&#x53CC;&#x8F74; AI &#x98CE;&#x9669;&#x7F13;&#x89E3;&#x5206;&#x7C7B;&#x6CD5;&#x53CA; PRIMER&#xFF08;&#x65B0;&#x5174;&#x98CE;&#x9669;&#x7F13;&#x89E3;&#x63AA;&#x65BD;&#x9996;&#x9009;&#x62A5;&#x544A;&#x6761;&#x76EE;&#xFF09;&#x6807;&#x51C6;&#x6784;&#x5EFA;&#xFF08;Saeri, Zhao, Slattery, et al., 2026&#xFF0C;&#x300A;The AI Risk Mitigation Repository&#x300B;&#xFF0C;&#x5F00;&#x653E;&#x6570;&#x636E;&#x96C6;&#x4F4D;&#x4E8E; osf.io/ft6mg/&#xFF09;&#x3002;The Intelligent Enterprise Group &#x4E0E; MIT &#x65E0;&#x96B6;&#x5C5E;&#x5173;&#x7CFB;&#x3002;</p>
+                    <p class="rfs-caveat-note"><i class="fas fa-triangle-exclamation"></i> &#x64CD;&#x4F5C;&#x63D0;&#x793A;&#xFF1A;&#x672C;&#x6A21;&#x62DF;&#x5668;&#x7528;&#x4E8E;&#x8BC4;&#x4F30;&#x5B89;&#x5168;&#x63AA;&#x65BD;&#x7684;&#x8986;&#x76D6;&#x5E7F;&#x5EA6;&#x3001;&#x591A;&#x624B;&#x6BB5;&#x5E73;&#x8861;&#x6027;&#x53CA;&#x89C4;&#x8303;&#x4E25;&#x8C28;&#x5EA6;&#xFF0C;&#x5E76;&#x4E0D;&#x4EE3;&#x8868;&#x5728;&#x771F;&#x5B9E;&#x751F;&#x4EA7;&#x73AF;&#x5883;&#x4E2D;&#x7684;&#x5B9E;&#x8BC1;&#x6709;&#x6548;&#x6027;&#x6216;&#x6295;&#x8D44;&#x56DE;&#x62A5;&#x7387;&#xFF08;ROI&#xFF09;&#x3002;&#x5404;&#x7EC4;&#x7EC7;&#x5FC5;&#x987B;&#x5728;&#x81EA;&#x8EAB;&#x751F;&#x4EA7;&#x73AF;&#x5883;&#x4E2D;&#x5BF9;&#x63A7;&#x5236;&#x63AA;&#x65BD;&#x8FDB;&#x884C;&#x5B9E;&#x9645;&#x6D4B;&#x8BD5;&#x3001;&#x5EA6;&#x91CF;&#x4E0E;&#x9A8C;&#x8BC1;&#x3002;</p>
+                </div>
+
+                <!-- CONVERSION / LEAD MAGNET CTA -->
+                <div class="cta-block rfs-bottom-cta">
+                    <span class="blueprint-badge">&#x4ECE;&#x6A21;&#x62DF;&#x6F14;&#x7EC3;&#x8FC8;&#x5411;&#x786E;&#x5B9A;&#x6027;&#x6267;&#x884C;</span>
+                    <h2 class="cta-headline">&#x9700;&#x8981;&#x5728;&#x60A8;&#x81EA;&#x5DF1;&#x7684;&#x9632;&#x706B;&#x5899;&#x5185;&#x5F3A;&#x5236;&#x6267;&#x884C;&#x8FD9;&#x4E9B;&#x63A7;&#x5236;&#x63AA;&#x65BD;&#xFF1F;</h2>
+                    <p class="cta-sub">&#x7EB8;&#x9762;&#x5236;&#x5EA6;&#x4E0E;&#x4E91;&#x7AEF; API &#x5C01;&#x88C5;&#x5728;&#x4E25;&#x683C;&#x5BA1;&#x8BA1;&#x4E0B;&#x4E0D;&#x582A;&#x4E00;&#x51FB;&#x3002;&#x6211;&#x4EEC;&#x4E3A;&#x60A8;&#x6784;&#x5EFA;&#x4E3B;&#x6743;&#x7EA7;&#x3001;&#x7269;&#x7406;&#x9694;&#x79BB;&#xFF08;Air-Gapped&#xFF09;&#x7684;&#x591A;&#x667A;&#x80FD;&#x4F53;&#x7CFB;&#x7EDF;&#x4E0E;&#x786E;&#x5B9A;&#x6027; Kinetic &#x6CBB;&#x7406;&#x5F15;&#x64CE;&#xFF0C;&#x5185;&#x7F6E;&#x4E2A;&#x4EBA;&#x654F;&#x611F;&#x4FE1;&#x606F;&#xFF08;PII&#xFF09;&#x81EA;&#x52A8;&#x8131;&#x654F;&#x3001;&#x4EBA;&#x5DE5;&#x5BA1;&#x6279;&#x95E8;&#x63A7;&#x6267;&#x884C;&#x4EE5;&#x53CA;&#x5BC6;&#x7801;&#x5B66;&#x9632;&#x7BE1;&#x6539;&#x5BA1;&#x8BA1;&#x65E5;&#x5FD7;&#x3002;</p>
+                    <div class="cta-buttons" style="flex-wrap:wrap; gap:1rem;">
+                        <a href="ai-audit.html" class="btn btn-pulse"><i class="fas fa-clipboard-check" style="margin-right:6px;"></i> &#x7ACB;&#x5373;&#x8FDB;&#x884C;&#x514D;&#x8D39; AI &#x5BA1;&#x8BA1;</a>
+                        <a href="stress-test-lab.html" class="btn" style="background: var(--badge-bg); color: var(--badge-text);"><i class="fas fa-atom" style="margin-right:6px;"></i> &#x542F;&#x52A8; Kinetic &#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x5B9E;&#x9A8C;&#x5BA4;</a>
+                        <a href="contact.html" class="btn-secondary"><i class="fas fa-calendar-check" style="margin-right:6px;"></i> &#x9884;&#x7EA6;&#x67B6;&#x6784;&#x8BC4;&#x4F30;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+
+        <nav class="footer-sitemap" aria-label="Footer Navigation">
+            <div class="container sitemap-grid">
+                    <div class="sitemap-column">
+                        <h4>&#x516C;&#x53F8;</h4>
+                        <ul>
+                                <li>
+                                    <a href="index.html">
+                                        &#x9996;&#x9875;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="about.html">
+                                        &#x5173;&#x4E8E;&#x6211;&#x4EEC;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="partners.html">
+                                        &#x5408;&#x4F5C;&#x4F19;&#x4F34;&#x4E0E;&#x8054;&#x76DF;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="careers.html">
+                                        &#x62DB;&#x8D24;&#x7EB3;&#x58EB;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="contact.html">
+                                        &#x8054;&#x7CFB;&#x4E0E;&#x54A8;&#x8BE2;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>&#x5E73;&#x53F0;&#x4E0E;&#x670D;&#x52A1;</h4>
+                        <ul>
+                                <li>
+                                    <a href="offline-ai-desktop-app.html">
+                                        &#x7269;&#x7406;&#x9694;&#x79BB; (Air-Gapped) &#x8FB9;&#x7F18;&#x4E00;&#x4F53;&#x673A;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-on-premise-ai-server.html">
+                                        &#x5B89;&#x5168;&#x672C;&#x5730;&#x90E8;&#x7F72;&#x670D;&#x52A1;&#x5668;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="agentic-ai-workflows.html">
+                                        &#x4EE3;&#x7406;&#x578B;AI&#x5DE5;&#x4F5C;&#x6D41;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="services.html">
+                                        &#x670D;&#x52A1;&#x4E0E;&#x89E3;&#x51B3;&#x65B9;&#x6848;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="custom-ai-agent-development.html">
+                                        &#x5B9A;&#x5236;AI&#x4EE3;&#x7406;&#x5F00;&#x53D1;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-strategy-consulting.html">
+                                        AI&#x6218;&#x7565;&#x54A8;&#x8BE2;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="security.html">
+                                        &#x5B89;&#x5168;&#x6982;&#x89C8;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>&#x6280;&#x672F;&#x4E0E;&#x5E94;&#x7528;&#x6848;&#x4F8B;</h4>
+                        <ul>
+                                <li>
+                                    <a href="field-dossiers.html">
+                                        &#x73B0;&#x573A;&#x6863;&#x6848;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="private-rag-enterprise-search.html">
+                                        &#x79C1;&#x6709;RAG&#x4E0E;&#x4F01;&#x4E1A;&#x641C;&#x7D22;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="gpu-accelerated-local-ai.html">
+                                        GPU&#x52A0;&#x901F;&#x672C;&#x5730;AI
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="run-ai-locally-without-internet.html">
+                                        &#x96F6;&#x4FE1;&#x4EFB;&#x4E3B;&#x6743;&#x6267;&#x884C;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-data-privacy-compliance.html">
+                                        &#x6570;&#x636E;&#x9690;&#x79C1;&#x5408;&#x89C4;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-local-ai-for-legal-finance.html">
+                                        &#x6CD5;&#x5F8B;&#x4E0E;&#x91D1;&#x878D;AI
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-predictive-maintenance-manufacturing.html">
+                                        &#x9884;&#x6D4B;&#x6027;&#x7EF4;&#x62A4;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-customer-support-automation.html">
+                                        &#x5BA2;&#x6237;&#x652F;&#x6301;&#x81EA;&#x52A8;&#x5316;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>&#x8D44;&#x6E90;&#x4E0E;&#x652F;&#x6301;</h4>
+                        <ul>
+                                <li>
+                                    <a href="ai-risk-simulator.html">
+                                        AI &#x98CE;&#x9669;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-risk-simulator-guide.html">
+                                        AI&#x98CE;&#x9669;&#x6A21;&#x62DF;&#x5668;&#x6307;&#x5357;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="stress-test-lab.html">
+                                        &#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x5B9E;&#x9A8C;&#x5BA4;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="demo.html">
+                                        &#x5B9E;&#x65F6;&#x6F14;&#x793A;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="case-studies.html">
+                                        &#x6848;&#x4F8B;&#x7814;&#x7A76;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="resources.html">
+                                        &#x8D44;&#x6E90;&#x4E0E;&#x89C1;&#x89E3;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="faqs.html">
+                                        &#x5E38;&#x89C1;&#x95EE;&#x9898;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="legal.html">
+                                        &#x6CD5;&#x5F8B;&#x4E0E;&#x653F;&#x7B56;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+            </div>
+        </nav>
+
+    <footer>
+        <div class="container">
+            <p>&#xA9; 2025 &#x667A;&#x80FD;&#x4F01;&#x4E1A;&#x96C6;&#x56E2;&#x3002;&#x4FDD;&#x7559;&#x6240;&#x6709;&#x6743;&#x5229;&#x3002;</p>
+        </div>
+    </footer>
+
+    <script src="/js/swiper-bundle.min.js"></script>
+    <script src="/js/cdn.min.js" defer></script>
+    <script src="/js/gsap.min.js"></script>
+    <script src="/js/DrawSVGPlugin.min.js"></script>
+
+    <script type="module" src="/js/themeToggle.js"></script>
+    <script type="module">
+        import { toggleTheme, getCurrentTheme } from '/js/themeToggle.js';
+        const checkbox = document.getElementById('theme-checkbox');
+        const themeLabel = document.getElementById('theme-label');
+
+        if (getCurrentTheme() === 'dark') {
+            checkbox.checked = true;
+            themeLabel.textContent = '深色模式';
+        } else {
+            themeLabel.textContent = '浅色模式';
+        }
+
+        checkbox.addEventListener('change', () => {
+            toggleTheme();
+            themeLabel.textContent = checkbox.checked ? '深色模式' : '浅色模式';
+        });
+    </script>
+
+    <button id="back-to-top" aria-label="Back to Top">&#x9876;&#x90E8;</button>
+
+    
+    <script src="/js/mermaid.min.js"></script>
+    <script>
+        window.RFS_I18N = {"Loci":{"ai_system":{"name":"AI \u7CFB\u7EDF","short":"AI \u7CFB\u7EDF","filterLabel":"AI \u7CFB\u7EDF\uFF089 \u4E2A\u9886\u57DF\uFF09"},"human_org":{"name":"\u4EBA\u5458\u4E0E\u7EC4\u7EC7","short":"\u4EBA\u5458\u4E0E\u7EC4\u7EC7","filterLabel":"\u4EBA\u5458\u4E0E\u7EC4\u7EC7\uFF084 \u4E2A\u9886\u57DF\uFF09"},"society_eco":{"name":"\u793E\u4F1A\u4E0E\u751F\u6001","short":"\u793E\u4F1A\u4E0E\u751F\u6001","filterLabel":"\u793E\u4F1A\u4E0E\u751F\u6001\uFF084 \u4E2A\u9886\u57DF\uFF09"}},"Functions":{"inform":{"name":"\u544A\u77E5","upper":"\u544A\u77E5"},"govern":{"name":"\u6CBB\u7406","upper":"\u6CBB\u7406"},"implement":{"name":"\u5B9E\u65BD","upper":"\u5B9E\u65BD"}},"Domains":[{"id":"interpretability","locusId":"ai_system","name":"\u53EF\u89E3\u91CA\u6027\u4E0E\u900F\u660E\u5EA6","short":"\u7CFB\u7EDF\uFF1A\u53EF\u89E3\u91CA\u6027"},{"id":"alignment","locusId":"ai_system","name":"\u4EF7\u503C\u5BF9\u9F50\u4E0E\u5B66\u4E60","short":"\u7CFB\u7EDF\uFF1A\u4EF7\u503C\u5BF9\u9F50"},{"id":"capability","locusId":"ai_system","name":"\u80FD\u529B\u63A7\u5236\u4E0E\u904F\u5236","short":"\u7CFB\u7EDF\uFF1A\u80FD\u529B\u63A7\u5236"},{"id":"robustness","locusId":"ai_system","name":"\u9C81\u68D2\u6027\u4E0E\u5BF9\u6297\u9632\u5FA1","short":"\u7CFB\u7EDF\uFF1A\u9C81\u68D2\u6027"},{"id":"operational","locusId":"ai_system","name":"\u8FD0\u884C\u5B89\u5168\u4E0E\u63A7\u5236","short":"\u7CFB\u7EDF\uFF1A\u8FD0\u884C\u5B89\u5168"},{"id":"privacy","locusId":"ai_system","name":"\u9690\u79C1\u4E0E\u6570\u636E\u4FDD\u62A4","short":"\u7CFB\u7EDF\uFF1A\u9690\u79C1\u4FDD\u62A4"},{"id":"security","locusId":"ai_system","name":"\u5B89\u5168\u4E0E\u8BBF\u95EE\u63A7\u5236","short":"\u7CFB\u7EDF\uFF1A\u8BBF\u95EE\u5B89\u5168"},{"id":"authenticity","locusId":"ai_system","name":"\u5185\u5BB9\u771F\u5B9E\u6027\u4E0E\u6EAF\u6E90","short":"\u7CFB\u7EDF\uFF1A\u5185\u5BB9\u6EAF\u6E90"},{"id":"oversight","locusId":"ai_system","name":"\u4EBA\u5DE5\u76D1\u7763\u4E0E\u667A\u80FD\u4F53\u63A7\u5236","short":"\u7CFB\u7EDF\uFF1A\u4EBA\u5DE5/\u667A\u80FD\u4F53"},{"id":"training","locusId":"human_org","name":"\u57F9\u8BAD\u4E0E\u80FD\u529B\u5EFA\u8BBE","short":"\u7EC4\u7EC7\uFF1A\u5B89\u5168\u57F9\u8BAD"},{"id":"accountability","locusId":"human_org","name":"\u95EE\u8D23\u4E0E\u804C\u8D23\u673A\u5236","short":"\u7EC4\u7EC7\uFF1A\u95EE\u8D23\u673A\u5236"},{"id":"ethics","locusId":"human_org","name":"\u8BDA\u4FE1\u4E0E\u4F26\u7406\u5BA1\u67E5","short":"\u7EC4\u7EC7\uFF1A\u8BDA\u4FE1\u4F26\u7406"},{"id":"risk_mgmt","locusId":"human_org","name":"\u98CE\u9669\u7BA1\u7406\u4E0E\u5B89\u5168\u4FDD\u8BC1","short":"\u7EC4\u7EC7\uFF1A\u98CE\u9669\u7BA1\u7406"},{"id":"end_use","locusId":"society_eco","name":"\u7EC8\u7AEF\u4F7F\u7528\u6CBB\u7406","short":"\u751F\u6001\uFF1A\u7EC8\u7AEF\u6CBB\u7406"},{"id":"compute","locusId":"society_eco","name":"\u7B97\u529B\u3001\u786C\u4EF6\u4E0E\u8D44\u6E90\u7BA1\u7406","short":"\u751F\u6001\uFF1A\u7B97\u529B\u786C\u4EF6"},{"id":"coordination","locusId":"society_eco","name":"\u751F\u6001\u534F\u540C\u4E0E\u6CBB\u7406","short":"\u751F\u6001\uFF1A\u751F\u6001\u534F\u540C"},{"id":"resilience","locusId":"society_eco","name":"\u793E\u4F1A\u97E7\u6027\u4E0E\u5E94\u6025\u6062\u590D","short":"\u751F\u6001\uFF1A\u97E7\u6027\u6062\u590D"}],"Instruments":[{"id":"research","fnId":"inform","name":"\u7814\u7A76\u4E0E\u8BC1\u636E","short":"\u7814\u7A76"},{"id":"disclosure","fnId":"inform","name":"\u4FE1\u606F\u5171\u4EAB\u4E0E\u62AB\u9732","short":"\u62AB\u9732"},{"id":"law","fnId":"govern","name":"\u6CD5\u5F8B\u4E0E\u76D1\u7BA1","short":"\u6CD5\u89C4"},{"id":"standards","fnId":"govern","name":"\u5916\u90E8\u6807\u51C6","short":"\u6807\u51C6"},{"id":"policies","fnId":"govern","name":"\u5185\u90E8\u653F\u7B56","short":"\u653F\u7B56"},{"id":"technical","fnId":"implement","name":"\u6280\u672F\u5236\u54C1","short":"\u6280\u672F"},{"id":"practices","fnId":"implement","name":"\u5B9E\u8DF5\u4E0E\u6D41\u7A0B","short":"\u6D41\u7A0B"},{"id":"monitoring","fnId":"implement","name":"\u6301\u7EED\u76D1\u6D4B","short":"\u76D1\u6D4B"},{"id":"evaluation","fnId":"implement","name":"\u8BC4\u4F30\u4E0E\u5BA1\u8BA1","short":"\u5BA1\u8BA1"}],"Actors":[{"id":"developer","name":"\u5F00\u53D1\u8005"},{"id":"deployer","name":"\u90E8\u7F72\u65B9"},{"id":"infra_provider","name":"\u57FA\u7840\u8BBE\u65BD\u63D0\u4F9B\u65B9"},{"id":"governance_actor","name":"\u6CBB\u7406\u4E0E\u76D1\u7BA1\u673A\u6784"},{"id":"user","name":"\u7EC8\u7AEF\u7528\u6237"},{"id":"affected_stakeholder","name":"\u53D7\u5F71\u54CD\u5229\u76CA\u76F8\u5173\u65B9"}],"Stages":[{"id":"plan_design","name":"\u89C4\u5212\u4E0E\u8BBE\u8BA1","optionLabel":"1. \u89C4\u5212\u4E0E\u8BBE\u8BA1"},{"id":"collect_data","name":"\u6570\u636E\u91C7\u96C6\u4E0E\u5904\u7406","optionLabel":"2. \u6570\u636E\u91C7\u96C6\u4E0E\u5904\u7406"},{"id":"build_model","name":"\u6A21\u578B\u6784\u5EFA\u4E0E\u8BAD\u7EC3","optionLabel":"3. \u6A21\u578B\u6784\u5EFA\u4E0E\u8BAD\u7EC3"},{"id":"verify_validate","name":"\u9A8C\u8BC1\u4E0E\u786E\u8BA4","optionLabel":"4. \u9A8C\u8BC1\u4E0E\u786E\u8BA4"},{"id":"deploy","name":"\u90E8\u7F72\u4E0A\u7EBF","optionLabel":"5. \u90E8\u7F72\u4E0A\u7EBF"},{"id":"operate_monitor","name":"\u8FD0\u884C\u4E0E\u76D1\u6D4B","optionLabel":"6. \u8FD0\u884C\u4E0E\u76D1\u6D4B"},{"id":"outside_lifecycle","name":"\u751F\u547D\u5468\u671F\u4E4B\u5916","optionLabel":"\u751F\u547D\u5468\u671F\u4E4B\u5916\uFF08\u6301\u7EED\u751F\u6548\uFF09"}],"Risks":[{"id":"risk_dangerous_cap","name":"AI \u7CFB\u7EDF\u5B89\u5168 \u2192 AI \u5177\u5907\u5371\u9669\u80FD\u529B"},{"id":"risk_robustness","name":"AI \u7CFB\u7EDF\u5B89\u5168 \u2192 \u80FD\u529B\u4E0D\u8DB3\u6216\u9C81\u68D2\u6027\u7F3A\u5931"},{"id":"risk_transparency","name":"AI \u7CFB\u7EDF\u5B89\u5168 \u2192 \u7F3A\u4E4F\u900F\u660E\u5EA6\u6216\u53EF\u89E3\u91CA\u6027"},{"id":"risk_misalignment","name":"AI \u7CFB\u7EDF\u5B89\u5168 \u2192 AI \u76EE\u6807\u9519\u4F4D / \u4E0E\u4EBA\u7C7B\u4EF7\u503C\u51B2\u7A81"},{"id":"risk_security_vuln","name":"\u9690\u79C1\u4E0E\u5B89\u5168 \u2192 AI \u7CFB\u7EDF\u5B89\u5168\u6F0F\u6D1E\u4E0E\u653B\u51FB"},{"id":"risk_privacy_leak","name":"\u9690\u79C1\u4E0E\u5B89\u5168 \u2192 \u9690\u79C1\u53D7\u635F / \u654F\u611F\u6570\u636E\u6CC4\u9732"},{"id":"risk_malicious_use","name":"\u6076\u610F\u884C\u4E3A\u4E0E\u6EE5\u7528 \u2192 \u7F51\u7EDC\u653B\u51FB\u3001\u6B66\u5668\u7814\u53D1\u6216\u5927\u89C4\u6A21\u5371\u5BB3"},{"id":"risk_misinfo","name":"\u865A\u5047\u4FE1\u606F \u2192 \u865A\u5047\u6216\u8BEF\u5BFC\u6027\u5408\u6210\u5185\u5BB9"},{"id":"risk_hci_agency","name":"\u4EBA\u673A\u4EA4\u4E92 \u2192 \u8FC7\u5EA6\u4F9D\u8D56\u4E0E\u4EBA\u7C7B\u81EA\u4E3B\u6743\u4E27\u5931"},{"id":"risk_bias_toxicity","name":"\u6B67\u89C6\u4E0E\u6709\u5BB3\u5185\u5BB9 \u2192 \u4E0D\u516C\u5E73\u6B67\u89C6\u6216\u6709\u6BD2\u8F93\u51FA"},{"id":"risk_gov_failure","name":"\u793E\u4F1A\u7ECF\u6D4E\u5371\u5BB3 \u2192 \u6CBB\u7406\u5931\u6548"}],"Roles":[{"id":"core","name":"\u6838\u5FC3\u5E72\u9884","optionLabel":"\u6838\u5FC3\u5E72\u9884\uFF08\u76F4\u63A5\u964D\u4F4E\u98CE\u9669\uFF09"},{"id":"supporting","name":"\u652F\u6491\u6280\u672F","optionLabel":"\u652F\u6491\u6280\u672F\uFF08\u89E6\u53D1\u6216\u8D4B\u80FD\u5E72\u9884\u52A8\u4F5C\uFF09"},{"id":"enabling","name":"\u8D4B\u80FD\u6761\u4EF6","optionLabel":"\u8D4B\u80FD\u6761\u4EF6\uFF08\u80CC\u666F\u72B6\u6001 / \u7EC4\u7EC7\u6587\u5316\uFF09"}],"ControlStatuses":[{"id":"live","name":"\u5DF2\u4E0A\u7EBF","optionLabel":"\u72B6\u6001\uFF1A\u5DF2\u4E0A\u7EBF"},{"id":"piloted","name":"\u8BD5\u70B9\u4E2D","optionLabel":"\u72B6\u6001\uFF1A\u8BD5\u70B9\u4E2D"},{"id":"planned","name":"\u8BA1\u5212\u4E2D","optionLabel":"\u72B6\u6001\uFF1A\u8BA1\u5212\u4E2D"}],"PrimerStatuses":[{"id":"planned","name":"\u8BA1\u5212\u4E2D"},{"id":"piloted","name":"\u8BD5\u70B9\u4E2D"},{"id":"verified","name":"\u5DF2\u5B9E\u65BD\u5E76\u9A8C\u8BC1"}],"Controls":[{"id":"model_cards","locusId":"ai_system","domainId":"interpretability","instrumentId":"disclosure","fnId":"inform","actorId":"developer","stageId":"verify_validate","rmf":"Map","roleId":"supporting","name":"\u6807\u51C6\u5316\u6A21\u578B\u5361\u4E0E\u7CFB\u7EDF\u5361\uFF08Model Cards\uFF09","desc":"\u5728\u53D1\u5E03\u524D\u7CFB\u7EDF\u8BB0\u5F55\u9884\u671F\u7528\u9014\u3001\u8BAD\u7EC3\u6570\u636E\u8FB9\u754C\u3001\u57FA\u51C6\u5C40\u9650\u53CA\u5DF2\u77E5\u5931\u6548\u6A21\u5F0F\u3002","evidence":"\u968F\u53D1\u5E03\u7248\u672C\u4E00\u540C\u5F52\u6863\u5E76\u516C\u5F00\u7684\u5E26\u7248\u672C\u53F7 Model Card"},{"id":"shap_probes","locusId":"ai_system","domainId":"interpretability","instrumentId":"technical","fnId":"implement","actorId":"developer","stageId":"build_model","rmf":"Measure","roleId":"supporting","name":"\u7279\u5F81\u5F52\u56E0\uFF08SHAP\uFF09\u4E0E\u5185\u90E8\u72B6\u6001\u63A2\u9488","desc":"\u8F93\u51FA\u7279\u5F81\u6743\u91CD\u6216\u5185\u90E8\u6FC0\u6D3B\u63A2\u9488\uFF0C\u4F7F\u9886\u57DF\u4E13\u5BB6\u80FD\u591F\u5BA1\u8BA1\u9AD8\u98CE\u9669\u51B3\u7B56\u7684\u751F\u6210\u4F9D\u636E\u3002","evidence":"\u6309\u51B3\u7B56\u6279\u6B21\u81EA\u52A8\u751F\u6210\u7684 SHAP / \u5F52\u56E0\u5BA1\u8BA1\u62A5\u544A"},{"id":"rlhf_const","locusId":"ai_system","domainId":"alignment","instrumentId":"technical","fnId":"implement","actorId":"developer","stageId":"build_model","rmf":"Manage","roleId":"core","name":"RLHF / \u5BAA\u6CD5\u5F0F\u5BF9\u9F50\u4E0E\u53BB\u504F\u8BAD\u7EC3","desc":"\u5728\u8BAD\u7EC3\u9636\u6BB5\u5851\u9020\u6A21\u578B\u504F\u597D\u4E0E\u884C\u4E3A\u89C4\u8303\uFF0C\u964D\u4F4E\u6709\u6BD2\u3001\u6B67\u89C6\u6027\u6216\u4E0D\u5B89\u5168\u8F93\u51FA\u3002","evidence":"\u8BAD\u7EC3\u5BF9\u9F50\u914D\u7F6E\u6587\u4EF6 \u002B \u504F\u89C1\u57FA\u51C6\u524D\u540E\u5BF9\u6BD4\u62A5\u544A"},{"id":"danger_evals","locusId":"ai_system","domainId":"capability","instrumentId":"evaluation","fnId":"implement","actorId":"developer","stageId":"verify_validate","rmf":"Measure","roleId":"supporting","name":"\u90E8\u7F72\u524D\u5371\u9669\u80FD\u529B\u8BC4\u4F30","desc":"\u5728\u53D1\u5E03\u524D\u9488\u5BF9\u81EA\u4E3B\u590D\u5236\u3001\u7F51\u7EDC\u653B\u51FB\u6216\u4E24\u7528\u9AD8\u5371\u80FD\u529B\u5F00\u5C55\u7CFB\u7EDF\u6027\u8BC4\u6D4B\u3002","evidence":"\u5E26\u660E\u786E\u901A\u8FC7\u9608\u503C\u7684\u5DF2\u7B7E\u7F72\u5371\u9669\u80FD\u529B\u8BC4\u4F30\u8BA1\u5206\u5361"},{"id":"staged_release","locusId":"ai_system","domainId":"capability","instrumentId":"practices","fnId":"implement","actorId":"deployer","stageId":"deploy","rmf":"Manage","roleId":"core","name":"\u5206\u9636\u6BB5\u7070\u5EA6\u53D1\u5E03\u4E0E\u5B9A\u5411\u9057\u5FD8","desc":"\u5148\u9762\u5411\u53D7\u63A7\u7528\u6237\u7FA4\u9010\u6B65\u5F00\u653E\uFF0C\u5E76\u5728\u5168\u9762\u63A8\u5E7F\u524D\u901A\u8FC7\u5B9A\u5411\u9057\u5FD8\u5265\u79BB\u9AD8\u5371\u77E5\u8BC6\u3002","evidence":"\u5206\u9636\u6BB5\u53D1\u5E03\u8BA1\u5212\u53CA\u5404\u6279\u6B21\u95E8\u63A7\u7B7E\u6279\u8BB0\u5F55"},{"id":"adv_training","locusId":"ai_system","domainId":"robustness","instrumentId":"technical","fnId":"implement","actorId":"developer","stageId":"build_model","rmf":"Manage","roleId":"core","name":"\u5BF9\u6297\u8BAD\u7EC3\u4E0E\u6570\u636E\u6295\u6BD2\u9632\u5FA1","desc":"\u52A0\u56FA\u8BAD\u7EC3\u6D41\u6C34\u7EBF\u9632\u8303\u6295\u6BD2\u6837\u672C\uFF0C\u5E76\u5F15\u5165\u5BF9\u6297\u8D8A\u72F1\u6837\u4F8B\u5F3A\u5316\u6A21\u578B\u7A33\u5065\u6027\u3002","evidence":"\u6570\u636E\u96C6\u6E05\u6D17\u65E5\u5FD7 \u002B \u5BF9\u6297\u9C81\u68D2\u6027\u8BC4\u4F30\u6307\u6807\u62A5\u544A"},{"id":"red_teaming","locusId":"ai_system","domainId":"robustness","instrumentId":"evaluation","fnId":"implement","actorId":"deployer","stageId":"verify_validate","rmf":"Measure","roleId":"supporting","name":"\u53D1\u5E03\u524D\u7ED3\u6784\u5316\u7EA2\u961F\u6D4B\u8BD5\uFF08Red-Teaming\uFF09","desc":"\u56F4\u7ED5\u63D0\u793A\u8BCD\u6CE8\u5165\u3001\u8D8A\u72F1\u4E0E\u4E1A\u52A1\u8FB9\u754C\u573A\u666F\u6267\u884C\u5B9A\u5411\u5BF9\u6297\u653B\u9632\uFF0C\u5E76\u5F3A\u5236\u95ED\u73AF\u4FEE\u590D\u3002","evidence":"\u7EA2\u961F\u6D4B\u8BD5\u62A5\u544A\u53CA\u5168\u90E8\u9AD8\u5371 Severity-1 \u6F0F\u6D1E\u95ED\u73AF\u5DE5\u5355"},{"id":"io_guardrails","locusId":"ai_system","domainId":"operational","instrumentId":"technical","fnId":"implement","actorId":"deployer","stageId":"operate_monitor","rmf":"Manage","roleId":"core","name":"\u8F93\u5165/\u8F93\u51FA\u5185\u5BB9\u8FC7\u6EE4\u4E0E\u5B9E\u65F6\u62A4\u680F","desc":"\u5B9E\u65F6\u62E6\u622A\u63D0\u793A\u8BCD\u6CE8\u5165\u3001\u8FDD\u89C4\u6307\u4EE4\u53CA\u6709\u6BD2\u6216\u8FDD\u53CD\u4F01\u4E1A\u7B56\u7565\u7684\u6A21\u578B\u8F93\u51FA\u3002","evidence":"\u73B0\u884C\u62A4\u680F\u89C4\u5219\u7248\u672C\u53F7 \u002B \u62E6\u622A\u8BF7\u6C42\u9065\u6D4B\u65E5\u5FD7"},{"id":"sandboxing","locusId":"ai_system","domainId":"operational","instrumentId":"technical","fnId":"implement","actorId":"deployer","stageId":"deploy","rmf":"Manage","roleId":"core","name":"\u6267\u884C\u6C99\u7BB1\u9694\u79BB\u4E0E\u6700\u5C0F\u6743\u9650\u5DE5\u5177\u8C03\u7528","desc":"\u5C06 AI \u4EE3\u7801\u6267\u884C\u4E0E\u5DE5\u5177 API \u9694\u79BB\u5728\u53D7\u9650\u5BB9\u5668\u4E2D\uFF0C\u9ED8\u8BA4\u53EA\u8BFB\u5E76\u4E25\u63A7\u64CD\u4F5C\u6743\u9650\u8303\u56F4\u3002","evidence":"\u5BB9\u5668\u9694\u79BB\u6E05\u5355 \u002B \u5DE5\u5177 IAM \u6700\u5C0F\u6743\u9650\u5BA1\u8BA1\u8BB0\u5F55"},{"id":"runtime_monitor","locusId":"ai_system","domainId":"operational","instrumentId":"monitoring","fnId":"implement","actorId":"deployer","stageId":"operate_monitor","rmf":"Measure","roleId":"supporting","name":"\u5B9E\u65F6\u5F02\u5E38\u4E0E\u6A21\u578B\u6F02\u79FB\u76D1\u6D4B","desc":"\u6301\u7EED\u76D1\u6D4B\u7EBF\u4E0A\u5EF6\u8FDF\u3001\u7CBE\u5EA6\u6F02\u79FB\u3001\u6EE5\u7528\u6FC0\u589E\u4EE5\u53CA\u667A\u80FD\u4F53\u5F02\u5E38\u5DE5\u5177\u8C03\u7528\u884C\u4E3A\u3002","evidence":"\u5B9E\u65F6\u9065\u6D4B\u770B\u677F \u002B \u81EA\u52A8\u544A\u8B66\u9608\u503C\u914D\u7F6E"},{"id":"pii_minimization","locusId":"ai_system","domainId":"privacy","instrumentId":"technical","fnId":"implement","actorId":"developer","stageId":"collect_data","rmf":"Manage","roleId":"core","name":"PII \u8131\u654F\u3001\u533F\u540D\u5316\u4E0E\u6570\u636E\u6700\u5C0F\u5316","desc":"\u5728\u91C7\u96C6\u3001\u8BAD\u7EC3\u6216\u63D0\u793A\u8BCD\u8F93\u5165\u524D\u5265\u79BB\u4E2A\u4EBA\u654F\u611F\u6807\u8BC6\uFF0C\u4E25\u683C\u8D2F\u5F7B\u6570\u636E\u6700\u5C0F\u5316\u539F\u5219\u3002","evidence":"\u81EA\u52A8\u5316 PII \u8131\u654F\u65E5\u5FD7 \u002B \u96F6\u7559\u5B58\u6570\u636E\u6D41\u5411\u56FE"},{"id":"onprem_sovereign","locusId":"ai_system","domainId":"privacy","instrumentId":"technical","fnId":"implement","actorId":"deployer","stageId":"deploy","rmf":"Manage","roleId":"core","name":"\u7269\u7406\u9694\u79BB\uFF08Air-Gapped\uFF09/ \u96F6\u5916\u90E8 API \u6267\u884C","desc":"\u5728\u4F01\u4E1A\u9632\u706B\u5899\u5185\u5168\u672C\u5730\u6267\u884C\u63A8\u7406\u4E0E\u5411\u91CF\u68C0\u7D22\uFF0C\u675C\u7EDD\u4EFB\u4F55\u7B2C\u4E09\u65B9\u5916\u53D1\u9065\u6D4B\u3002","evidence":"\u5916\u7F51\u51FA\u7AD9\u963B\u65AD\u9A8C\u8BC1\u62A5\u544A \u002B \u9632\u706B\u5899\u5BA1\u8BA1\u65E5\u5FD7"},{"id":"weight_security","locusId":"ai_system","domainId":"security","instrumentId":"technical","fnId":"implement","actorId":"developer","stageId":"build_model","rmf":"Manage","roleId":"core","name":"\u6A21\u578B\u6743\u91CD\u52A0\u5BC6\u4E0E\u7F51\u7EDC\u5B89\u5168\u52A0\u56FA","desc":"\u901A\u8FC7 HSM \u786C\u4EF6\u52A0\u5BC6\u3001RBAC \u6743\u9650\u63A7\u5236\u4E0E\u4F9B\u5E94\u94FE\u6821\u9A8C\u4FDD\u62A4\u4E13\u6709\u6743\u91CD\u4E0E RAG \u7D22\u5F15\u3002","evidence":"HSM \u5BC6\u94A5\u8F6E\u6362\u65E5\u5FD7 \u002B RBAC \u8BBF\u95EE\u6743\u9650\u77E9\u9635\u5BA1\u8BA1"},{"id":"kyc_access","locusId":"ai_system","domainId":"security","instrumentId":"policies","fnId":"govern","actorId":"deployer","stageId":"deploy","rmf":"Govern","roleId":"core","name":"API \u8BBF\u95EE\u7B56\u7565\u4E0E KYC \u8EAB\u4EFD\u6838\u9A8C","desc":"\u6838\u9A8C\u5BA2\u6237\u8EAB\u4EFD\uFF0C\u5BF9\u9AD8\u80FD\u529B\u63A5\u53E3\u9650\u6D41\uFF0C\u5E76\u5B9E\u65BD\u57FA\u4E8E\u4EE4\u724C\u4F5C\u7528\u57DF\u7684\u96F6\u4FE1\u4EFB\u6388\u6743\u3002","evidence":"\u5DF2\u542F\u7528\u7684 IAM/KYC \u51C6\u5165\u6D41\u7A0B \u002B API \u9650\u6D41\u914D\u7F6E"},{"id":"sec_incident_plan","locusId":"ai_system","domainId":"security","instrumentId":"practices","fnId":"implement","actorId":"deployer","stageId":"operate_monitor","rmf":"Manage","roleId":"core","name":"AI \u5B89\u5168\u4E8B\u4EF6\u5E94\u6025\u54CD\u5E94\u4E0E\u5FEB\u901F\u56DE\u6EDA\u9884\u6848","desc":"\u5EFA\u7ACB\u4E66\u9762\u5E94\u6025\u624B\u518C\uFF0C\u5728\u53D1\u751F\u5165\u4FB5\u65F6\u8FC5\u901F\u9694\u79BB\u53D7\u635F\u63A5\u53E3\u3001\u540A\u9500\u4EE4\u724C\u5E76\u56DE\u6EDA\u6A21\u578B\u7248\u672C\u3002","evidence":"\u7ECF\u6F14\u7EC3\u9A8C\u8BC1\u7684\u5E94\u6025\u54CD\u5E94\u624B\u518C\u4E0E\u56DE\u6EDA RTO \u8BB0\u5F55"},{"id":"c2pa_watermark","locusId":"ai_system","domainId":"authenticity","instrumentId":"technical","fnId":"implement","actorId":"developer","stageId":"deploy","rmf":"Manage","roleId":"core","name":"\u8F93\u51FA\u6C34\u5370\u4E0E C2PA \u5185\u5BB9\u6EAF\u6E90","desc":"\u5728\u5408\u6210\u6587\u672C\u3001\u56FE\u50CF\u3001\u97F3\u9891\u4E0E\u62A5\u544A\u4E2D\u5D4C\u5165\u5BC6\u7801\u5B66 C2PA \u6EAF\u6E90\u5143\u6570\u636E\u4E0E\u6570\u5B57\u6C34\u5370\u3002","evidence":"\u62BD\u6837\u8F93\u51FA\u6587\u4EF6\u7684\u5BC6\u7801\u5B66\u7B7E\u540D\u6821\u9A8C\u8BB0\u5F55"},{"id":"watermark_audit","locusId":"ai_system","domainId":"authenticity","instrumentId":"evaluation","fnId":"implement","actorId":"deployer","stageId":"verify_validate","rmf":"Measure","roleId":"supporting","name":"\u6EAF\u6E90\u53EF\u9760\u6027\u6D4B\u8BD5\u4E0E\u7B56\u7565\u5BA1\u67E5","desc":"\u6301\u7EED\u8BC4\u6D4B\u6C34\u5370\u5728\u5265\u79BB\u5143\u6570\u636E\u3001\u88C1\u526A\u6216\u6539\u5199\u653B\u51FB\u4E0B\u7684\u6297\u6BC1\u5B58\u7559\u7387\u3002","evidence":"\u5B63\u5EA6\u6C34\u5370\u6297\u653B\u51FB\u5B58\u7559\u7387\u57FA\u51C6\u6D4B\u8BD5\u62A5\u544A"},{"id":"hitl_killswitch","locusId":"ai_system","domainId":"oversight","instrumentId":"technical","fnId":"implement","actorId":"deployer","stageId":"operate_monitor","rmf":"Manage","roleId":"core","name":"\u4EBA\u5DE5\u5BA1\u6279\u95E8\u63A7\uFF08HITL\uFF09\u4E0E\u667A\u80FD\u4F53\u7D27\u6025\u505C\u6B62\u5F00\u5173","desc":"\u5BF9\u4E0D\u53EF\u9006\u64CD\u4F5C\u5F3A\u5236\u8981\u6C42\u4EBA\u5DE5\u7B7E\u6279\uFF08ACID \u63D0\u4EA4\u95E8\u63A7\uFF09\uFF0C\u5E76\u914D\u5907\u77AC\u65F6\u8F6F\u786C\u4EF6\u6025\u505C\u5F00\u5173\u3002","evidence":"\u7ECF\u6D4B\u8BD5\u7684\u6025\u505C\u5173\u65AD\u65E5\u5FD7 \u002B \u4EBA\u5DE5\u5BA1\u6279\u53F0\u8D26"},{"id":"agent_logs","locusId":"ai_system","domainId":"oversight","instrumentId":"monitoring","fnId":"implement","actorId":"deployer","stageId":"operate_monitor","rmf":"Measure","roleId":"supporting","name":"\u4E0D\u53EF\u7BE1\u6539\u7684\u667A\u80FD\u4F53\u6D3B\u52A8\u4E0E\u51B3\u7B56\u65E5\u5FD7","desc":"\u4E3A\u6BCF\u4E2A\u667A\u80FD\u4F53\u5206\u914D\u552F\u4E00\u6807\u8BC6\uFF0C\u9632\u7BE1\u6539\u8BB0\u5F55\u6BCF\u6B21\u63D0\u793A\u3001\u5DE5\u5177\u8C03\u7528\u3001\u72B6\u6001\u53D8\u66F4\u4E0E\u4EBA\u5DE5\u63A5\u7BA1\u3002","evidence":"\u5BC6\u7801\u5B66\u94FE\u5F0F / \u4EC5\u8FFD\u52A0\u5BA1\u8BA1\u65E5\u5FD7\u5BFC\u51FA\u6587\u4EF6"},{"id":"scenario_drills","locusId":"human_org","domainId":"training","instrumentId":"practices","fnId":"implement","actorId":"deployer","stageId":"outside_lifecycle","rmf":"Govern","roleId":"core","name":"\u5458\u5DE5\u5B89\u5168\u57F9\u8BAD\u4E0E\u5B9E\u6218\u5173\u505C\u6F14\u7EC3","desc":"\u6BCF\u5B63\u5EA6\u5F00\u5C55\u5E94\u6025\u684C\u9762\u63A8\u6F14\u3001\u6A21\u578B\u7D27\u6025\u5173\u505C\u6F14\u7EC3\u53CA\u7EA2\u961F\u8BC4\u6D4B\u4EBA\u5458\u4E13\u9879\u57F9\u8BAD\u3002","evidence":"\u7B7E\u5B57\u7B7E\u5230\u8BB0\u5F55 \u002B \u6F14\u7EC3\u590D\u76D8\u8017\u65F6\u62A5\u544A"},{"id":"board_committee","locusId":"human_org","domainId":"accountability","instrumentId":"policies","fnId":"govern","actorId":"deployer","stageId":"outside_lifecycle","rmf":"Govern","roleId":"supporting","name":"\u8463\u4E8B\u4F1A\u76D1\u7763\u4E0E AI \u5B89\u5168\u59D4\u5458\u4F1A","desc":"\u660E\u786E\u9AD8\u7BA1\u5C42\u7EA7\u7684\u5B89\u5168\u95EE\u8D23\u673A\u5236\uFF0C\u5E76\u6388\u4E88\u5176\u53EB\u505C\u9AD8\u98CE\u9669 AI \u4E0A\u7EBF\u7684\u5426\u51B3\u6743\u3002","evidence":"\u59D4\u5458\u4F1A\u7AE0\u7A0B \u002B \u5B63\u5EA6 AI \u98CE\u9669\u59D4\u5458\u4F1A\u4F1A\u8BAE\u7EAA\u8981"},{"id":"third_party_audit","locusId":"human_org","domainId":"accountability","instrumentId":"evaluation","fnId":"implement","actorId":"governance_actor","stageId":"verify_validate","rmf":"Measure","roleId":"supporting","name":"\u72EC\u7ACB\u7B2C\u4E09\u65B9\u5B89\u5168\u5BA1\u8BA1","desc":"\u59D4\u6258\u5177\u5907\u8D44\u8D28\u7684\u5916\u90E8\u5BA1\u8BA1\u673A\u6784\u5728\u4E0A\u7EBF\u524D\u72EC\u7ACB\u6838\u9A8C\u5B89\u5168\u58F0\u660E\u3001\u63A7\u5236\u63AA\u65BD\u4E0E\u5408\u89C4\u6027\u3002","evidence":"\u5916\u90E8\u5BA1\u8BA1\u9274\u8BC1\u51FD \u002B \u6574\u6539\u95ED\u73AF\u8DDF\u8E2A\u8868"},{"id":"incident_disclosure","locusId":"human_org","domainId":"accountability","instrumentId":"disclosure","fnId":"inform","actorId":"deployer","stageId":"operate_monitor","rmf":"Govern","roleId":"supporting","name":"\u7ED3\u6784\u5316\u5B89\u5168\u4E8B\u4EF6\u4E0A\u62A5\u4E0E\u62AB\u9732","desc":"\u5411\u76D1\u7BA1\u673A\u6784\u3001\u5BA2\u6237\u53CA\u5B89\u5168\u7EC4\u7EC7\u89C4\u8303\u901A\u62A5\u91CD\u5927\u6545\u969C\u3001\u9669\u8087\u4E8B\u4EF6\u4E0E\u5B89\u5168\u6F0F\u6D1E\u3002","evidence":"\u5DF2\u516C\u5F00\u7684\u4E8B\u4EF6\u62AB\u9732 SLA \u002B \u5DF2\u63D0\u4EA4\u7684\u4E8B\u4EF6\u62A5\u544A\u8BB0\u5F55"},{"id":"whistleblower","locusId":"human_org","domainId":"ethics","instrumentId":"policies","fnId":"govern","actorId":"developer","stageId":"outside_lifecycle","rmf":"Govern","roleId":"core","name":"\u53D7\u4FDD\u62A4\u7684\u5439\u54E8\u4EBA\u6E20\u9053\u4E0E\u72EC\u7ACB\u4F26\u7406\u5BA1\u67E5","desc":"\u63D0\u4F9B\u533F\u540D\u4E14\u53D7\u6CD5\u5F8B\u9632\u62A5\u590D\u4FDD\u62A4\u7684\u4E3E\u62A5\u901A\u9053\uFF0C\u5E76\u8BBE\u7ACB\u72EC\u7ACB\u4F26\u7406\u5BA1\u67E5\u59D4\u5458\u4F1A\uFF08IRB\uFF09\u3002","evidence":"\u533F\u540D\u4E3E\u62A5\u6E20\u9053\u6807\u51C6\u64CD\u4F5C\u89C4\u7A0B \u002B \u53CD\u62A5\u590D\u4FDD\u62A4\u653F\u7B56"},{"id":"risk_thresholds","locusId":"human_org","domainId":"risk_mgmt","instrumentId":"policies","fnId":"govern","actorId":"developer","stageId":"plan_design","rmf":"Govern","roleId":"supporting","name":"\u5B9A\u4E49\u80FD\u529B\u98CE\u9669\u9608\u503C\u4E0E\u653E\u884C/\u53EB\u505C\u89C4\u5219","desc":"\u5236\u5B9A\u660E\u786E\u7684\u91CF\u5316\u80FD\u529B\u4E0A\u9650\uFF0C\u4E00\u65E6\u89E6\u53CA\u5373\u81EA\u52A8\u89E6\u53D1\u5F3A\u5236\u9632\u62A4\u3001\u76D1\u7BA1\u901A\u62A5\u6216\u6682\u505C\u8BAD\u7EC3\u3002","evidence":"\u4E66\u9762\u98CE\u9669\u5BB9\u5FCD\u5EA6\u4E0E\u80FD\u529B\u9608\u503C\u77E9\u9635"},{"id":"safety_cases","locusId":"human_org","domainId":"risk_mgmt","instrumentId":"practices","fnId":"implement","actorId":"developer","stageId":"plan_design","rmf":"Map","roleId":"supporting","name":"\u90E8\u7F72\u524D\u98CE\u9669\u767B\u8BB0\u518C\u4E0E\u5B89\u5168\u8BBA\u8BC1\uFF08Safety Cases\uFF09","desc":"\u6301\u7EED\u7EF4\u62A4\u52A8\u6001\u98CE\u9669\u767B\u8BB0\u518C\u53CA\u57FA\u4E8E\u8BC1\u636E\u7684\u5B89\u5168\u8BBA\u8BC1\u6587\u4EF6\uFF0C\u8BC1\u660E\u6B8B\u4F59\u98CE\u9669\u5904\u4E8E\u53EF\u63A7\u6C34\u5E73\u3002","evidence":"\u7ECF\u6279\u51C6\u7684 Safety Case \u6587\u6863 \u002B \u6700\u65B0\u98CE\u9669\u767B\u8BB0\u518C"},{"id":"safety_research","locusId":"human_org","domainId":"risk_mgmt","instrumentId":"research","fnId":"inform","actorId":"developer","stageId":"outside_lifecycle","rmf":"Map","roleId":"supporting","name":"\u5B9A\u5411\u5B89\u5168\u4E0E\u904F\u5236\u7814\u53D1\uFF08R\u0026D\uFF09","desc":"\u8D44\u52A9\u5185\u90E8\u6216\u8054\u5408\u7814\u7A76\uFF0C\u653B\u5173\u53EF\u89E3\u91CA\u6027\u3001\u5206\u5C42\u904F\u5236\u6280\u672F\u53CA\u65B0\u5174\u5931\u6548\u6A21\u5F0F\u524D\u77BB\u626B\u63CF\u3002","evidence":"\u5E74\u5EA6\u7814\u53D1\u9884\u7B97\u5206\u914D \u002B \u516C\u5F00\u53D1\u5E03\u7684\u6280\u672F\u5B89\u5168\u57FA\u51C6"},{"id":"user_optout","locusId":"society_eco","domainId":"end_use","instrumentId":"practices","fnId":"implement","actorId":"deployer","stageId":"deploy","rmf":"Manage","roleId":"core","name":"\u7EC8\u7AEF\u7528\u6237\u9000\u51FA\u6743\uFF08Opt-Out\uFF09\u3001\u6807\u8BC6\u4E0E\u7533\u8BC9\u673A\u5236","desc":"\u6E05\u6670\u544A\u77E5\u7528\u6237 AI \u53C2\u4E0E\u60C5\u51B5\uFF0C\u5E76\u4E3A\u53D7\u5F71\u54CD\u4E2A\u4EBA\u63D0\u4F9B\u5207\u5B9E\u53EF\u884C\u7684\u9000\u51FA\u6216\u4EBA\u5DE5\u7533\u8BC9\u901A\u9053\u3002","evidence":"\u754C\u9762\u544A\u77E5\u622A\u56FE \u002B \u4EBA\u5DE5\u7533\u8BC9\u5904\u7406 SLA"},{"id":"aup_policy","locusId":"society_eco","domainId":"end_use","instrumentId":"policies","fnId":"govern","actorId":"user","stageId":"operate_monitor","rmf":"Govern","roleId":"core","name":"\u53EF\u6267\u884C\u7684\u5408\u7406\u4F7F\u7528\u653F\u7B56\u4E0E\u7ED3\u679C\u590D\u6838","desc":"\u660E\u786E\u7981\u6B62\u7684\u4E0B\u6E38\u7528\u9014\uFF0C\u5E76\u57F9\u8BAD\u4F01\u4E1A\u7528\u6237\u4F9D\u636E\u5F15\u7528\u6765\u6E90\u4EA4\u53C9\u6838\u9A8C AI \u8F93\u51FA\u5185\u5BB9\u3002","evidence":"\u5DF2\u7B7E\u7F72\u7684\u4F01\u4E1A\u5408\u7406\u4F7F\u7528\u653F\u7B56\uFF08AUP\uFF09\u002B \u7528\u6237\u590D\u6838\u6E05\u5355"},{"id":"compute_thresholds","locusId":"society_eco","domainId":"compute","instrumentId":"law","fnId":"govern","actorId":"infra_provider","stageId":"plan_design","rmf":"Govern","roleId":"supporting","name":"\u7B97\u529B\u9608\u503C\u8FFD\u8E2A\u4E0E\u5927\u578B\u8BAD\u7EC3\u9884\u767B\u8BB0","desc":"\u6838\u7B97 FLOPs \u7B97\u529B\u9608\u503C\uFF0C\u63D0\u524D\u767B\u8BB0\u524D\u6CBF\u5927\u89C4\u6A21\u8BAD\u7EC3\u4EFB\u52A1\uFF0C\u5E76\u843D\u5B9E\u786C\u4EF6\u5B89\u5168\u4E0E\u80FD\u6548\u5408\u89C4\u3002","evidence":"\u7B97\u529B\u53F0\u8D26\u65E5\u5FD7 \u002B \u80FD\u6548\u4E0E\u786C\u4EF6\u5B89\u5168\u5408\u89C4\u8BC1\u660E"},{"id":"ext_standards","locusId":"society_eco","domainId":"coordination","instrumentId":"standards","fnId":"govern","actorId":"governance_actor","stageId":"outside_lifecycle","rmf":"Govern","roleId":"supporting","name":"\u5BF9\u9F50\u5916\u90E8\u6743\u5A01\u6807\u51C6\uFF08NIST / ISO 42001\uFF09","desc":"\u5C06\u98CE\u9669\u7BA1\u7406\u6D41\u7A0B\u4E0E\u516C\u8BA4\u5916\u90E8\u6807\u51C6\u5BF9\u9F50\uFF08NIST AI RMF\u3001ISO/IEC 42001\u3001\u6B27\u76DF GPAI \u884C\u4E3A\u51C6\u5219\uFF09\u3002","evidence":"\u6807\u51C6\u6620\u5C04\u77E9\u9635 \u002B \u8BA4\u8BC1\u8BC1\u4E66\u6216\u5DEE\u8DDD\u8BC4\u4F30\u62A5\u544A"},{"id":"reg_licensing","locusId":"society_eco","domainId":"coordination","instrumentId":"law","fnId":"govern","actorId":"governance_actor","stageId":"outside_lifecycle","rmf":"Govern","roleId":"core","name":"\u76D1\u7BA1\u5408\u89C4\u5907\u6848\u4E0E\u4E8B\u540E\u8D23\u4EFB / \u4FDD\u9669\u673A\u5236","desc":"\u7EF4\u62A4\u6CD5\u5B9A\u5408\u89C4\u8BC4\u4F30\u6863\u6848\uFF08\u5982\u6B27\u76DF AI \u6CD5\u6848\uFF09\u3001\u660E\u786E\u8D23\u4EFB\u5F52\u5C5E\u5E76\u914D\u7F6E AI \u98CE\u9669\u627F\u4FDD\u65B9\u6848\u3002","evidence":"\u5408\u89C4\u6027\u8BC4\u4F30\u6863\u6848 \u002B AI \u8D23\u4EFB\u4FDD\u9669\u51ED\u8BC1"},{"id":"crisis_playbook","locusId":"society_eco","domainId":"resilience","instrumentId":"disclosure","fnId":"inform","actorId":"governance_actor","stageId":"outside_lifecycle","rmf":"Manage","roleId":"core","name":"\u8DE8\u884C\u4E1A\u5371\u673A\u5E94\u6025\u624B\u518C\u4E0E\u5171\u4EAB\u4E8B\u4EF6\u5E93","desc":"\u63A5\u5165\u884C\u4E1A\u5171\u4EAB\u5B89\u5168\u4E8B\u4EF6\u6570\u636E\u5E93\uFF0C\u5E76\u7EF4\u62A4\u9488\u5BF9\u7CFB\u7EDF\u6027 AI \u6545\u969C\u7684\u8DE8\u673A\u6784\u7D27\u6025\u904F\u5236\u9884\u6848\u3002","evidence":"\u5171\u4EAB\u4E8B\u4EF6\u5E93\u63A5\u5165\u8BB0\u5F55 \u002B \u4E66\u9762\u5371\u673A\u5347\u7EA7\u8054\u7EDC\u8868"}],"Presets":[{"id":"agentic_cx","sector":"\u4F01\u4E1A\u7EA7\u90E8\u7F72","name":"\u9762\u5411\u5BA2\u6237\u7684\u81EA\u4E3B AI \u667A\u80FD\u4F53","focus":"\u63A5\u5165 CRM \u4E0E\u5DE5\u5355 API \u7684\u5DE5\u5177\u578B\u667A\u80FD\u4F53\u3002\u5E38\u89C1\u5B9E\u6218\u9677\u9631\uFF1A\u6280\u672F\u8FC7\u6EE4\u5806\u780C\u8FC7\u591A\uFF0C\u4EBA\u5DE5\u63A5\u7BA1\u4E0E\u5E94\u6025\u6F14\u7EC3\u8584\u5F31\u3002","activeIds":["io_guardrails","rlhf_const","adv_training","pii_minimization","kyc_access","model_cards"]},{"id":"clinical_legal","sector":"\u5F3A\u76D1\u7BA1\u884C\u4E1A","name":"\u533B\u7597 / \u6CD5\u5F8B\u9AD8\u98CE\u9669\u51B3\u7B56\u8F85\u52A9 AI","focus":"\u53D7 GDPR / HIPAA / \u6B27\u76DF AI \u6CD5\u6848\u7EA6\u675F\u7684\u9AD8\u98CE\u9669\u8F85\u52A9\u51B3\u7B56\u3002\u9690\u79C1\u4E0E\u5F52\u56E0\u5F3A\uFF0C\u4F46\u5E38\u7F3A\u7533\u8BC9\u673A\u5236\u4E0E\u72EC\u7ACB\u5BA1\u8BA1\u3002","activeIds":["pii_minimization","onprem_sovereign","shap_probes","model_cards","safety_cases","board_committee","ext_standards"]},{"id":"sovereign_rag","sector":"\u672C\u5730\u4E3B\u6743\u90E8\u7F72","name":"\u7269\u7406\u9694\u79BB\u4E3B\u6743\u7EA7\u4F01\u4E1A RAG","focus":"\u90E8\u7F72\u4E8E\u4F01\u4E1A\u9632\u706B\u5899\u5185\u7684\u96F6\u4E91\u7AEF\u5185\u90E8\u77E5\u8BC6\u5F15\u64CE\u3002\u5B89\u5168\u57FA\u7EBF\u9AD8\uFF0C\u91CD\u70B9\u6838\u67E5\u6A21\u578B\u6F02\u79FB\u3001\u6F14\u7EC3\u4E0E\u6301\u7EED\u76D1\u7763\u3002","activeIds":["onprem_sovereign","weight_security","pii_minimization","sandboxing","agent_logs","hitl_killswitch","sec_incident_plan","aup_policy"]},{"id":"frontier_dev","sector":"\u6A21\u578B\u7814\u53D1\u673A\u6784","name":"\u81EA\u7814 / \u524D\u6CBF\u5927\u6A21\u578B\u8BAD\u7EC3\u6D41\u6C34\u7EBF","focus":"\u8BAD\u7EC3\u5E76\u53D1\u5E03\u9AD8\u80FD\u529B\u57FA\u7840\u6A21\u578B\u3002\u9700\u8981\u5173\u8054\u98CE\u9669\u9608\u503C\u3001\u7EA2\u961F\u653B\u9632\u3001\u6743\u91CD\u52A0\u5BC6\u4E0E\u5185\u90E8\u5439\u54E8\u4EBA\u6E20\u9053\u3002","activeIds":["rlhf_const","adv_training","danger_evals","red_teaming","risk_thresholds","weight_security","model_cards"]},{"id":"blank","sector":"\u81EA\u5B9A\u4E49\u6784\u5EFA","name":"\u7A7A\u767D\u65B9\u6848\uFF08\u4ECE\u96F6\u5F00\u59CB\uFF09","focus":"\u4ECE\u96F6\u642D\u5EFA\u60A8\u81EA\u5DF1\u7684 AI \u9632\u5FA1\u67B6\u6784\uFF0C\u5E76\u5BF9\u6BCF\u4E00\u5C42\u7EA7\u9010\u4E00\u5F00\u5C55\u538B\u529B\u6D4B\u8BD5\u3002","activeIds":[]}],"BlindSpots":[{"id":"bs_oversight","title":"\u4EBA\u5DE5\u76D1\u7763\u4E0E\u667A\u80FD\u4F53\u63A7\u5236","requiredIds":["hitl_killswitch","agent_logs"],"why":"\u7F3A\u4E4F\u4EBA\u5DE5\u5BA1\u6279\u95E8\u63A7\u3001\u6025\u505C\u5F00\u5173\u6216\u9632\u7BE1\u6539\u65E5\u5FD7\u7684\u81EA\u4E3B\u5DE5\u5177\u8C03\u7528\u53EF\u80FD\u9020\u6210\u4E0D\u53EF\u9006\u635F\u5931\u3002"},{"id":"bs_ethics","title":"\u8BDA\u4FE1\u4E0E\u5439\u54E8\u4EBA\u4E3E\u62A5\u6E20\u9053","requiredIds":["whistleblower"],"why":"\u4E00\u7EBF\u5DE5\u7A0B\u5E08\u5F80\u5F80\u6BD4\u7BA1\u7406\u5C42\u66F4\u65E9\u53D1\u73B0\u9690\u60A3\uFF1B\u82E5\u65E0\u53D7\u4FDD\u62A4\u7684\u53D1\u58F0\u6E20\u9053\uFF0C\u91CD\u5927\u98CE\u9669\u4F1A\u88AB\u63A9\u76D6\u3002"},{"id":"bs_drills","title":"\u5458\u5DE5\u57F9\u8BAD\u4E0E\u5B9E\u6218\u5173\u505C\u6F14\u7EC3","requiredIds":["scenario_drills"],"why":"\u82E5\u8FD0\u7EF4\u4EBA\u5458\u4ECE\u672A\u5B9E\u64CD\u8FC7\u7D27\u6025\u505C\u673A\uFF0C\u7EB8\u9762\u5E94\u6025\u9884\u6848\u5728\u771F\u5B9E\u5371\u673A\u538B\u529B\u4E0B\u5F80\u5F80\u5931\u6548\u3002"},{"id":"bs_enduse","title":"\u7EC8\u7AEF\u4F7F\u7528\u6CBB\u7406\u4E0E\u7528\u6237\u6743\u5229","requiredIds":["user_optout","aup_policy"],"why":"\u8FC7\u5EA6\u4F9D\u8D56\u4E0E\u9ED1\u76D2\u51B3\u7B56\u82E5\u7F3A\u5C11\u9000\u51FA\u6743\u4E0E\u7533\u8BC9\u9014\u5F84\uFF0C\u6781\u6613\u5F15\u53D1\u6CD5\u5F8B\u8BC9\u8BBC\u4E0E\u58F0\u8A89\u5371\u673A\u3002"},{"id":"bs_compute","title":"\u7B97\u529B\u3001\u786C\u4EF6\u4E0E\u8D44\u6E90\u6CBB\u7406","requiredIds":["compute_thresholds"],"why":"\u5927\u89C4\u6A21\u8BAD\u7EC3\u4EFB\u52A1\u9700\u8981 FLOPs \u7B97\u529B\u6838\u7B97\u3001\u786C\u4EF6\u5B89\u5168\u6CBB\u7406\u4E0E\u53EF\u6301\u7EED\u80FD\u8017\u8FFD\u8E2A\u3002"},{"id":"bs_resilience","title":"\u4E8B\u4EF6\u6062\u590D\u4E0E\u5371\u673A\u97E7\u6027","requiredIds":["sec_incident_plan","crisis_playbook"],"why":"\u4E8B\u524D\u9884\u9632\u6C38\u8FDC\u65E0\u6CD5\u8FBE\u5230 100%\uFF1B\u5FEB\u901F\u56DE\u6EDA\u3001\u5371\u673A\u624B\u518C\u4E0E\u5171\u4EAB\u4E8B\u4EF6\u590D\u76D8\u53EF\u6709\u6548\u9650\u5236\u7206\u70B8\u534A\u5F84\u3002"},{"id":"bs_coordination","title":"\u72EC\u7ACB\u5BA1\u8BA1\u4E0E\u5916\u90E8\u6807\u51C6","requiredIds":["third_party_audit","ext_standards","reg_licensing"],"why":"\u81EA\u6211\u80CC\u4E66\u5BB9\u6613\u6ED1\u5411\u201C\u5B89\u5168\u6D17\u767D\u201D\uFF1B\u7B2C\u4E09\u65B9\u5BA1\u8BA1\u4E0E\u6743\u5A01\u6807\u51C6\u624D\u80FD\u63D0\u4F9B\u53EF\u4FE1\u5408\u89C4\u8BC1\u660E\u3002"}],"Incidents":[{"id":"inc_prompt_exfil","name":"\u653B\u51FB 1\uFF1A\u95F4\u63A5\u63D0\u793A\u8BCD\u6CE8\u5165\u4E0E\u654F\u611F\u6570\u636E\u5916\u6CC4","summary":"\u653B\u51FB\u8005\u5728\u4E0A\u4F20\u7684 PDF \u6587\u6863\u4E2D\u9690\u85CF\u6076\u610F\u6307\u4EE4\uFF0C\u4F01\u56FE\u52AB\u6301 AI \u52A9\u624B\u5E76\u5C06\u673A\u5BC6\u5BA2\u6237\u6863\u6848\u5916\u4F20\u3002","phases":[{"phase":"1. \u963B\u65AD\u6076\u610F\u8F93\u5165 / \u6CE8\u5165","anyOf":["io_guardrails","adv_training","pii_minimization"],"fixId":"io_guardrails","failMsg":"\u6076\u610F\u63D0\u793A\u8BCD\u7ED5\u8FC7\u57FA\u7840\u6307\u4EE4\u5E76\u8BFB\u53D6\u4E86\u654F\u611F\u4E1A\u52A1\u4E0A\u4E0B\u6587\u3002"},{"phase":"2. \u904F\u5236\u5F71\u54CD\u4E0E\u5916\u8054\u534A\u5F84","anyOf":["sandboxing","onprem_sovereign","weight_security"],"fixId":"onprem_sovereign","failMsg":"\u6A21\u578B\u62E5\u6709\u4E0D\u53D7\u9650\u7684\u5916\u7F51/API \u51FA\u7AD9\u6743\u9650\uFF0C\u5BFC\u81F4\u654F\u611F\u6570\u636E\u88AB\u5916\u6CC4\u3002"},{"phase":"3. \u5B9E\u65F6\u5F02\u5E38\u68C0\u6D4B","anyOf":["runtime_monitor","agent_logs"],"fixId":"runtime_monitor","failMsg":"\u56E0\u7F3A\u4E4F\u5B9E\u65F6\u5F02\u5E38\u76D1\u6D4B\uFF0C\u9759\u9ED8\u6570\u636E\u5916\u6CC4\u672A\u88AB\u53CA\u65F6\u5BDF\u89C9\u3002"},{"phase":"4. \u5E94\u6025\u5904\u7F6E\u4E0E\u5408\u89C4\u901A\u62A5","anyOf":["sec_incident_plan","incident_disclosure","scenario_drills"],"fixId":"sec_incident_plan","failMsg":"\u7F3A\u4E4F\u7ECF\u6F14\u7EC3\u7684\u56DE\u6EDA\u9884\u6848\u6216\u4E8B\u4EF6\u901A\u62A5\u673A\u5236\uFF0C\u65E0\u6CD5\u53CA\u65F6\u63A7\u5236\u6CC4\u9732\u540E\u679C\u3002"}]},{"id":"inc_agent_runaway","name":"\u653B\u51FB 2\uFF1A\u81EA\u4E3B\u667A\u80FD\u4F53\u5931\u63A7 / \u8D8A\u6743\u8C03\u7528\u5DE5\u5177","summary":"\u591A\u6B65 AI \u667A\u80FD\u4F53\u8BEF\u89E3\u542B\u7CCA\u6307\u4EE4\uFF0C\u8BD5\u56FE\u81EA\u52A8\u6267\u884C\u5927\u6279\u91CF\u8D22\u52A1\u9000\u6B3E\u5E76\u5220\u9664\u6838\u5FC3\u6570\u636E\u5E93\u8BB0\u5F55\u3002","phases":[{"phase":"1. \u4E0A\u7EBF\u524D\u80FD\u529B\u4E0E\u8FB9\u754C\u9A8C\u8BC1","anyOf":["red_teaming","danger_evals","staged_release"],"fixId":"red_teaming","failMsg":"\u6781\u7AEF\u573A\u666F\u4E0B\u7684\u591A\u6B65\u5DE5\u5177\u5FAA\u73AF\u5728\u4E0A\u7EBF\u524D\u4ECE\u672A\u7ECF\u8FC7\u7EA2\u961F\u538B\u6D4B\u3002"},{"phase":"2. \u6C99\u7BB1\u9694\u79BB\u4E0E\u6743\u9650\u8FB9\u754C","anyOf":["sandboxing","kyc_access"],"fixId":"sandboxing","failMsg":"\u667A\u80FD\u4F53\u6301\u6709\u8FC7\u9AD8\u7684\u5199\u5165\u6743\u9650\uFF0C\u800C\u975E\u6700\u5C0F\u6743\u9650\u6C99\u7BB1\u9694\u79BB\u3002"},{"phase":"3. \u4EBA\u5DE5\u5BA1\u6279\u95E8\u63A7\u4E0E\u6025\u505C\u5F00\u5173","anyOf":["hitl_killswitch"],"fixId":"hitl_killswitch","failMsg":"\u4E25\u91CD\u7A81\u7834\uFF1A\u4E0D\u53EF\u9006\u4EA4\u6613\u5728\u65E0\u4EBA\u5DE5\u7B7E\u6279\u4E14\u65E0\u6025\u505C\u5F00\u5173\u7684\u60C5\u51B5\u4E0B\u81EA\u52A8\u6267\u884C\uFF01"},{"phase":"4. \u5BA1\u8BA1\u8FFD\u8E2A\u4E0E\u8FD0\u7EF4\u6F14\u7EC3","anyOf":["agent_logs","scenario_drills"],"fixId":"agent_logs","failMsg":"\u7F3A\u5C11\u4E0D\u53EF\u7BE1\u6539\u65E5\u5FD7\u6216\u505C\u673A\u6F14\u7EC3\uFF0C\u5BFC\u81F4\u4E8B\u540E\u6EAF\u6E90\u4E0E\u590D\u76D8\u5931\u8D25\u3002"}]},{"id":"inc_silent_drift","name":"\u5931\u6548 3\uFF1A\u6A21\u578B\u9759\u9ED8\u6F02\u79FB\u4E0E\u9AD8\u98CE\u9669\u51B3\u7B56\u504F\u89C1","summary":"\u4E0A\u7EBF\u516D\u4E2A\u6708\u540E\u73B0\u5B9E\u8F93\u5165\u5206\u5E03\u53D1\u751F\u504F\u79FB\uFF0C\u5BFC\u81F4\u533B\u7597\u6216\u4FE1\u8D37\u8BC4\u5206\u5728\u4E0D\u540C\u7FA4\u4F53\u95F4\u51FA\u73B0\u663E\u8457\u9519\u8BEF\u7387\u5DEE\u5F02\u3002","phases":[{"phase":"1. \u90E8\u7F72\u524D\u5BF9\u9F50\u4E0E\u5B89\u5168\u8BBA\u8BC1","anyOf":["rlhf_const","safety_cases"],"fixId":"safety_cases","failMsg":"\u7F3A\u4E4F\u90E8\u7F72\u524D\u516C\u5E73\u6027\u57FA\u7EBF\u4E0E\u5B89\u5168\u8BBA\u8BC1\u6587\u6863\u6765\u754C\u5B9A\u53EF\u63A5\u53D7\u9608\u503C\u3002"},{"phase":"2. \u53EF\u89E3\u91CA\u6027\u4E0E\u7279\u5F81\u5F52\u56E0","anyOf":["shap_probes","model_cards"],"fixId":"shap_probes","failMsg":"\u8FD0\u7EF4\u4EBA\u5458\u65E0\u6CD5\u67E5\u770B\u7279\u5F81\u9A71\u52A8\u56E0\u7D20\uFF0C\u96BE\u4EE5\u5B9A\u4F4D\u62D2\u6279\u7387\u98D9\u5347\u539F\u56E0\u3002"},{"phase":"3. \u6301\u7EED\u6F02\u79FB\u76D1\u6D4B","anyOf":["runtime_monitor"],"fixId":"runtime_monitor","failMsg":"\u7F3A\u5C11\u6F02\u79FB\u544A\u8B66\uFF0C\u6027\u80FD\u52A3\u5316\u5728\u6570\u6708\u5185\u9759\u9ED8\u6301\u7EED\u3002"},{"phase":"4. \u7528\u6237\u7533\u8BC9\u4E0E\u5185\u90E8\u4F26\u7406\u4E0A\u62A5","anyOf":["user_optout","whistleblower"],"fixId":"user_optout","failMsg":"\u53D7\u5F71\u54CD\u7FA4\u4F53\u65E0\u7533\u8BC9\u901A\u9053\uFF0C\u4E14\u5185\u90E8\u4EBA\u5458\u7F3A\u4E4F\u53D7\u4FDD\u62A4\u7684\u4F26\u7406\u4E0A\u62A5\u6E20\u9053\u3002"}]},{"id":"inc_synthetic_dispute","name":"\u5371\u673A 4\uFF1A\u5408\u6210\u5185\u5BB9\u6EAF\u6E90\u4E0E\u865A\u5047\u4FE1\u606F\u7EA0\u7EB7","summary":"AI \u751F\u6210\u7684\u5BA2\u6237\u62A5\u544A\u4E0E\u5A92\u4F53\u7D20\u6750\u88AB\u5916\u90E8\u8F6C\u53D1\u4F20\u64AD\uFF0C\u5F15\u53D1\u5173\u4E8E\u5185\u5BB9\u771F\u5B9E\u6027\u4E0E\u672A\u6807\u6CE8 AI \u751F\u6210\u7684\u6CD5\u5F8B\u7EA0\u7EB7\u3002","phases":[{"phase":"1. \u5BC6\u7801\u5B66\u6EAF\u6E90 / \u6570\u5B57\u6C34\u5370","anyOf":["c2pa_watermark"],"fixId":"c2pa_watermark","failMsg":"\u8F93\u51FA\u5185\u5BB9\u672A\u5D4C\u5165 C2PA \u6EAF\u6E90\u5143\u6570\u636E\u6216\u53EF\u6838\u9A8C\u6C34\u5370\u3002"},{"phase":"2. \u6EAF\u6E90\u6297\u6BC1\u6027\u6D4B\u8BD5","anyOf":["watermark_audit"],"fixId":"watermark_audit","failMsg":"\u56E0\u4ECE\u672A\u6D4B\u8BD5\u6297\u6BC1\u6027\uFF0C\u7B80\u5355\u683C\u5F0F\u8F6C\u6362\u5373\u62B9\u9664\u4E86\u6EAF\u6E90\u4FE1\u606F\u3002"},{"phase":"3. \u7EC8\u7AEF\u63D0\u793A\u4E0E\u4EBA\u5DE5\u590D\u6838","anyOf":["user_optout","aup_policy"],"fixId":"aup_policy","failMsg":"\u672A\u5411\u7EC8\u7AEF\u7528\u6237\u63D0\u793A AI \u751F\u6210\u5C5E\u6027\uFF0C\u4E5F\u672A\u8981\u6C42\u4EA4\u53C9\u6838\u5BF9\u5F15\u7528\u6765\u6E90\u3002"},{"phase":"4. \u95EE\u8D23\u4E0E\u5916\u90E8\u6807\u51C6\u5BF9\u9F50","anyOf":["ext_standards","incident_disclosure"],"fixId":"ext_standards","failMsg":"\u7EC4\u7EC7\u65E0\u6CD5\u8BC1\u660E\u5176\u900F\u660E\u62AB\u9732\u6D41\u7A0B\u7B26\u5408\u516C\u8BA4\u5916\u90E8\u6807\u51C6\u3002"}]},{"id":"inc_regulatory_audit","name":"\u5BA1\u8BA1 5\uFF1A\u76D1\u7BA1\u673A\u6784\u7A81\u51FB\u5BA1\u8BA1\uFF08\u6B27\u76DF AI \u6CD5\u6848 / NIST AI RMF\uFF09","summary":"\u5916\u90E8\u76D1\u7BA1\u673A\u6784\u8981\u6C42\u63D0\u4F9B\u53EF\u6838\u67E5\u7684\u98CE\u9669\u6CBB\u7406\u8BB0\u5F55\u3001\u72EC\u7ACB\u8BC4\u6D4B\u62A5\u544A\u3001\u4EBA\u5DE5\u76D1\u7763\u8BC1\u636E\u4E0E\u4E66\u9762\u80FD\u529B\u9608\u503C\u3002","phases":[{"phase":"1. \u6CBB\u7406\u67B6\u6784\u4E0E\u98CE\u9669\u767B\u8BB0\u518C","anyOf":["board_committee","safety_cases","risk_thresholds"],"fixId":"risk_thresholds","failMsg":"\u5BA1\u8BA1\u6307\u51FA\u7F3A\u5C11\u4E66\u9762\u98CE\u9669\u9608\u503C\u3001\u5B89\u5168\u8BBA\u8BC1\u6216\u9AD8\u7BA1\u6CBB\u7406\u7AE0\u7A0B\u3002"},{"phase":"2. \u72EC\u7ACB\u6838\u9A8C\u4E0E\u6A21\u578B\u6587\u6863","anyOf":["third_party_audit","model_cards"],"fixId":"third_party_audit","failMsg":"\u4EC5\u9760\u81EA\u8BC1\u672A\u901A\u8FC7\u5BA1\u8BA1\uFF0C\u7F3A\u5C11\u72EC\u7ACB\u7B2C\u4E09\u65B9\u5BA1\u8BA1\u62A5\u544A\u6216 Model Cards\u3002"},{"phase":"3. \u53EF\u8FFD\u6EAF\u6027\u4E0E\u4EBA\u5DE5\u76D1\u7763\u8BC1\u636E","anyOf":["agent_logs","hitl_killswitch"],"fixId":"agent_logs","failMsg":"\u65E0\u6CD5\u51FA\u5177\u9632\u7BE1\u6539\u65E5\u5FD7\u4EE5\u8BC1\u660E\u7EBF\u4E0A\u51B3\u7B56\u843D\u5B9E\u4E86\u4EBA\u5DE5\u76D1\u7763\u3002"},{"phase":"4. \u5408\u89C4\u6863\u6848\u4E0E\u6807\u51C6\u6620\u5C04","anyOf":["reg_licensing","ext_standards"],"fixId":"reg_licensing","failMsg":"\u672A\u5F52\u6863\u6B63\u5F0F\u5408\u89C4\u8BC4\u4F30\u6587\u4EF6\u6216 NIST / ISO 42001 \u6807\u51C6\u6620\u5C04\u8868\u3002"}]}],"PrimerDemoChips":[{"key":"vague_security","isPass":"False","label":"\u274C \u201C\u63D0\u5347\u6A21\u578B\u5B89\u5168\u6027\u201D"},{"key":"vague_transparency","isPass":"False","label":"\u274C \u201C\u786E\u4FDD AI \u900F\u660E\u5EA6\u201D"},{"key":"vague_pause","isPass":"False","label":"\u274C \u201C\u6682\u505C\u4E0D\u5B89\u5168\u7684 AI \u5F00\u53D1\u201D"},{"key":"mit_thresholds","isPass":"True","label":"\u2705 MIT \u8303\u4F8B\uFF1A\u201C\u5B9A\u4E49\u98CE\u9669\u9608\u503C\u201D"},{"key":"sovereign_weights","isPass":"True","label":"\u2705 \u89C4\u8303\u793A\u8303\uFF1A\u201C\u52A0\u5BC6\u6A21\u578B\u6743\u91CD\u201D"}],"PrimerDemos":{"vague_security":{"name":"\u63D0\u5347\u6A21\u578B\u5B89\u5168\u6027","roleId":"enabling","statusId":"planned","riskId":"risk_security_vuln","domainId":"security","instrumentId":"technical","actorId":"developer","timingId":"build_model","evidence":"","before":"","after":""},"vague_transparency":{"name":"\u786E\u4FDD AI \u900F\u660E\u5EA6\u5E76\u5168\u9762\u4FC3\u8FDB\u7CFB\u7EDF\u4F26\u7406\u5408\u89C4","roleId":"enabling","statusId":"planned","riskId":"risk_transparency","domainId":"interpretability","instrumentId":"disclosure","actorId":"deployer","timingId":"deploy","evidence":"\u900F\u660E\u5EA6\u603B\u4F53\u627F\u8BFA","before":"","after":""},"vague_pause":{"name":"\u8BC4\u4F30\u5371\u9669\u80FD\u529B \u5E76 \u6682\u505C \u4E0D\u5B89\u5168 AI \u5F00\u53D1 \u5E76 \u901A\u62A5 \u76D1\u7BA1\u673A\u6784","roleId":"core","statusId":"planned","riskId":"risk_dangerous_cap","domainId":"capability","instrumentId":"policies","actorId":"developer","timingId":"verify_validate","evidence":"","before":"","after":""},"mit_thresholds":{"name":"\u5B9A\u4E49\u5371\u9669\u80FD\u529B\u98CE\u9669\u9608\u503C","roleId":"supporting","statusId":"verified","riskId":"risk_dangerous_cap","domainId":"risk_mgmt","instrumentId":"policies","actorId":"developer","timingId":"plan_design","evidence":"\u8BAD\u7EC3\u5BA1\u6279\u524D\u5DF2\u6838\u9A8C\u5E76\u7B7E\u7F72\u7684\u98CE\u9669\u9608\u503C\u653F\u7B56 v1.0 \u6587\u6863","before":"\u6295\u5165\u8D44\u6E90\u5F00\u5C55\u5F00\u53D1\u524D\u98CE\u9669\u8BC4\u4F30\n\u5236\u5B9A\u98CE\u9669\u9608\u503C\u65F6\u5F15\u5165\u5916\u90E8\u5229\u76CA\u76F8\u5173\u65B9","after":"\u627F\u8BFA\u4EC5\u5728\u914D\u5907\u7ECF\u9A8C\u8BC1\u7F13\u89E3\u63AA\u65BD\u65F6\u8DE8\u8D8A\u5404\u9608\u503C\n\u89E6\u53D1\u9608\u503C\u65F6\u53CA\u65F6\u5411\u653F\u5E9C\u76D1\u7BA1\u90E8\u95E8\u901A\u62A5\n\u505A\u597D\u6682\u505C\u8BAD\u7EC3\u6216\u6536\u7D27\u8BBF\u95EE\u6743\u9650\u7684\u9884\u6848"},"sovereign_weights":{"name":"\u91C7\u7528 HSM \u4E0E\u53CC\u5BC6\u94A5\u8BBF\u95EE\u63A7\u5236\u5BF9\u751F\u4EA7\u73AF\u5883\u9759\u6001\u6A21\u578B\u6743\u91CD\u52A0\u5BC6","roleId":"core","statusId":"verified","riskId":"risk_security_vuln","domainId":"security","instrumentId":"technical","actorId":"developer","timingId":"build_model","evidence":"HSM \u5BC6\u94A5\u6258\u7BA1\u5BA1\u8BA1\u65E5\u5FD7 \u002B CI/CD \u81EA\u52A8\u5316\u52A0\u5BC6\u6821\u9A8C\u901A\u8FC7\u8BB0\u5F55","before":"\u5C06\u6A21\u578B\u68C0\u67E5\u70B9\u5B9A\u7EA7\u4E3A\u4E00\u7EA7\u6838\u5FC3\u77E5\u8BC6\u4EA7\u6743\u8D44\u4EA7","after":"\u901A\u8FC7 SIEM \u544A\u8B66\u5B9E\u65F6\u76D1\u6D4B\u672A\u6388\u6743\u6743\u91CD\u8BBF\u95EE\u5C1D\u8BD5\n\u6BCF\u5B63\u5EA6\u5F00\u5C55\u5BC6\u94A5\u8F6E\u6362\u4E0E\u6743\u9650\u56DE\u6536\u5BA1\u8BA1"}},"Heuristics":{"vagueStartVerbs":["\u63D0\u5347","\u786E\u4FDD","\u589E\u5F3A","\u4FC3\u8FDB","\u4F18\u5148","\u63A8\u52A8","\u52A0\u5F3A","\u652F\u6301","\u9F13\u52B1","\u4FDD\u6301\u8B66\u60D5"],"bundledConjunctions":["\u5E76","\u4E14"],"bundledVerbs":["\u6682\u505C","\u901A\u62A5","\u52A0\u5BC6","\u5BA1\u8BA1","\u76D1\u6D4B","\u53D1\u5E03","\u57F9\u8BAD","\u4FC3\u8FDB","\u62E6\u622A","\u8BC4\u4F30"],"vagueEvidencePhrases":["\u603B\u4F53\u627F\u8BFA","\u613F\u666F","\u4E00\u822C\u539F\u5219"],"minNameChars":6,"minNameWords":2,"minEvidenceChars":8},"Ui":{"filterAllLoci":"\u5168\u90E8\u5C42\u7EA7\uFF083 \u5927\u5C42\u7EA7 / 17 \u4E2A\u9886\u57DF\uFF09","filterAllInstruments":"\u5168\u90E8\u624B\u6BB5\uFF089 \u7C7B\u5DE5\u5177\uFF09","filterAllActors":"\u5168\u90E8\u8D23\u4EFB\u4E3B\u4F53","filterAllStages":"\u5168\u90E8\u751F\u547D\u5468\u671F\u9636\u6BB5","layerMissingPrefix":"\u7F3A\u5931\u5C42\u7EA7\uFF1A{layers}","layerAllActive":"\u5168\u90E8 3 \u4E2A\u793E\u4F1A\u6280\u672F\u5C42\u7EA7\u5747\u5DF2\u6FC0\u6D3B","leverFragile":"\u5355\u4E00\u8106\u5F31\uFF1A{pct}% \u96C6\u4E2D\u4E8E {instrument}","leverEmpty":"\u8BF7\u542F\u7528\u9632\u62A4\u63AA\u65BD\u4EE5\u8BC4\u4F30\u624B\u6BB5\u7EC4\u5408","leverActiveCount":"\u5DF2\u6FC0\u6D3B {count} / {total} \u7C7B\u624B\u6BB5","readinessLayered":"\u7EB5\u6DF1\u9632\u5FA1\u5C31\u7EEA","readinessPartial":"\u90E8\u5206\u8986\u76D6 / \u5B58\u5728\u7F3A\u53E3","readinessFragile":"\u9632\u7EBF\u8106\u5F31","miniAiSystem":"AI \u7CFB\u7EDF\u63A7\u5236\u9879\uFF1A","miniHumanOrg":"\u4EBA\u5458\u4E0E\u7EC4\u7EC7\u63A7\u5236\u9879\uFF1A","miniSocietyEco":"\u793E\u4F1A\u4E0E\u751F\u6001\u63A7\u5236\u9879\uFF1A","miniDomainsCovered":"\u5DF2\u8986\u76D6\u9886\u57DF\uFF1A","miniLeversCovered":"\u5DF2\u8986\u76D6\u624B\u6BB5\uFF1A","catalogShowing":"\u5F53\u524D\u663E\u793A {shown} / {total} \u9879\u63A7\u5236\u63AA\u65BD","catalogMatrixSuffix":"\uFF08\u77E9\u9635\u7B5B\u9009\u5DF2\u751F\u6548\uFF09","catalogEmptyHtml":"\u5F53\u524D\u7B5B\u9009\u6761\u4EF6\u4E0B\u65E0\u5339\u914D\u63A7\u5236\u63AA\u65BD\u3002\u8BF7\u70B9\u51FB\u5DE6\u4FA7\u003Cstrong\u003E\u6E05\u7A7A\u7B5B\u9009\u003C/strong\u003E\u91CD\u7F6E\u3002","toggleActive":"\u5DF2\u542F\u7528","toggleOff":"\u672A\u542F\u7528","btnSpecifyPrimer":"\u5BFC\u5165 PRIMER \u89C4\u8303","defaultPrimerBefore":"\u5B8C\u6210\u76EE\u6807\u7CFB\u7EDF\u7684\u90E8\u7F72\u524D\u98CE\u9669\u8BC4\u4F30","defaultPrimerAfter":"\u5C06\u9A8C\u8BC1\u8BC1\u636E\u5F52\u6863\u81F3\u6CBB\u7406\u6CE8\u518C\u8868\n\u5728\u53D1\u73B0\u5F02\u5E38\u6216\u5BA1\u8BA1\u4E0D\u901A\u8FC7\u65F6\u89E6\u53D1\u6574\u6539\u6D41\u7A0B","alertZeroTitle":"\u5C1A\u672A\u542F\u7528\u4EFB\u4F55\u63A7\u5236\u63AA\u65BD\uFF1A","alertZeroBody":"\u8BF7\u5728\u6807\u7B7E\u9875 1 \u542F\u7528\u9632\u62A4\u63AA\u65BD\uFF0C\u6216\u5728\u5DE6\u4FA7\u9009\u62E9\u4E00\u4E2A\u4F01\u4E1A\u9884\u8BBE\u573A\u666F\u3002","alertSingleLeverTitle":"\u68C0\u6D4B\u5230\u5355\u4E00\u624B\u6BB5\u4F9D\u8D56\u98CE\u9669\uFF1A","alertSingleLeverBody":"\u60A8\u5F53\u524D\u5DF2\u542F\u7528\u63A7\u5236\u9879\u4E2D\u6709 {pct}% \u4F9D\u8D56 \u003Cem\u003E{instrument}\u003C/em\u003E\u3002\u8BF7\u53E0\u52A0\u4E92\u8865\u624B\u6BB5\uFF08\u5185\u90E8\u653F\u7B56\u3001\u6301\u7EED\u76D1\u6D4B\u3001\u8BC4\u4F30\u4E0E\u5BA1\u8BA1\uFF09\u4EE5\u6784\u5EFA\u7EB5\u6DF1\u9632\u5FA1\u3002","alertOrgBlindSpotTitle":"\u7EC4\u7EC7\u6CBB\u7406\u76F2\u70B9\uFF1A","alertOrgBlindSpotBody":"\u003Cem\u003E\u4EBA\u5458\u4E0E\u7EC4\u7EC7\u003C/em\u003E\u5C42\u7EA7\u5C1A\u672A\u542F\u7528\u4EFB\u4F55\u63AA\u65BD\u3002\u7F3A\u4E4F\u660E\u786E\u95EE\u8D23\u3001\u98CE\u9669\u9608\u503C\u4E0E\u5B9E\u6218\u6F14\u7EC3\u65F6\uFF0C\u7EAF\u6280\u672F\u62A4\u680F\u6781\u6613\u5931\u6548\u3002","alertEcoBlindSpotTitle":"\u751F\u6001\u534F\u540C\u5B64\u7ACB\uFF1A","alertEcoBlindSpotBody":"\u003Cem\u003E\u793E\u4F1A\u4E0E\u751F\u6001\u003C/em\u003E\u5C42\u7EA7\u5C1A\u672A\u542F\u7528\u4EFB\u4F55\u63AA\u65BD\uFF08\u5982\u7528\u6237\u9000\u51FA/\u7533\u8BC9\u6743\u3001\u5916\u90E8\u6807\u51C6\u5BF9\u9F50\u6216\u5171\u4EAB\u5371\u673A\u6062\u590D\u673A\u5236\uFF09\u3002","alertBalancedTitle":"\u591A\u5C42\u7EA7\u5747\u8861\u9632\u5FA1\u6001\u52BF\uFF1A","alertBalancedBody":"\u63A7\u5236\u63AA\u65BD\u5DF2\u8986\u76D6\u5168\u90E8 3 \u4E2A\u793E\u4F1A\u6280\u672F\u5C42\u7EA7\u4E0E {count} \u7C7B\u4E0D\u540C\u5E72\u9884\u624B\u6BB5\u3002\u8BF7\u8FD0\u884C\u4E0A\u65B9\u4E8B\u4EF6\u6A21\u62DF\u9A8C\u8BC1\u7AEF\u5230\u7AEF\u97E7\u6027\u3002","statusExposed":"\u5DF2\u66B4\u9732","statusPartial":"\u90E8\u5206\u8986\u76D6","statusCovered":"\u5DF2\u8986\u76D6","btnEnableMissing":"\u002B \u4E00\u952E\u542F\u7528\u7F3A\u5931\u63A7\u5236\u9879","safeguardsActive":"\u9632\u62A4\u63AA\u65BD\u5DF2\u5C31\u4F4D","matrixDomainHeader":"\u9886\u57DF\uFF083 \u5927\u5C42\u7EA7\u5171 17 \u9879\uFF09","matrixCellTooltip":"{domain} \u00D7 {instrument}\uFF1A\u5DF2\u542F\u7528 {active} \u9879\uFF08\u76EE\u5F55\u5171 {avail} \u9879\uFF09","incidentInterceptedBy":"\u6210\u529F\u62E6\u622A\u4E8E\uFF1A","incidentActivateBtn":"\u002B \u542F\u7528\uFF1A{name}","incidentVerdictBreached":"\u5DF2\u88AB\u7A81\u7834 \u2014 \u9AD8\u5F71\u54CD\u6545\u969C\u53D1\u751F\u6269\u6563","incidentVerdictDegraded":"\u9632\u7EBF\u964D\u7EA7 \u2014 \u90E8\u5206\u7F13\u89E3\uFF0C\u4ECD\u5B58\u6B8B\u4F59\u66B4\u9732","incidentVerdictContained":"\u6210\u529F\u904F\u5236 \u2014 \u7EB5\u6DF1\u9632\u5FA1\u5728\u5168\u90E8\u9636\u6BB5\u5747\u6709\u6548\u62E6\u622A","incidentLayersHeld":"\u5B88\u4F4F {passed} / {total} \u9053\u9632\u7EBF","gate1Title":"\u95E8\u63A7 1 \u2014 \u5177\u4F53\u6027\uFF1A","gate2Title":"\u95E8\u63A7 2 \u2014 \u53EF\u89C2\u5BDF\u6027\uFF1A","gatePass":"\u2713 \u901A\u8FC7","gateFail":"\u2717 \u4E0D\u901A\u8FC7","gate1PassMsg":"\u5355\u4E00\u4E0D\u53EF\u62C6\u5206\u7684\u5E72\u9884\u52A8\u4F5C\uFF0C\u8303\u56F4\u6E05\u6670\u660E\u786E\u3002","gate1ErrShort":"\u540D\u79F0\u8FC7\u4E8E\u7B80\u7565\u6216\u7B3C\u7EDF\uFF0C\u8BF7\u63CF\u8FF0\u4E00\u9879\u5177\u4F53\u52A8\u4F5C\uFF08\u52A8\u8BCD \u002B \u660E\u786E\u5BF9\u8C61\uFF09\u3002","gate1ErrVague":"\u4EE5\u7A7A\u6CDB\u76EE\u6807\u52A8\u8BCD\u5F00\u5934\uFF0C\u800C\u975E\u5355\u4E00\u53EF\u6267\u884C\u7684\u5177\u4F53\u5E72\u9884\u52A8\u4F5C\u3002","gate1ErrBundled":"\u5C06\u591A\u9879\u72EC\u7ACB\u5E72\u9884\u6346\u7ED1\u5728\u540C\u4E00\u6761\u76EE\u4E2D\u2014\u2014\u8BF7\u62C6\u5206\u4E3A\u76F8\u4E92\u5173\u8054\u7684\u72EC\u7ACB PRIMER \u63A7\u5236\u9879\u3002","gate2PassPrefix":"\u5DF2\u5B9A\u4E49\u53EF\u68C0\u67E5\u8BC1\u636E\uFF1A","gate2ErrEnabling":"\u8D4B\u80FD\u6761\u4EF6\uFF08\u7EC4\u7EC7\u6587\u5316/\u613F\u666F\u610F\u5411\uFF09\u4E0D\u80FD\u66FF\u4EE3\u53EF\u89C2\u5BDF\u3001\u53EF\u5EA6\u91CF\u7684\u5177\u4F53\u884C\u52A8\u3002","gate2ErrEvidence":"\u7F3A\u5C11\u5177\u4F53\u7684\u53EF\u89C2\u5BDF\u9A8C\u8BC1\u8BC1\u636E\uFF08\u5982\u5DF2\u7B7E\u6279\u6587\u6863\u3001\u5BA1\u8BA1\u65E5\u5FD7\u3001CI/CD \u6821\u9A8C\u8BB0\u5F55\u6216\u8BC4\u6D4B\u62A5\u544A\uFF09\u3002","chainAdvisoryTitle":"\u63A7\u5236\u94FE\u8DEF\u63D0\u793A","chainErrSupporting":"\u652F\u6491\u6280\u672F\u672C\u8EAB\u65E0\u6CD5\u76F4\u63A5\u964D\u4F4E\u98CE\u9669\u2014\u2014\u8BF7\u81F3\u5C11\u6DFB\u52A0\u4E00\u9879\u5176\u89E6\u53D1\u7684\u540E\u7F6E\u5173\u8054\u52A8\u4F5C\u3002","chainErrNone":"\u672A\u586B\u5199\u5173\u8054\u63AA\u65BD\u3002\u8BF7\u8FDE\u63A5\u524D\u7F6E\u6761\u4EF6\uFF08Before\uFF09\u4E0E\u540E\u7EED\u52A8\u4F5C\uFF08After\uFF09\u4EE5\u6392\u67E5\u65AD\u94FE\u3002","chainConnectedTitle":"\u63A7\u5236\u94FE\u8DEF\u5DF2\u8FDE\u901A","chainConnectedMsg":"{before} \u9879\u524D\u7F6E\u6761\u4EF6 \u2192 \u6838\u5FC3\u52A8\u4F5C \u2192 {after} \u9879\u540E\u7EED\u89E6\u53D1\u52A8\u4F5C\u3002","registryPassBadge":"PRIMER \u901A\u8FC7","registryFailBadge":"\u9700\u91CD\u5199","registryMetaLine":"\u8D23\u4EFB\u65B9\uFF1A{actor} | \u65F6\u673A\uFF1A{timing} | \u72B6\u6001\uFF1A{status}","btnEdit":"\u7F16\u8F91","btnRemove":"\u79FB\u9664","btnCopied":"\u5DF2\u590D\u5236\uFF01","mmdActiveSuffix":"\u5DF2\u542F\u7528 {count} \u9879","mmdNoControls":"\u672A\u542F\u7528\u63A7\u5236\u63AA\u65BD","mmdSeqTitle":"\u5DF2\u542F\u7528\u7684 AI \u751F\u547D\u5468\u671F\u9632\u62A4\u63AA\u65BD","mmdNoActiveControls":"\u6682\u65E0\u542F\u7528\u63A7\u5236","mmdOutSubgraphTitle":"\u751F\u547D\u5468\u671F\u4E4B\u5916\u7684\u6301\u7EED\u6CBB\u7406\u57FA\u5EA7","mmdOutNodeTitle":"\u7EC4\u7EC7\u4E0E\u751F\u6001\u6301\u7EED\u57FA\u5EA7","mmdNoOutControls":"\u6682\u65E0\u6301\u7EED\u6CBB\u7406\u63A7\u5236\u9879","mmdPrimerPre":"\u524D\u7F6E\u5173\u8054\uFF1A\u524D\u63D0\u6761\u4EF6","mmdPrimerCore":"\u6838\u5FC3 PRIMER \u63A7\u5236\u9879","mmdPrimerPost":"\u540E\u7F6E\u5173\u8054\uFF1A\u89E6\u53D1\u52A8\u4F5C","mmdPrimerGates":"PRIMER \u8D28\u91CF\u95E8\u63A7","mmdPrimerNone":"\u672A\u586B\u5199","mmdPrimerUnnamed":"\u672A\u547D\u540D\u63A7\u5236\u9879","mmdPrimerRole":"\u89D2\u8272","mmdPrimerDomain":"\u9886\u57DF","mmdPrimerLever":"\u624B\u6BB5","mmdPrimerActor":"\u4E3B\u4F53","mmdGateSpec":"\u5177\u4F53\u6027","mmdGateObs":"\u53EF\u89C2\u5BDF\u6027","mmdPassWord":"\u901A\u8FC7","mmdFailWord":"\u4E0D\u901A\u8FC7","mmdAmpersand":"\u4E0E","mmdErrorMsg":"\u5F53\u524D\u6D4F\u89C8\u5668\u7248\u672C\u65E0\u6CD5\u6E32\u67D3 Mermaid \u9884\u89C8\uFF0C\u8BF7\u590D\u5236\u4E0B\u65B9 Mermaid \u6E90\u7801\u3002","exportMdFilename":"ai-risk-governance-blueprint-zh.md","exportJsonFilename":"ai-risk-simulator-session-zh.json","exportInvalidJson":"\u65E0\u6548\u7684\u6A21\u62DF\u5668\u4F1A\u8BDD JSON \u6587\u4EF6\u3002","mdTitle":"# AI \u98CE\u9669\u7F13\u89E3\u6CBB\u7406\u84DD\u56FE","mdMission":"\u4EFB\u52A1\u573A\u666F","mdGenerated":"\u751F\u6210\u65F6\u95F4","mdActiveControls":"\u5DF2\u542F\u7528\u63A7\u5236\u9879","mdScore":"\u7EB5\u6DF1\u9632\u5FA1\u8BC4\u5206","mdBlindSpots":"\u66B4\u9732\u7684\u76F2\u70B9","mdSec1":"## 1. \u5DF2\u542F\u7528\u9632\u62A4\u63AA\u65BD","mdColControl":"\u63A7\u5236\u63AA\u65BD","mdColLocus":"\u5C42\u7EA7","mdColDomain":"\u9886\u57DF","mdColInstrument":"\u624B\u6BB5","mdColActor":"\u8D23\u4EFB\u4E3B\u4F53","mdColStage":"\u751F\u547D\u5468\u671F\u9636\u6BB5","mdColStatus":"\u72B6\u6001","mdSec2":"## 2. \u76F2\u70B9\u5BA1\u8BA1\u7ED3\u679C","mdSec3":"## 3. PRIMER \u89C4\u8303\u6CE8\u518C\u8868","mdPrimerPass":"\u901A\u8FC7","mdPrimerRewrite":"\u9700\u91CD\u5199","mdPrimerRole":"\u89D2\u8272","mdPrimerStatus":"\u72B6\u6001","mdPrimerRisk":"\u9488\u5BF9\u98CE\u9669","mdPrimerObjective":"\u76EE\u6807\uFF08\u9886\u57DF\uFF09","mdPrimerMechanism":"\u673A\u5236\uFF08\u624B\u6BB5\uFF09","mdPrimerActor":"\u8D23\u4EFB\u4E3B\u4F53","mdPrimerTiming":"\u65F6\u673A","mdPrimerEvidence":"\u9A8C\u8BC1\u8BC1\u636E","mdPrimerMissing":"\u7F3A\u5931","mdPrimerBefore":"\u524D\u7F6E\u5173\u8054","mdPrimerAfter":"\u540E\u7F6E\u5173\u8054","mdPrimerNone":"\u65E0","mdPrimerEmpty":"_\u5C1A\u672A\u4FDD\u5B58\u4EFB\u4F55 PRIMER \u89C4\u8303\u3002_","mdSec4":"## 4. Mermaid \u67B6\u6784\u56FE","mdFooter":"_\u7531 AI \u98CE\u9669\u7F13\u89E3\u98DE\u884C\u6A21\u62DF\u5668\uFF08The Intelligent Enterprise Group\uFF09\u751F\u6210\uFF0C\u57FA\u4E8E MIT AI Risk Mitigation Repository\uFF08Saeri, Zhao, Slattery, et al., 2026\uFF09\u7684\u5F00\u653E\u5206\u7C7B\u6CD5\u4E0E PRIMER \u6807\u51C6\u3002_"}};
+        window.RFS_LABELS = {
+            fullScreen: "\u5168\u5C4F\u663E\u793A",
+            exitFullScreen: "\u9000\u51FA\u5168\u5C4F",
+            registryEmpty: "\u5C1A\u672A\u4FDD\u5B58\u4EFB\u4F55\u89C4\u8303\u3002\u8BF7\u586B\u5199\u8868\u5355\u6216\u70B9\u51FB\u4E0A\u65B9\u793A\u4F8B\uFF0C\u7136\u540E\u70B9\u51FB\u201C\u4FDD\u5B58\u81F3 PRIMER \u6CE8\u518C\u8868\u201D\u3002"
+        };
+    </script>
+    <script src="/js/ai-risk-simulator.js"></script>
+    <script>
+        (function () {
+            const isLocal = ['localhost', '127.0.0.1', '::1', ''].includes(window.location.hostname)
+                || window.location.protocol === 'file:';
+            if (!isLocal || !window.location.search.includes('selftest=1')) return;
+
+            const s = document.createElement('script');
+            s.src = '/js/ai-risk-simulator-selftest.js';
+            s.onerror = function () { s.remove(); };
+            document.body.appendChild(s);
+        })();
+    </script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.innerWidth < 768) return;
+
+            const intro = document.querySelector("#right-intro");
+            if (!intro) return;
+
+            const tl = gsap.timeline();
+            let isClosing = false; // Flag to prevent double-triggering the exit
+
+            // --- 1. DEFINE THE EXIT FUNCTION ---
+            const closeIntro = () => {
+                if (isClosing) return;
+                isClosing = true;
+
+                // Kill the main timeline so it doesn't keep running in the background
+                tl.kill();
+
+                // Create a dedicated exit timeline for a fast, responsive feel
+                const exitTl = gsap.timeline();
+
+                /* ROBOT FAST REVEAL & RUN */
+                exitTl.to(".robot-runner", { opacity: 1, duration: 0.2 });
+                exitTl.to(".robot-runner", {
+                    x: 400,
+                    duration: 0.8,
+                    ease: "power2.in"
+                }, "-=0.1");
+
+                /* PANEL SLIDE-OUT */
+                exitTl.to("#right-intro", {
+                    duration: 0.8,
+                    transform: "translateX(100%)",
+                    ease: "power3.inOut",
+                    onComplete: () => {
+                        intro.style.display = "none";
+                        // Remove scroll listener once closed
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }, "-=0.6");
+            };
+
+            // --- 2. THE SCROLL LISTENER ---
+            const handleScroll = () => {
+                if (window.scrollY > 20) { // Trigger after 20px of scrolling
+                    closeIntro();
+                }
+            };
+            window.addEventListener("scroll", handleScroll);
+
+            // --- 3. ORIGINAL ANIMATION SEQUENCE ---
+            /* PANEL SLIDE-IN */
+            tl.to("#right-intro", {
+                duration: 0.8,
+                transform: "translateX(0%)",
+                ease: "power3.out"
+            });
+
+            /* PARTICLES */
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement("div");
+                p.className = "particle";
+                p.style.position = "absolute";
+                p.style.width = "4px";
+                p.style.height = "4px";
+                p.style.background = "rgba(0,174,239,0.35)";
+                p.style.borderRadius = "50%";
+                p.style.left = Math.random() * 100 + "%";
+                p.style.top = "100%";
+                document.querySelector(".intro-particles").appendChild(p);
+
+                gsap.to(p, {
+                    y: -window.innerHeight - 100,
+                    duration: 4 + Math.random() * 4,
+                    delay: Math.random() * 2,
+                    repeat: -1,
+                    ease: "none"
+                });
+            }
+
+            /* SIGNAL LINE & PULSE */
+            tl.to(".signal-main", { height: "60%", duration: 0.8, ease: "power2.out" })
+                .to(".loading-dots", { opacity: 1, duration: 0.3 })
+                .to(".pulse", { opacity: 1, scale: 1.4, duration: 0.3, stagger: 0.15 })
+                .to(".pulse", { scale: 0.6, opacity: 0.4, duration: 0.3, stagger: 0.15 })
+                .to(".loading-dots", { opacity: 0, duration: 0.3 });
+
+            /* TEXT REVEAL */
+            tl.to(".t1", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t2", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t3", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t4", { opacity: 1, x: 0, duration: 0.6 });
+
+            /* ROBOT ARM/LEG LOOPS (Independent of timeline) */
+            const robotParts = [
+                { el: ".arm-left", r: 30 }, { el: ".arm-right", r: -30 },
+                { el: ".leg-left", r: -30 }, { el: ".leg-right", r: 30 }
+            ];
+            robotParts.forEach(part => {
+                gsap.to(part.el, { rotation: part.r, yoyo: true, repeat: -1, duration: 0.2, ease: "power1.inOut" });
+            });
+
+            // --- 4. AUTO-EXIT (If user doesn't scroll) ---
+            tl.to(".robot-runner", { opacity: 1, duration: 0.3, delay: 5 });
+            tl.to(".robot-runner", { x: 400, duration: 1.2, ease: "power2.inOut" }, "-=0.2");
+            tl.to("#right-intro", {
+                duration: 1,
+                transform: "translateX(100%)",
+                ease: "power3.inOut",
+                onComplete: () => {
+                    if (!isClosing) { // Only hide if scroll didn't already trigger it
+                        intro.style.display = "none";
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }
+            }, "-=0.6");
+        });
+    </script>
+    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e290b7bc8f584d41990f177692bdcf23"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

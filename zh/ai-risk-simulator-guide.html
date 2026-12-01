@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+    <meta name="robots" content="index, follow" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content='v1 &#x7248; AI&#x98CE;&#x9669;&#x7F13;&#x89E3;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;&#x5B8C;&#x6574;&#x7528;&#x6237;&#x624B;&#x518C;&#x3002;&#x5B66;&#x4E60;&#x5982;&#x4F55;&#x8DE8; 17 &#x4E2A;&#x9886;&#x57DF;&#x4E0E; 9 &#x79CD;&#x624B;&#x6BB5;&#x5BA1;&#x8BA1; 33 &#x9879;&#x5177;&#x4F53;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#xFF0C;&#x89E3;&#x8BFB;&#x7EB5;&#x6DF1;&#x9632;&#x5FA1;&#x8BC4;&#x5206;&#xFF0C;&#x8FD0;&#x884C;&#x4E8B;&#x4EF6;&#x98DE;&#x884C;&#x6D4B;&#x8BD5;&#xFF0C;&#x5E76;&#x901A;&#x8FC7; PRIMER &#x8D28;&#x91CF;&#x95F8;&#x95E8;&#x3002;' />
+    <title>AI&#x98CE;&#x9669;&#x7F13;&#x89E3;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668; &#x2014; &#x7528;&#x6237;&#x624B;&#x518C;&#x4E0E;&#x6307;&#x5357; | The Intelligent Enterprise Group</title>
+
+    <style>
+        html { background-color: #3B3A47; }
+    </style>
+    <script>
+        (function () {
+            const key = 'preferredTheme';
+            const stored = localStorage.getItem(key);
+            //const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = stored || 'dark'/*(systemDark ? 'dark' : 'light')*/;
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            } else {
+                document.documentElement.classList.remove('dark-mode');
+            }
+        })();
+    </script>
+
+
+        <link rel="alternate" hreflang="en" href="https://theintelligententerprisegroup.com/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="fr" href="https://theintelligententerprisegroup.com/fr/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="de" href="https://theintelligententerprisegroup.com/de/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="es" href="https://theintelligententerprisegroup.com/es/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="pt" href="https://theintelligententerprisegroup.com/pt/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="zh" href="https://theintelligententerprisegroup.com/zh/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="ja" href="https://theintelligententerprisegroup.com/ja/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="ar" href="https://theintelligententerprisegroup.com/ar/ai-risk-simulator-guide.html" />
+
+
+    <link rel="alternate" hreflang="x-default" href="https://theintelligententerprisegroup.com/ai-risk-simulator-guide.html" />
+
+    <link rel="canonical" href="https://theintelligententerprisegroup.com/zh/ai-risk-simulator-guide.html" />
+
+
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/css/all.min.css" />
+
+    <script src="/js/lang-switcher.js" defer></script>
+
+    <script>
+        (function () {
+            if (localStorage.getItem('currentLang')) return;
+            const supported = [
+                     { code: "en" } ,
+                     { code: "fr" } ,
+                     { code: "de" } ,
+                     { code: "es" } ,
+                     { code: "pt" } ,
+                     { code: "zh" } ,
+                     { code: "ja" } ,
+                     { code: "ar" } 
+            ];
+            const defaultLang = "zh";
+            const navLangs = navigator.languages || [navigator.language || navigator.userLanguage];
+            let detected = null;
+            for (const nav of navLangs) {
+                const code = nav.toLowerCase().split('-')[0];
+                if (supported.find(s => s.code.toLowerCase() === code)) {
+                    detected = code;
+                    break;
+                }
+            }
+            const lang = detected || defaultLang;
+            localStorage.setItem('currentLang', lang);
+            document.documentElement.lang = lang;
+        })();
+    </script>
+
+    <!-- Organization structured data (JSON-LD) -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "The Intelligent Enterprise Group",
+          "url": "https://theintelligententerprisegroup.com/",
+          "logo": "https://theintelligententerprisegroup.com/images/tieg-logo.png",
+          "sameAs": []
+        }
+    </script>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+    
+    <link rel="stylesheet" href="/css/ai-risk-simulator-guide.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AI\u98CE\u9669\u7F13\u89E3\u98DE\u884C\u6A21\u62DF\u5668\uFF08v1\uFF09\u2014 \u5B98\u65B9\u7528\u6237\u624B\u518C\u4E0E\u64CD\u4F5C\u6307\u5357","description":"\u5168\u9762\u8986\u76D6 MIT \u53CC\u8F74 AI \u98CE\u9669\u7F13\u89E3\u5206\u7C7B\u4F53\u7CFB\u3001\u7EB5\u6DF1\u9632\u5FA1\u8BC4\u5206\u516C\u5F0F\u30015 \u9879\u4E8B\u4EF6\u538B\u529B\u6D4B\u8BD5\u30018 \u9879 PRIMER \u8BDD\u672F\u68C0\u6D4B\u5668\uFF08BS-Detector\uFF09\u4EE5\u53CA Mermaid/Markdown \u5BFC\u51FA\u7684\u5B9E\u6218\u6307\u5357\u3002","url":"https://theintelligententerprisegroup.com/zh/ai-risk-simulator-guide.html","inLanguage":"zh","publisher":{"@type":"Organization","name":"The Intelligent Enterprise Group","url":"https://theintelligententerprisegroup.com/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"\u6A21\u62DF\u5668\u4F1A\u5C06\u6211\u53F8\u7684\u6570\u636E\u53D1\u9001\u5230\u4EFB\u4F55\u670D\u52A1\u5668\u5417\uFF1F","acceptedAnswer":{"@type":"Answer","text":"\u4E0D\u4F1A\u3002100% \u7684\u903B\u8F91\u5747\u5728\u60A8\u6D4F\u89C8\u5668\u672C\u5730\u4EE5 JavaScript \u8FD0\u884C\u3002The Intelligent Enterprise Group \u53CA\u4EFB\u4F55\u7B2C\u4E09\u65B9\u5747\u4E0D\u4F1A\u6536\u5230\u60A8\u7684\u9009\u9879\u3001PRIMER \u6587\u672C\u6216\u5BFC\u51FA\u6587\u4EF6\u3002"}},{"@type":"Question","name":"\u4E3A\u4EC0\u4E48\u5237\u65B0\u6D4F\u89C8\u5668\u540E\u6211\u7684\u4F1A\u8BDD\u88AB\u91CD\u7F6E\u4E86\uFF1F","acceptedAnswer":{"@type":"Answer","text":"\u4E3A\u4FDD\u62A4\u516C\u5171\u6216\u4F01\u4E1A\u8BBE\u5907\u4E0A\u7684\u9690\u79C1\uFF0C\u4F1A\u8BDD\u6570\u636E\u4EC5\u4FDD\u5B58\u5728\u5185\u5B58\u4E2D\u3002\u5237\u65B0\u9875\u9762\u6216\u5173\u95ED\u6807\u7B7E\u9875\u524D\uFF0C\u8BF7\u52A1\u5FC5\u70B9\u51FB\u201C\u4FDD\u5B58\u4F1A\u8BDD\uFF08.json\uFF09\u201D\u3002"}},{"@type":"Question","name":"\u4E3A\u4EC0\u4E48\u67D0\u9879\u5DF2\u542F\u7528\u7684\u63A7\u5236\u63AA\u65BD\u672A\u80FD\u62E6\u622A\u7279\u5B9A\u4E8B\u4EF6\u9636\u6BB5\uFF1F","acceptedAnswer":{"@type":"Answer","text":"\u6BCF\u4E2A\u4E8B\u4EF6\u9636\u6BB5\u4EC5\u68C0\u9A8C\u4E13\u95E8\u7528\u4E8E\u963B\u65AD\u8BE5\u653B\u51FB\u73AF\u8282\u7684\u9632\u62A4\u63AA\u65BD\uFF08\u89C1\u9644\u5F55 B\uFF09\u3002\u4F8B\u5982\uFF0CRLHF \u80FD\u63D0\u5347\u6A21\u578B\u5BF9\u9F50\u6C34\u5E73\uFF0C\u4F46\u65E0\u6CD5\u963B\u6B62\u672A\u6388\u6743\u7684\u6570\u636E\u5E93\u6279\u91CF\u5199\u5165\u2014\u2014\u53EA\u6709\u201C\u4EBA\u5DE5\u4ECB\u5165\uFF08HITL\uFF09\u5BA1\u6279\u95F8\u95E8\u4E0E\u667A\u80FD\u4F53\u7D27\u6025\u7194\u65AD\u5F00\u5173\u201D\u624D\u80FD\u62E6\u622A\u653B\u51FB 2 \u7684\u7B2C 3 \u9636\u6BB5\u3002"}},{"@type":"Question","name":"\u540C\u4E8B\u80FD\u5426\u7528\u5176\u4ED6\u8BED\u8A00\u754C\u9762\u6253\u5F00\u6211\u4FDD\u5B58\u7684\u4F1A\u8BDD\u6587\u4EF6\uFF1F","acceptedAnswer":{"@type":"Answer","text":"\u53EF\u4EE5\u3002\u5BFC\u51FA\u7684 JSON \u6587\u4EF6\u91C7\u7528\u8BED\u8A00\u65E0\u5173\u7684\u5185\u90E8 ID\uFF0C\u56E0\u6B64\u82F1\u6587\u7248\u4FDD\u5B58\u7684\u4F1A\u8BDD\u53EF\u5728\u5FB7\u8BED\u3001\u6CD5\u8BED\u3001\u897F\u73ED\u7259\u8BED\u3001\u8461\u8404\u7259\u8BED\u3001\u4E2D\u6587\u3001\u65E5\u8BED\u6216\u963F\u62C9\u4F2F\u8BED\u7248\u6A21\u62DF\u5668\u4E2D\u65E0\u7F1D\u6253\u5F00\u3002"}},{"@type":"Question","name":"\u4E3A\u4EC0\u4E48\u601D\u7EF4\u5BFC\u56FE\u5728\u624B\u673A\u7AEF\u91C7\u7528\u6A2A\u5411\u5E73\u79FB\uFF1F","acceptedAnswer":{"@type":"Answer","text":"\u82E5\u5C06\u591A\u8FBE 33 \u4E2A\u653E\u5C04\u72B6\u8282\u70B9\u5F3A\u884C\u538B\u7F29\u8FDB 390px \u5BBD\u7684\u624B\u673A\u5C4F\u5E55\uFF0C\u6587\u5B57\u6807\u7B7E\u5C06\u65E0\u6CD5\u8FA8\u8BA4\u3002\u5728 860px \u4EE5\u4E0B\u5BBD\u5EA6\u65F6\uFF0C\u601D\u7EF4\u5BFC\u56FE\u901A\u8FC7\u6A2A\u5411\u89E6\u63A7\u6ED1\u52A8\u4FDD\u6301\u6E05\u6670\u53EF\u8BFB\uFF0C\u800C\u751F\u547D\u5468\u671F\u6D41\u56FE\u4E0E PRIMER \u63A7\u5236\u94FE\u56FE\u5219\u4F1A\u8F6C\u4E3A\u7EB5\u5411\u5806\u53E0\u3002"}},{"@type":"Question","name":"\u4E3A\u4EC0\u4E48\u672A\u901A\u8FC7\u8D28\u91CF\u95F8\u95E8\u7684 PRIMER \u89C4\u8303\u4E5F\u80FD\u4FDD\u5B58\uFF1F","acceptedAnswer":{"@type":"Answer","text":"\u5141\u8BB8\u4FDD\u5B58\u672A\u901A\u8FC7\u6761\u76EE\uFF08\u6807\u8BB0\u4E3A\u201C\u9700\u91CD\u5199\u201D\uFF09\u4FBF\u4E8E\u5BA1\u8BA1\u4EBA\u5458\u5728\u5BFC\u51FA\u7684 Markdown \u62A5\u544A\u4E2D\uFF0C\u5C06\u539F\u59CB\u7A7A\u6CDB\u8868\u8FF0\u4E0E\u6539\u5199\u540E\u901A\u8FC7\u7684\u89C4\u8303\u5E76\u6392\u7559\u6863\u3002"}}]}</script>
+
+
+</head>
+<body>
+    <header x-data="{ open: false }">
+        <div class="container header-top">
+            <div class="logo"></div>
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-checkbox" aria-label="Select theme"/>
+                    <span class="slider round"></span>
+                </label>
+                <span id="theme-label">浅色模式</span>
+                <span class="lang-switcher">
+                    <label for="lang-select" class="lang-label">🌐 语言：</label>
+
+                    <!-- Language switcher -->
+                    <select id="lang-select" class="lang-select">
+                        <option value="en" data-path="/">English</option>
+                        <option value="fr" data-path="/fr/">Fran&#xE7;ais</option>
+                        <option value="de" data-path="/de/">Deutsch</option>
+                        <option value="es" data-path="/es/">Espa&#xF1;ol</option>
+                        <option value="pt" data-path="/pt/">Portugu&#xEA;s</option>
+                        <option value="zh" data-path="/zh/">&#x4E2D;&#x6587;</option>
+                        <option value="ja" data-path="/ja/">&#x65E5;&#x672C;&#x8A9E;</option>
+                        <option value="ar" data-path="/ar/">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option>
+                    </select>
+
+                </span>
+            </div>
+        </div>
+        
+        <div class="container header-nav">
+            <button @click="open = !open" class="menu-toggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="var(--nav-link-color)" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+                </svg>
+            </button>
+
+            <nav class="main-nav" :class="{ 'open': open }">
+                <ul>
+                    <li><a href="index.html" class="">&#x9996;&#x9875;</a></li>
+                    <li><a href="about.html" class="">&#x5173;&#x4E8E;&#x6211;&#x4EEC;</a></li>
+                    <li><a href="services.html" class="">&#x670D;&#x52A1;&#x4E0E;&#x89E3;&#x51B3;&#x65B9;&#x6848;</a></li>
+                    <li><a href="case-studies.html" class="">&#x6848;&#x4F8B;&#x7814;&#x7A76;</a></li>
+                    <li><a href="resources.html" class="">&#x8D44;&#x6E90;&#x4E0E;&#x6D1E;&#x5BDF;</a></li>
+                    <li><a href="partners.html" class="">&#x5408;&#x4F5C;&#x4F19;&#x4F34;&#x4E0E;&#x8054;&#x76DF;</a></li>                    
+                    <li><a href="contact.html" class="">&#x8054;&#x7CFB;&#x4E0E;&#x54A8;&#x8BE2;</a></li>
+                    <li class="has-submenu"
+                        x-data="{ openSub: false }"
+                        @mouseenter="openSub = true"
+                        @mouseleave="openSub = false">
+                      <button @click="openSub = !openSub"
+                              aria-haspopup="true"
+                              :aria-expanded="openSub.toString()">
+                        &#x4FE1;&#x606F;
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M3 4l3 3 3-3" fill="currentColor"/>
+                        </svg>
+                      </button>
+                      <ul class="submenu" x-show="openSub" @click.outside="openSub = false">
+                        <li><a href="careers.html" class="">&#x804C;&#x4E1A;&#x673A;&#x4F1A;</a></li>
+                        <li><a href="faqs.html" class="">&#x5E38;&#x89C1;&#x95EE;&#x9898;</a></li>
+                        <li><a href="legal.html" class="">&#x6CD5;&#x5F8B;&#x4E0E;&#x653F;&#x7B56;</a></li>
+                      </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+
+<!-- HERO SECTION -->
+<section class="kinetic-lab-hero rfsg-hero">
+    <div class="container">
+        <span class="kinetic-eyebrow-badge">
+            <i class="fas fa-book-open"></i> &#x5B98;&#x65B9;&#x7528;&#x6237;&#x624B;&#x518C; &#x2022; &#x514D;&#x8D39;&#x5F00;&#x653E;&#x65E0;&#x9700;&#x6CE8;&#x518C;
+        </span>
+        <h1>AI&#x98CE;&#x9669;&#x7F13;&#x89E3;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668; &#x2014; &#x7528;&#x6237;&#x624B;&#x518C;</h1>
+        <p class="kinetic-hero-sub">&#x6DB5;&#x76D6;&#x5BA1;&#x8BA1; AI &#x9632;&#x62A4;&#x63AA;&#x65BD;&#x3001;&#x66B4;&#x9732;&#x5355;&#x4E00;&#x6760;&#x6746;&#x76F2;&#x70B9;&#x3001;&#x538B;&#x6D4B;&#x4E8B;&#x4EF6;&#x97E7;&#x6027;&#x4EE5;&#x53CA;&#x7F16;&#x5199;&#x53EF;&#x9A8C;&#x8BC1; PRIMER &#x89C4;&#x8303;&#x6240;&#x9700;&#x7684;&#x5168;&#x90E8;&#x5185;&#x5BB9; &#x2014; 100% &#x5728;&#x6D4F;&#x89C8;&#x5668;&#x5BA2;&#x6237;&#x7AEF;&#x672C;&#x5730;&#x8FD0;&#x884C;&#x3002;</p>
+
+        <div class="cta-buttons rfsg-hero-actions">
+            <a href="ai-risk-simulator.html" class="btn">
+                <i class="fas fa-plane-departure" style="margin-right:6px;"></i> &#x542F;&#x52A8;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;
+            </a>
+            <a href="/pdfs/AI_Risk_Mitigation_Flight_Simulator_User_Manual_v1.pdf" class="btn rfsg-btn-pdf" target="_blank" rel="noopener">
+                <i class="fas fa-file-pdf" style="margin-right:6px;"></i> &#x4E0B;&#x8F7D; PDF &#x624B;&#x518C;
+            </a>
+            <a href="ai-audit.html" class="btn-secondary">
+                <i class="fas fa-clipboard-check" style="margin-right:6px;"></i> &#x53C2;&#x4E0E;&#x514D;&#x8D39; AI &#x5BA1;&#x8BA1;
+            </a>
+        </div>
+
+        <div class="rfsg-quick-specs">
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">&#x63A7;&#x5236;&#x76EE;&#x5F55;</span>
+                    <strong>33 &#x9879;&#x5177;&#x4F53;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#xFF08;17 &#x4E2A;&#x9886;&#x57DF; &#xD7; 9 &#x79CD;&#x6760;&#x6746;&#xFF09;</strong>
+                </div>
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">&#x538B;&#x529B;&#x6D4B;&#x8BD5;</span>
+                    <strong>5 &#x4E2A;&#x9884;&#x8BBE; &#x2022; 7 &#x5927;&#x76F2;&#x70B9; &#x2022; 5 &#x4E2A;&#x4E8B;&#x4EF6;&#x573A;&#x666F;</strong>
+                </div>
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">&#x9690;&#x79C1;&#x6A21;&#x578B;</span>
+                    <strong>100% &#x5BA2;&#x6237;&#x7AEF; JS &#x2022; &#x96F6;&#x6570;&#x636E;&#x5916;&#x4F20;</strong>
+                </div>
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">&#x652F;&#x6301;&#x8BED;&#x8A00;</span>
+                    <strong>EN, FR, DE, ES, PT, ZH, JA, AR (RTL)</strong>
+                </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN GUIDE LAYOUT (STICKY TOC + CONTENT) -->
+<section class="rfsg-body-section">
+    <div class="container rfsg-layout">
+
+        <!-- STICKY SIDEBAR TOC -->
+        <aside class="rfsg-sidebar" aria-label="&#x6307;&#x5357;&#x76EE;&#x5F55;">
+            <div class="rfsg-toc-card">
+                <div class="rfsg-toc-head">
+                    <i class="fas fa-list-ul"></i> &#x6307;&#x5357;&#x76EE;&#x5F55;
+                </div>
+                <nav class="rfsg-toc-nav">
+                    <ul>
+                            <li><a href="#why">1. &#x4E3A;&#x4F55;&#x6253;&#x9020;&#x8FD9;&#x6B3E;&#x6A21;&#x62DF;&#x5668;</a></li>
+                            <li><a href="#anatomy">2. &#x754C;&#x9762;&#x7ED3;&#x6784;&#xFF08;7 &#x5927;&#x533A;&#x57DF;&#xFF09;</a></li>
+                            <li><a href="#taxonomy">3. MIT &#x5206;&#x7C7B;&#x4F53;&#x7CFB;</a></li>
+                            <li><a href="#tab1">4. &#x6807;&#x7B7E;&#x9875; 1&#xFF1A;&#x63A7;&#x5236;&#x9879;&#x4E0E;&#x9884;&#x8BBE;</a></li>
+                            <li><a href="#scoring">5. &#x8BC4;&#x5206;&#x4E0E;&#x5C31;&#x7EEA;&#x5EA6;&#x7B97;&#x6CD5;</a></li>
+                            <li><a href="#tab2">6. &#x6807;&#x7B7E;&#x9875; 2&#xFF1A;&#x96F7;&#x8FBE;&#x4E0E;&#x4E8B;&#x4EF6;&#x6D4B;&#x8BD5;</a></li>
+                            <li><a href="#tab3">7. &#x6807;&#x7B7E;&#x9875; 3&#xFF1A;PRIMER &#x8BDD;&#x672F;&#x68C0;&#x6D4B;&#x5668;</a></li>
+                            <li><a href="#tab4">8. &#x6807;&#x7B7E;&#x9875; 4&#xFF1A;Mermaid &#x4E0E;&#x5BFC;&#x51FA;</a></li>
+                            <li><a href="#walkthroughs">9. &#x7AEF;&#x5230;&#x7AEF;&#x5B9E;&#x6218;&#x6F14;&#x7EC3;</a></li>
+                            <li><a href="#faq">10. &#x5E38;&#x89C1;&#x95EE;&#x9898;&#x4E0E;&#x5B66;&#x672F;&#x7F72;&#x540D;</a></li>
+                            <li><a href="#appendix-a">&#x9644;&#x5F55; A&#xFF1A;&#x5168;&#x90E8; 33 &#x9879;&#x9632;&#x62A4;&#x63AA;&#x65BD;</a></li>
+                            <li><a href="#appendix-b">&#x9644;&#x5F55; B&#xFF1A;&#x4E8B;&#x4EF6;&#x62E6;&#x622A;&#x77E9;&#x9635;</a></li>
+                    </ul>
+                </nav>
+                <div class="rfsg-toc-cta">
+                    <a href="ai-risk-simulator.html" class="btn rfsg-toc-btn">
+                        <i class="fas fa-play"></i> &#x542F;&#x52A8;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;
+                    </a>
+                    <a href="/pdfs/AI_Risk_Mitigation_Flight_Simulator_User_Manual_v1.pdf" class="btn-secondary rfsg-toc-btn" target="_blank" rel="noopener">
+                        <i class="fas fa-file-pdf"></i> &#x4E0B;&#x8F7D; PDF &#x624B;&#x518C;
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN ARTICLE CONTENT -->
+        <article class="rfsg-content">
+
+            <!-- ROLE QUICK PATHS -->
+            <div class="rfsg-role-box">
+                <h3><i class="fas fa-compass"></i> &#x6309;&#x89D2;&#x8272;&#x5212;&#x5206;&#x7684;&#x5FEB;&#x901F;&#x9605;&#x8BFB;&#x8DEF;&#x5F84;</h3>
+                <div class="rfsg-role-grid">
+                        <div class="rfsg-role-card">
+                            <strong>CTO &#x4E0E; AI &#x67B6;&#x6784;&#x5E08;</strong>
+                            <p>&#x9605;&#x8BFB;&#x7B2C; 2&#x3001;4&#x3001;6&#x3001;8 &#x7AE0; &#x2014; &#x89C4;&#x5212;&#x591A;&#x5C42;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#xFF0C;&#x538B;&#x6D4B;&#x667A;&#x80FD;&#x4F53;&#x5931;&#x6548;&#x573A;&#x666F;&#xFF0C;&#x5E76;&#x5C06; Mermaid &#x56FE;&#x8868;&#x76F4;&#x63A5;&#x590D;&#x5236;&#x5230;&#x67B6;&#x6784;&#x6587;&#x6863;&#x4E2D;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-role-card">
+                            <strong>CISO&#x3001;&#x98CE;&#x9669;&#x4E0E;&#x5BA1;&#x8BA1;&#x8D1F;&#x8D23;&#x4EBA;</strong>
+                            <p>&#x9605;&#x8BFB;&#x7B2C; 5&#x3001;6&#x3001;7 &#x7AE0;&#x53CA;&#x5B9E;&#x6218;&#x6F14;&#x7EC3; C &#x2014; &#x6838;&#x9A8C; 100 &#x5206;&#x5236;&#x8BC4;&#x5206;&#x516C;&#x5F0F;&#xFF0C;&#x5BA1;&#x8BA1; 17&#xD7;9 &#x77E9;&#x9635;&#xFF0C;&#x5E76;&#x5BFC;&#x51FA; Markdown &#x5BA1;&#x8BA1;&#x5FEB;&#x7167;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-role-card">
+                            <strong>&#x91C7;&#x8D2D;&#x4E0E;&#x6CD5;&#x52A1;&#x56E2;&#x961F;</strong>
+                            <p>&#x76F4;&#x63A5;&#x8DF3;&#x8F6C;&#x81F3;&#x7B2C; 7 &#x7AE0;&#x53CA;&#x5B9E;&#x6218;&#x6F14;&#x7EC3; B &#x2014; &#x5C06;&#x4F9B;&#x5E94;&#x5546;&#x62DB;&#x6807;&#x4E66;&#xFF08;RFP&#xFF09;&#x4E2D;&#x7684;&#x5B89;&#x5168;&#x627F;&#x8BFA;&#x7C98;&#x8D34;&#x5230; PRIMER &#x8BDD;&#x672F;&#x68C0;&#x6D4B;&#x5668;&#x4E2D;&#xFF0C;&#x5FEB;&#x901F;&#x8BC6;&#x522B;&#x7A7A;&#x6CDB;&#x6216;&#x4E0D;&#x53EF;&#x89C2;&#x6D4B;&#x7684;&#x627F;&#x8BFA;&#x3002;</p>
+                        </div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: WHY THIS SIMULATOR EXISTS -->
+            <section id="why" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x7B2C; 1 &#x7AE0;</span>
+                <h2>&#x4E3A;&#x4F55;&#x6253;&#x9020;&#x8FD9;&#x6B3E;&#x6A21;&#x62DF;&#x5668;&#x53CA;&#x9002;&#x7528;&#x4EBA;&#x7FA4;</h2>
+                <p>&#x90E8;&#x7F72; AI &#x7684;&#x7EC4;&#x7EC7;&#x5F80;&#x5F80;&#x5E76;&#x4E0D;&#x7F3A;&#x5C11;&#x5B8F;&#x5927;&#x7684;&#x4F26;&#x7406;&#x539F;&#x5219;&#x6216;&#x957F;&#x8FBE; 70 &#x9875;&#x7684;&#x5B66;&#x672F; PDF&#x3002;&#x4F46;&#x5728;&#x771F;&#x5B9E;&#x7684;&#x5DE5;&#x7A0B;&#x4E0E;&#x5408;&#x89C4;&#x5DE5;&#x4F5C;&#x4E2D;&#xFF0C;&#x56E2;&#x961F;&#x53CD;&#x590D;&#x649E;&#x4E0A;&#x4E24;&#x5835;&#x73B0;&#x5B9E;&#x9AD8;&#x5899;&#xFF1A;</p>
+
+                <div class="rfsg-card-grid-2">
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>&#x9AD8;&#x5899; 1 &#x2014; &#x5355;&#x4E00;&#x6760;&#x6746;&#x76F2;&#x70B9;</h4>
+                            <p>&#x56E2;&#x961F;&#x5929;&#x7136;&#x503E;&#x5411;&#x4E8E;&#x76F4;&#x63A5;&#x5199;&#x8FDB;&#x6A21;&#x578B;&#x6216; API &#x7684;&#x6280;&#x672F;&#x63A7;&#x5236;&#xFF08;&#x5982;&#x63D0;&#x793A;&#x8BCD;&#x62A4;&#x680F;&#x3001;RLHF&#xFF09;&#x3002;&#x7136;&#x800C;&#x5728;&#x771F;&#x5B9E;&#x6545;&#x969C;&#x9762;&#x524D;&#x2014;&#x2014;&#x4F8B;&#x5982;&#x81EA;&#x4E3B;&#x667A;&#x80FD;&#x4F53;&#x6267;&#x884C;&#x672A;&#x6388;&#x6743;&#x7684;&#x6570;&#x636E;&#x5E93;&#x5199;&#x5165;&#xFF0C;&#x6216;&#x4E0A;&#x7EBF;&#x6570;&#x6708;&#x540E;&#x6A21;&#x578B;&#x53D1;&#x751F;&#x9759;&#x9ED8;&#x6F02;&#x79FB;&#x2014;&#x2014;&#x4E00;&#x65E6;&#x7F3A;&#x5C11;&#x4EBA;&#x5DE5;&#x5BA1;&#x6279;&#x95F8;&#x95E8;&#x3001;&#x7D27;&#x6025;&#x7194;&#x65AD;&#x5F00;&#x5173;&#x3001;&#x8FD0;&#x884C;&#x65F6;&#x76D1;&#x63A7;&#x4E0E;&#x5E38;&#x6001;&#x5316;&#x5173;&#x505C;&#x6F14;&#x7EC3;&#xFF0C;&#x7EAF;&#x6280;&#x672F;&#x8FC7;&#x6EE4;&#x5668;&#x5C31;&#x4F1A;&#x5931;&#x6548;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>&#x9AD8;&#x5899; 2 &#x2014; &#x7A7A;&#x6CDB;&#x7684;&#x201C;&#x5B89;&#x5168;&#x6F02;&#x767D;&#xFF08;Safety Washing&#xFF09;&#x201D;&#x627F;&#x8BFA;</h4>
+                            <p>&#x5185;&#x90E8;&#x8DEF;&#x7EBF;&#x56FE;&#x4E0E;&#x4F9B;&#x5E94;&#x5546;&#x95EE;&#x5377;&#x5145;&#x65A5;&#x7740;&#x201C;&#x63D0;&#x5347;&#x6A21;&#x578B;&#x5B89;&#x5168;&#x6027;&#x201D;&#x201C;&#x786E;&#x4FDD; AI &#x900F;&#x660E;&#x5EA6;&#x201D;&#x7B49;&#x6A21;&#x7CCA;&#x63AA;&#x8F9E;&#x3002;&#x7531;&#x4E8E;&#x7701;&#x7565;&#x4E86;&#x7531;&#x8C01;&#x6267;&#x884C;&#x3001;&#x4F55;&#x65F6;&#x6267;&#x884C;&#x3001;&#x91C7;&#x7528;&#x4F55;&#x79CD;&#x6760;&#x6746;&#x4EE5;&#x53CA;&#x4EE5;&#x4F55;&#x79CD;&#x5236;&#x54C1;&#x8BC1;&#x660E;&#x5B8C;&#x6210;&#xFF0C;&#x56E2;&#x961F;&#x6839;&#x672C;&#x65E0;&#x6CD5;&#x5BA1;&#x8BA1;&#x3001;&#x590D;&#x73B0;&#x6216;&#x5F3A;&#x5236;&#x843D;&#x5730;&#x3002;</p>
+                        </div>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-teal">
+                    <h4><i class="fas fa-lock"></i> 100% &#x5BA2;&#x6237;&#x7AEF;&#x9690;&#x79C1;&#x67B6;&#x6784;</h4>
+                    <p>&#x98CE;&#x9669;&#x8BC4;&#x4F30;&#x4E0E;&#x63A7;&#x5236;&#x7F3A;&#x53E3;&#x6D89;&#x53CA;&#x654F;&#x611F;&#x7684;&#x5B89;&#x5168;&#x6001;&#x52BF;&#x4FE1;&#x606F;&#x3002;&#x6BCF;&#x4E00;&#x6B21;&#x5F00;&#x5173;&#x5207;&#x6362;&#x3001;&#x7B5B;&#x9009;&#x3001;&#x4E8B;&#x4EF6;&#x6D4B;&#x8BD5;&#x3001;PRIMER &#x89C4;&#x8303;&#x7F16;&#x5199;&#x3001;Mermaid &#x6E32;&#x67D3;&#x4EE5;&#x53CA; Markdown/JSON &#x5BFC;&#x51FA;&#x5747;&#x4E25;&#x683C;&#x5728;&#x60A8;&#x6D4F;&#x89C8;&#x5668;&#x7684;&#x672C;&#x5730; JavaScript &#x8FD0;&#x884C;&#x65F6;&#x4E2D;&#x6267;&#x884C;&#x3002;&#x96F6;&#x6570;&#x636E;&#x53D1;&#x9001;&#x81F3;&#x4EFB;&#x4F55;&#x670D;&#x52A1;&#x5668;&#xFF0C;&#x65E0;&#x9700;&#x8D26;&#x53F7;&#x6216;&#x767B;&#x5F55;&#x3002;</p>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-warn">
+                    <h4><i class="fas fa-triangle-exclamation"></i> &#x64CD;&#x4F5C;&#x8BF4;&#x660E; &#x2014; &#x672C;&#x6A21;&#x62DF;&#x5668;&#x80FD;&#x8BC1;&#x660E;&#x4EC0;&#x4E48;&#xFF08;&#x4EE5;&#x53CA;&#x4E0D;&#x80FD;&#x8BC1;&#x660E;&#x4EC0;&#x4E48;&#xFF09;</h4>
+                    <p>&#x672C;&#x6A21;&#x62DF;&#x5668;&#x8BC4;&#x4F30;&#x8DE8;&#x9886;&#x57DF;&#x7684;&#x9632;&#x62A4;&#x8986;&#x76D6;&#x9762;&#x3001;&#x591A;&#x6760;&#x6746;&#x591A;&#x6837;&#x6027;&#x3001;&#x5E94;&#x5BF9;&#x591A;&#x9636;&#x6BB5;&#x4E8B;&#x4EF6;&#x94FE;&#x7684;&#x7ED3;&#x6784;&#x97E7;&#x6027;&#x4EE5;&#x53CA; PRIMER &#x89C4;&#x8303;&#x7684;&#x4E25;&#x8C28;&#x6027;&#x3002;&#x9075;&#x5FAA; MIT &#x4F5C;&#x8005;&#x6307;&#x51FA;&#x7684;&#x5C40;&#x9650;&#x6027;&#xFF0C;&#x5B83;&#x65E0;&#x6CD5;&#x8BC1;&#x660E;&#x63A7;&#x5236;&#x63AA;&#x65BD;&#x5728;&#x60A8;&#x771F;&#x5B9E;&#x751F;&#x4EA7;&#x73AF;&#x5883;&#x4E2D;&#x7684;&#x5B9E;&#x8BC1;&#x6709;&#x6548;&#x6027;&#x6216;&#x6295;&#x8D44;&#x56DE;&#x62A5;&#x7387;&#xFF08;ROI&#xFF09;&#x2014;&#x2014;&#x60A8;&#x7684;&#x56E2;&#x961F;&#x4ECD;&#x5FC5;&#x987B;&#x5728;&#x672C;&#x5730;&#x5B8C;&#x6210;&#x6BCF;&#x9879;&#x63A7;&#x5236;&#x7684;&#x5DE5;&#x7A0B;&#x5B9E;&#x73B0;&#x3001;&#x57FA;&#x51C6;&#x6D4B;&#x8BD5;&#x4E0E;&#x9A8C;&#x8BC1;&#x3002;</p>
+                </div>
+            </section>
+
+            <!-- SECTION 2: INTERFACE ANATOMY -->
+            <section id="anatomy" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x7B2C; 2 &#x7AE0;</span>
+                <h2>&#x754C;&#x9762;&#x89E3;&#x5256; &#x2014; &#x5C4F;&#x5E55;&#x5404;&#x533A;&#x57DF;&#x8BF4;&#x660E;</h2>
+                <p>v1 &#x6307;&#x6325;&#x53F0;&#x5C06;&#x4EFB;&#x52A1;&#x9884;&#x8BBE;&#x3001;&#x5B9E;&#x65F6;&#x9065;&#x6D4B;&#x3001;&#x7B5B;&#x9009;&#x5668;&#x4EE5;&#x53CA;&#x5168;&#x90E8;&#x56DB;&#x4E2A;&#x64CD;&#x4F5C;&#x5DE5;&#x4F5C;&#x533A;&#x540C;&#x5C4F;&#x5448;&#x73B0;&#xFF0C;&#x4F7F;&#x4E13;&#x5BB6;&#x65E0;&#x9700;&#x5207;&#x6362;&#x4E0A;&#x4E0B;&#x6587;&#x5373;&#x53EF;&#x5FEB;&#x901F;&#x8FED;&#x4EE3;&#x3002;&#x6BCF;&#x6B21;&#x6539;&#x52A8;&#x90FD;&#x4F1A;&#x7ACB;&#x5373;&#x5237;&#x65B0;&#x6240;&#x6709;&#x8BC4;&#x5206;&#x3001;&#x544A;&#x8B66;&#x3001;&#x77E9;&#x9635;&#x5355;&#x5143;&#x683C;&#x548C;&#x56FE;&#x8868;&#x3002;</p>
+
+                <!-- Pure HTML/CSS Interactive-Feel Zone Map -->
+                <div class="rfsg-zones-list">
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">1</span>
+                            <div class="rfsg-zone-body">
+                                <strong>3 &#x6B65;&#x98DE;&#x884C;&#x68C0;&#x67E5;&#x6A2A;&#x5E45;</strong>
+                                <p>&#x9876;&#x90E8;&#x5DE5;&#x4F5C;&#x6D41;&#x6761;&#xFF0C;&#x5305;&#x542B;&#x4E09;&#x5F20;&#x53EF;&#x70B9;&#x51FB;&#x7684;&#x5FEB;&#x6377;&#x8DF3;&#x8F6C;&#x5361;&#x7247;&#xFF08;&#x63A7;&#x5236;&#x76EE;&#x5F55;&#x3001;&#x4E8B;&#x4EF6;&#x98DE;&#x884C;&#x6D4B;&#x8BD5;&#x3001;&#x8BDD;&#x672F;&#x68C0;&#x6D4B;&#x5668;&#x4E0E; Mermaid&#xFF09;&#x4EE5;&#x53CA;&#x53EF;&#x5C55;&#x5F00;&#x7684;&#x201C;&#x4E3A;&#x4F55;&#x5F00;&#x53D1;&#x672C;&#x5DE5;&#x5177;&#x201D;&#x6982;&#x89C8;&#x62BD;&#x5C49;&#x3002;</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">2</span>
+                            <div class="rfsg-zone-body">
+                                <strong>&#x5B9E;&#x65F6;&#x9065;&#x6D4B;&#x4FE1;&#x606F;&#x5E26;</strong>
+                                <p>&#x968F;&#x6BCF;&#x6B21;&#x70B9;&#x51FB;&#x5B9E;&#x65F6;&#x5237;&#x65B0;&#x7684;&#x56DB;&#x9879;&#x8BA1;&#x6570;&#x5668;&#xFF1A;&#x5DF2;&#x542F;&#x7528;&#x63A7;&#x5236;&#x9879;&#xFF08;X / 33&#xFF09;&#x3001;&#x7EB5;&#x6DF1;&#x9632;&#x5FA1;&#x8BC4;&#x5206;&#xFF08;0&#x2013;100%&#xFF09;&#x3001;&#x66B4;&#x9732;&#x76F2;&#x70B9;&#x6570;&#xFF08;X / 7&#xFF09;&#x4EE5;&#x53CA;&#x5DF2;&#x901A;&#x8FC7; PRIMER &#x89C4;&#x8303;&#x6570;&#x3002;</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">3</span>
+                            <div class="rfsg-zone-body">
+                                <strong>&#x5168;&#x5C40;&#x4F1A;&#x8BDD;&#x64CD;&#x4F5C;&#x680F;</strong>
+                                <p>&#x63D0;&#x4F9B;&#x5BFC;&#x51FA;&#x62A5;&#x544A;&#xFF08;.md&#xFF09;&#x3001;&#x4FDD;&#x5B58;&#x4F1A;&#x8BDD;&#xFF08;.json&#xFF09;&#x3001;&#x52A0;&#x8F7D;&#x4F1A;&#x8BDD;&#x3001;&#x91CD;&#x7F6E;&#x4EFB;&#x52A1;&#xFF08;&#x6062;&#x590D;&#x9884;&#x8BBE;&#x57FA;&#x7EBF;&#xFF09;&#x548C;&#x5168;&#x5C4F;&#x6A21;&#x5F0F;&#xFF08;&#x6309; Escape &#x9000;&#x51FA;&#xFF09;&#x7B49;&#x5DE5;&#x4F5C;&#x533A;&#x64CD;&#x4F5C;&#x3002;</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">4</span>
+                            <div class="rfsg-zone-body">
+                                <strong>&#x4EFB;&#x52A1;&#x9884;&#x8BBE;&#xFF08;&#x5DE6;&#x4E0A;&#xFF09;</strong>
+                                <p>&#x4E94;&#x5957;&#x5F00;&#x7BB1;&#x5373;&#x7528;&#x7684;&#x4F01;&#x4E1A;&#x57FA;&#x7EBF;&#xFF08;4 &#x5957;&#x6545;&#x610F;&#x4FDD;&#x7559;&#x73B0;&#x5B9E;&#x5E38;&#x89C1;&#x7F3A;&#x53E3;&#x7684;&#x884C;&#x4E1A;&#x67B6;&#x6784;&#x6808; &#x2B; &#x4ECE;&#x96F6;&#x6784;&#x5EFA;&#x7684;&#x7A7A;&#x767D;&#x753B;&#x5E03;&#xFF09;&#x3002;</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">5</span>
+                            <div class="rfsg-zone-body">
+                                <strong>5 &#x7EF4;&#x7B5B;&#x9009;&#x4E0E;&#x5B9E;&#x65F6;&#x7EDF;&#x8BA1;&#xFF08;&#x5DE6;&#x4E0B;&#xFF09;</strong>
+                                <p>&#x652F;&#x6301;&#x5173;&#x952E;&#x8BCD;&#x641C;&#x7D22;&#x53CA;&#x8FD0;&#x884C;&#x5C42;&#x7EA7;&#x3001;&#x5E72;&#x9884;&#x6760;&#x6746;&#x3001;&#x8D23;&#x4EFB;&#x4E3B;&#x4F53;&#x3001;AI &#x751F;&#x547D;&#x5468;&#x671F;&#x9636;&#x6BB5;&#x7B5B;&#x9009;&#xFF0C;&#x63D0;&#x4F9B;&#xFF3B;&#x4EC5;&#x770B;&#x5DF2;&#x542F;&#x7528;&#xFF3D;&#xFF0F;&#xFF3B;&#x6E05;&#x9664;&#x7B5B;&#x9009;&#xFF3D;&#x6309;&#x94AE;&#x53CA;&#x5B9E;&#x65F6;&#x5C42;&#x7EA7;&#x4E0E;&#x9886;&#x57DF;&#x8BA1;&#x6570;&#x3002;</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">6</span>
+                            <div class="rfsg-zone-body">
+                                <strong>4 &#x5361; KPI &#x6458;&#x8981;&#x5E26;</strong>
+                                <p>&#x7BA1;&#x7406;&#x5C42;&#x6458;&#x8981;&#x680F;&#xFF0C;&#x5C55;&#x793A;&#x5F53;&#x524D;&#x4EFB;&#x52A1;&#x6863;&#x6848;&#x3001;&#x5C42;&#x7EA7;&#x5747;&#x8861;&#x5EA6;&#xFF08;&#x7CFB;&#x7EDF; / &#x7EC4;&#x7EC7; / &#x751F;&#x6001;&#xFF09;&#x3001;&#x6760;&#x6746;&#x7EC4;&#x5408;&#xFF08;&#x901A;&#x62A5; / &#x6CBB;&#x7406; / &#x5B9E;&#x65BD; &#x2B; &#x8106;&#x5F31;&#x6027;&#x544A;&#x8B66;&#xFF09;&#x53CA;&#x98DE;&#x884C;&#x5C31;&#x7EEA;&#x72B6;&#x6001;&#x3002;</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">7</span>
+                            <div class="rfsg-zone-body">
+                                <strong>&#x9636;&#x6BB5;&#x6807;&#x7B7E;&#x9875;&#x4E0E;&#x4E3B;&#x5DE5;&#x4F5C;&#x533A;</strong>
+                                <p>&#x56DB;&#x5927;&#x6838;&#x5FC3;&#x5DE5;&#x4F5C;&#x533A;&#xFF1A;&#x6807;&#x7B7E;&#x9875; 1&#xFF08;&#x63A7;&#x5236;&#x76EE;&#x5F55;&#xFF09;&#x3001;&#x6807;&#x7B7E;&#x9875; 2&#xFF08;&#x76F2;&#x70B9;&#x96F7;&#x8FBE;&#x4E0E;&#x4E8B;&#x4EF6;&#x6A21;&#x62DF;&#xFF09;&#x3001;&#x6807;&#x7B7E;&#x9875; 3&#xFF08;PRIMER &#x89C4;&#x8303;&#x6784;&#x5EFA;&#x5668;&#xFF09;&#x548C;&#x6807;&#x7B7E;&#x9875; 4&#xFF08;&#x5B9E;&#x65F6; Mermaid &#x4E0E;&#x5BFC;&#x51FA;&#xFF09;&#x3002;</p>
+                            </div>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-mobile-screen"></i> &#x539F;&#x751F;&#x652F;&#x6301;&#x6DF1;&#x8272;&#xFF0F;&#x6D45;&#x8272;&#x4E3B;&#x9898;&#x3001;&#x5168;&#x90E8; 8 &#x79CD;&#x8BED;&#x8A00;&#xFF08;&#x542B;&#x963F;&#x62C9;&#x4F2F;&#x8BED;&#x4ECE;&#x53F3;&#x5411;&#x5DE6; RTL &#x5E03;&#x5C40;&#xFF09;&#x53CA;&#x79FB;&#x52A8;&#x7AEF;&#x5C4F;&#x5E55;&#xFF08;&lt; 860px&#xFF09;&#x2014;&#x2014;&#x5728;&#x624B;&#x673A;&#x7AEF;&#xFF0C;Mermaid &#x56FE;&#x8868;&#x4F1A;&#x81EA;&#x52A8;&#x5207;&#x6362;&#x65B9;&#x5411;&#x6216;&#x542F;&#x7528;&#x89E6;&#x63A7;&#x6A2A;&#x5411;&#x5E73;&#x79FB;&#x3002;</p>
+            </section>
+
+            <!-- SECTION 3: MIT TWO-AXIS TAXONOMY -->
+            <section id="taxonomy" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x7B2C; 3 &#x7AE0;</span>
+                <h2>&#x5E95;&#x5C42; MIT &#x53CC;&#x8F74;&#x5206;&#x7C7B;&#x4F53;&#x7CFB;</h2>
+                <p>&#x57FA;&#x4E8E; MIT AI Risk Mitigation Repository&#xFF08;2026&#xFF09;&#xFF0C;&#x672C;&#x6A21;&#x62DF;&#x5668;&#x5C06;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#x201C;&#x65E8;&#x5728;&#x6539;&#x5584;&#x4EC0;&#x4E48;&#x201D;&#xFF08;3 &#x4E2A;&#x5C42;&#x7EA7;&#x4E0B;&#x7684; 17 &#x4E2A;&#x9886;&#x57DF;&#xFF09;&#x4E0E;&#x5176;&#x201C;&#x901A;&#x8FC7;&#x4F55;&#x79CD;&#x6760;&#x6746;&#x53D1;&#x6325;&#x4F5C;&#x7528;&#x201D;&#xFF08;3 &#x5927;&#x529F;&#x80FD;&#x4E0B;&#x7684; 9 &#x79CD;&#x624B;&#x6BB5;&#xFF09;&#x76F8;&#x5206;&#x79BB;&#xFF0C;&#x5E76;&#x4E0E; 6 &#x7C7B;&#x4E3B;&#x4F53;&#x53CA; 7 &#x4E2A;&#x751F;&#x547D;&#x5468;&#x671F;&#x9636;&#x6BB5;&#x914D;&#x5BF9;&#x3002;</p>
+
+                <h3>&#x8F74; 1 &#x2014; &#x7F13;&#x89E3;&#x9886;&#x57DF;&#xFF08;&#x6539;&#x53D8;&#x4EC0;&#x4E48;&#xFF1A;3 &#x4E2A;&#x5C42;&#x7EA7;&#x5171; 17 &#x4E2A;&#x9886;&#x57DF;&#xFF09;</h3>
+                <div class="table-responsive">
+                    <table class="rfsg-table">
+                        <thead>
+                            <tr>
+                                <th>&#x8FD0;&#x884C;&#x5C42;&#x7EA7;&#xFF08;&#x4F5C;&#x7528;&#x5C42;&#x9762;&#xFF09;</th>
+                                <th>&#x9002;&#x7528;&#x8303;&#x56F4;</th>
+                                <th>&#x9886;&#x57DF;&#xFF08;17&#xFF09;</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td><strong>AI&#x7CFB;&#x7EDF;&#xFF08;9 &#x4E2A;&#x9886;&#x57DF;&#xFF09;</strong></td>
+                                    <td>&#x6539;&#x53D8;&#x6A21;&#x578B;&#x672C;&#x4F53;&#x3001;&#x6570;&#x636E;&#x7BA1;&#x9053;&#x3001;&#x8FD0;&#x884C;&#x65F6;&#x884C;&#x4E3A;&#x6216;&#x4EBA;&#x673A;&#x667A;&#x80FD;&#x4F53;&#x4EA4;&#x4E92;&#x754C;&#x9762;&#x3002;</td>
+                                    <td>&#x53EF;&#x89E3;&#x91CA;&#x6027;&#x4E0E;&#x900F;&#x660E;&#x5EA6; &#x2022; &#x5BF9;&#x9F50;&#x4E0E;&#x4EF7;&#x503C;&#x5B66;&#x4E60; &#x2022; &#x80FD;&#x529B;&#x63A7;&#x5236;&#x4E0E;&#x904F;&#x5236; &#x2022; &#x9C81;&#x68D2;&#x6027;&#x4E0E;&#x5BF9;&#x6297;&#x62B5;&#x5FA1; &#x2022; &#x8FD0;&#x884C;&#x5B89;&#x5168;&#x4E0E;&#x63A7;&#x5236; &#x2022; &#x9690;&#x79C1;&#x4E0E;&#x6570;&#x636E;&#x4FDD;&#x62A4; &#x2022; &#x5B89;&#x5168;&#x4E0E;&#x8BBF;&#x95EE;&#x63A7;&#x5236; &#x2022; &#x5185;&#x5BB9;&#x771F;&#x5B9E;&#x6027;&#x4E0E;&#x6EAF;&#x6E90; &#x2022; &#x4EBA;&#x5DE5;&#x76D1;&#x7763;&#x4E0E;&#x667A;&#x80FD;&#x4F53;&#x63A7;&#x5236;</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;&#xFF08;4 &#x4E2A;&#x9886;&#x57DF;&#xFF09;</strong></td>
+                                    <td>&#x6539;&#x53D8;&#x5185;&#x90E8;&#x6280;&#x80FD;&#x3001;&#x6CBB;&#x7406;&#x67B6;&#x6784;&#x3001;&#x5347;&#x7EA7;&#x4E0A;&#x62A5;&#x8BDA;&#x4FE1;&#x673A;&#x5236;&#x4EE5;&#x53CA;&#x98CE;&#x9669;&#x4FDD;&#x969C;&#x4F53;&#x7CFB;&#x3002;</td>
+                                    <td>&#x57F9;&#x8BAD;&#x4E0E;&#x80FD;&#x529B;&#x5EFA;&#x8BBE; &#x2022; &#x95EE;&#x8D23;&#x4E0E;&#x8D23;&#x4EFB;&#x5212;&#x5206; &#x2022; &#x8BDA;&#x4FE1;&#x4E0E;&#x4F26;&#x7406; &#x2022; &#x98CE;&#x9669;&#x7BA1;&#x7406;&#x4E0E;&#x4FDD;&#x969C;</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>&#x793E;&#x4F1A;&#x4E0E;&#x751F;&#x6001;&#xFF08;4 &#x4E2A;&#x9886;&#x57DF;&#xFF09;</strong></td>
+                                    <td>&#x5728;&#x5355;&#x4E00;&#x7EC4;&#x7EC7;&#x4E4B;&#x5916;&#x6539;&#x53D8;&#x89C4;&#x5219;&#x3001;&#x7528;&#x6237;&#x4FDD;&#x62A4;&#x3001;&#x7269;&#x7406;&#x7B97;&#x529B;&#x7BA1;&#x7406;&#x4E0E;&#x516C;&#x5171;&#x97E7;&#x6027;&#x3002;</td>
+                                    <td>&#x7EC8;&#x7AEF;&#x4F7F;&#x7528;&#x6CBB;&#x7406; &#x2022; &#x7B97;&#x529B;&#x3001;&#x786C;&#x4EF6;&#x4E0E;&#x8D44;&#x6E90;&#x7BA1;&#x7406; &#x2022; &#x751F;&#x6001;&#x534F;&#x540C; &#x2022; &#x793E;&#x4F1A;&#x97E7;&#x6027;&#x4E0E;&#x6062;&#x590D;</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>&#x8F74; 2 &#x2014; &#x7F13;&#x89E3;&#x624B;&#x6BB5;&#xFF08;&#x5982;&#x4F55;&#x4F5C;&#x7528;&#xFF1A;3 &#x5927;&#x529F;&#x80FD;&#x5171; 9 &#x79CD;&#x6760;&#x6746;&#xFF09;</h3>
+                <div class="table-responsive">
+                    <table class="rfsg-table">
+                        <thead>
+                            <tr>
+                                <th>&#x529F;&#x80FD;</th>
+                                <th>&#x624B;&#x6BB5;&#xFF08;9&#xFF09;</th>
+                                <th>&#x4F5C;&#x7528;&#x673A;&#x5236;</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td><span class="rfsg-tag">&#x4FE1;&#x606F;&#x901A;&#x62A5;</span></td>
+                                    <td><strong>&#x7814;&#x7A76;&#x4E0E;&#x8BC1;&#x636E;</strong></td>
+                                    <td>&#x4EA7;&#x51FA;&#x5E76;&#x5171;&#x4EAB;&#x65B0;&#x7684;&#x5B89;&#x5168;&#x77E5;&#x8BC6;&#x3001;&#x8BC4;&#x4F30;&#x6570;&#x636E;&#x96C6;&#x4EE5;&#x53CA;&#x524D;&#x6CBF;&#x98CE;&#x9669;&#x9884;&#x5224;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">&#x4FE1;&#x606F;&#x901A;&#x62A5;</span></td>
+                                    <td><strong>&#x4FE1;&#x606F;&#x5171;&#x4EAB;&#x4E0E;&#x62AB;&#x9732;</strong></td>
+                                    <td>&#x5728;&#x5404;&#x53C2;&#x4E0E;&#x65B9;&#x4E4B;&#x95F4;&#x516C;&#x5F00;&#x900F;&#x660E;&#x5730;&#x6C9F;&#x901A;&#x80FD;&#x529B;&#x3001;&#x5C40;&#x9650;&#x3001;&#x5B89;&#x5168;&#x8BBA;&#x8BC1;&#x4E0E;&#x5B89;&#x5168;&#x4E8B;&#x4EF6;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">&#x6CBB;&#x7406;</span></td>
+                                    <td><strong>&#x6CD5;&#x5F8B;&#x4E0E;&#x76D1;&#x7BA1;</strong></td>
+                                    <td>&#x6267;&#x884C;&#x5177;&#x6709;&#x6CD5;&#x5B9A;&#x7BA1;&#x8F96;&#x6743;&#x7684;&#x5916;&#x90E8;&#x76D1;&#x7BA1;&#x673A;&#x6784;&#x5236;&#x5B9A;&#x7684;&#x5F3A;&#x5236;&#x6027;&#x6CD5;&#x89C4;&#x8981;&#x6C42;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">&#x6CBB;&#x7406;</span></td>
+                                    <td><strong>&#x5916;&#x90E8;&#x6807;&#x51C6;</strong></td>
+                                    <td>&#x91C7;&#x7EB3;&#x6807;&#x51C6;&#x7EC4;&#x7EC7;&#x6216;&#x540C;&#x884C;&#x673A;&#x6784;&#x53D1;&#x5E03;&#x7684;&#x5171;&#x8BC6;&#x6846;&#x67B6;&#xFF08;NIST AI RMF&#x3001;ISO/IEC 42001&#xFF09;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">&#x6CBB;&#x7406;</span></td>
+                                    <td><strong>&#x5185;&#x90E8;&#x653F;&#x7B56;</strong></td>
+                                    <td>&#x5236;&#x5B9A;&#x5E76;&#x6267;&#x884C;&#x7EC4;&#x7EC7;&#x9762;&#x5411;&#x81EA;&#x8EAB;&#x5458;&#x5DE5;&#x4E0E; AI &#x7CFB;&#x7EDF;&#x7684;&#x5185;&#x90E8;&#x89C4;&#x7AE0;&#x5236;&#x5EA6;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">&#x5B9E;&#x65BD;</span></td>
+                                    <td><strong>&#x6280;&#x672F;&#x5236;&#x54C1;</strong></td>
+                                    <td>&#x76F4;&#x63A5;&#x5C06;&#x9632;&#x62A4;&#x673A;&#x5236;&#x6784;&#x5EFA;&#x8FDB; AI &#x6A21;&#x578B;&#x3001;&#x5BB9;&#x5668;&#x6216;&#x5E95;&#x5C42;&#x652F;&#x6491;&#x6280;&#x672F;&#x6808;&#x4E2D;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">&#x5B9E;&#x65BD;</span></td>
+                                    <td><strong>&#x5B9E;&#x8DF5;&#x4E0E;&#x6D41;&#x7A0B;</strong></td>
+                                    <td>&#x6267;&#x884C;&#x53EF;&#x590D;&#x73B0;&#x7684;&#x4EBA;&#x5DE5;&#x5DE5;&#x4F5C;&#x6D41;&#x3001;&#x90E8;&#x7F72;&#x524D;&#x6838;&#x67E5;&#x6E05;&#x5355;&#x4E0E;&#x5E94;&#x6025;&#x6F14;&#x7EC3;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">&#x5B9E;&#x65BD;</span></td>
+                                    <td><strong>&#x76D1;&#x63A7;</strong></td>
+                                    <td>&#x6301;&#x7EED;&#x89C2;&#x6D4B;&#x7EBF;&#x4E0A;&#x7CFB;&#x7EDF;&#x884C;&#x4E3A;&#x3001;&#x51C6;&#x786E;&#x7387;&#x6F02;&#x79FB;&#x3001;&#x6EE5;&#x7528;&#x7A81;&#x53D1;&#x6D41;&#x91CF;&#x53CA;&#x5BA1;&#x8BA1;&#x65E5;&#x5FD7;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">&#x5B9E;&#x65BD;</span></td>
+                                    <td><strong>&#x8BC4;&#x4F30;&#x4E0E;&#x5BA1;&#x8BA1;</strong></td>
+                                    <td>&#x901A;&#x8FC7;&#x7EA2;&#x961F;&#x6D4B;&#x8BD5;&#x3001;&#x57FA;&#x51C6;&#x8BC4;&#x6D4B;&#x6216;&#x7B2C;&#x4E09;&#x65B9;&#x5BA1;&#x8BA1;&#x4E3B;&#x52A8;&#x68C0;&#x9A8C;&#x7CFB;&#x7EDF;&#x4E0E;&#x6CBB;&#x7406;&#x6709;&#x6548;&#x6027;&#x3002;</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-route"></i> &#x8FD0;&#x8425;&#x8DEF;&#x7531;&#x6807;&#x7B7E;&#xFF1A;&#x6BCF;&#x9879;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#x8FD8;&#x6807;&#x6CE8;&#x4E86;&#x8D23;&#x4EFB;&#x4E3B;&#x4F53;&#xFF08;&#x5F00;&#x53D1;&#x8005;&#x3001;&#x90E8;&#x7F72;&#x65B9;&#x3001;&#x57FA;&#x7840;&#x8BBE;&#x65BD;&#x63D0;&#x4F9B;&#x5546;&#x3001;&#x6CBB;&#x7406;&#x4E3B;&#x4F53;&#x3001;&#x7528;&#x6237;&#x3001;&#x53D7;&#x5F71;&#x54CD;&#x7684;&#x5229;&#x76CA;&#x76F8;&#x5173;&#x65B9;&#xFF09;&#x3001;&#x751F;&#x547D;&#x5468;&#x671F;&#x65F6;&#x673A;&#xFF08;&#x7B2C; 1&#x2013;6 &#x9636;&#x6BB5;&#x53CA;&#x751F;&#x547D;&#x5468;&#x671F;&#x4E4B;&#x5916;&#x7684;&#x6301;&#x7EED;&#x6027;&#x5DE5;&#x4F5C;&#xFF09;&#x4EE5;&#x53CA; NIST AI RMF &#x804C;&#x80FD;&#xFF08;Govern&#x3001;Map&#x3001;Measure&#x3001;Manage&#xFF09;&#x3002;</p>
+            </section>
+
+            <!-- SECTION 4: TAB 1 CONTROLS & PRESETS -->
+            <section id="tab1" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x7B2C; 4 &#x7AE0;</span>
+                <h2>&#x6807;&#x7B7E;&#x9875; 1 &#x2014; &#x63A7;&#x5236;&#x76EE;&#x5F55;&#x4E0E;&#x4EFB;&#x52A1;&#x9884;&#x8BBE;</h2>
+                <p>&#x5728;&#x6807;&#x7B7E;&#x9875; 1 &#x4E2D;&#xFF0C;&#x60A8;&#x53EF;&#x4EE5;&#x52A0;&#x8F7D;&#x4F01;&#x4E1A;&#x573A;&#x666F;&#x57FA;&#x7EBF;&#x3001;&#x5F00;&#x542F;&#x6216;&#x5173;&#x95ED;&#x4EFB;&#x610F; 33 &#x9879;&#x5177;&#x4F53;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#x3001;&#x6807;&#x6CE8;&#x771F;&#x5B9E;&#x843D;&#x5730;&#x72B6;&#x6001;&#xFF08;&#x5DF2;&#x4E0A;&#x7EBF;&#x3001;&#x8BD5;&#x70B9;&#x4E2D;&#x3001;&#x89C4;&#x5212;&#x4E2D;&#xFF09;&#xFF0C;&#x6216;&#x5C06;&#x4EFB;&#x610F;&#x63A7;&#x5236;&#x9879;&#x4E00;&#x952E;&#x53D1;&#x9001;&#x81F3; PRIMER &#x89C4;&#x8303;&#x6784;&#x5EFA;&#x5668;&#x3002;</p>
+
+                <h3>5 &#x5957;&#x5185;&#x7F6E;&#x4EFB;&#x52A1;&#x9884;&#x8BBE;</h3>
+                <div class="table-responsive">
+                    <table class="rfsg-table">
+                        <thead>
+                            <tr>
+                                <th>&#x4EFB;&#x52A1;&#x9884;&#x8BBE;</th>
+                                <th>&#x5DF2;&#x542F;&#x7528;</th>
+                                <th>&#x8BC4;&#x5206;&#x4E0E;&#x72B6;&#x6001;</th>
+                                <th>&#x76F2;&#x70B9;</th>
+                                <th>&#x573A;&#x666F;&#x80CC;&#x666F;&#x4E0E;&#x523B;&#x610F;&#x8BBE;&#x7F6E;&#x7684;&#x73B0;&#x5B9E;&#x9677;&#x9631;</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td>
+                                        <strong>&#x9762;&#x5411;&#x5BA2;&#x6237;&#x7684;&#x81EA;&#x4E3B; AI &#x667A;&#x80FD;&#x4F53;</strong><br />
+                                        <small class="rfsg-muted">&#x4F01;&#x4E1A;&#x7EA7;&#x90E8;&#x7F72;</small>
+                                    </td>
+                                    <td class="rfsg-mono">6 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>29%</strong><br />
+                                        <small>&#x8106;&#x5F31;&#x67B6;&#x6784;</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 7</td>
+                                    <td>&#x63A5;&#x5165; CRM &#x4E0E;&#x5DE5;&#x5355; API &#x7684;&#x5DE5;&#x5177;&#x8C03;&#x7528;&#x578B;&#x667A;&#x80FD;&#x4F53;&#x3002;&#x5178;&#x578B;&#x73B0;&#x5B9E;&#x9677;&#x9631;&#xFF1A;&#x6280;&#x672F;&#x8FC7;&#x6EE4;&#x5806;&#x53E0;&#x8FC7;&#x91CD;&#xFF0C;&#x4F46;&#x4EBA;&#x5DE5;&#x63A5;&#x7BA1;&#x4E0E;&#x6F14;&#x7EC3;&#x8584;&#x5F31;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>&#x4E34;&#x5E8A;&#xFF0F;&#x6CD5;&#x5F8B;&#x51B3;&#x7B56;&#x652F;&#x6301; AI</strong><br />
+                                        <small class="rfsg-muted">&#x5F3A;&#x76D1;&#x7BA1;&#x884C;&#x4E1A;</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>49%</strong><br />
+                                        <small>&#x90E8;&#x5206;&#x8986;&#x76D6; / &#x5B58;&#x5728;&#x7F3A;&#x53E3;</small>
+                                    </td>
+                                    <td class="rfsg-mono">6 / 7</td>
+                                    <td>&#x53D7; GDPR / HIPAA / &#x6B27;&#x76DF;&#x4EBA;&#x5DE5;&#x667A;&#x80FD;&#x6CD5;&#x6848;&#x76D1;&#x7BA1;&#x7684;&#x9AD8;&#x98CE;&#x9669;&#x5206;&#x8BCA;&#x6216;&#x6CD5;&#x52A1;&#x5BA1;&#x67E5;&#x3002;&#x9690;&#x79C1;&#x4E0E;&#x5F52;&#x56E0;&#x8F83;&#x5F3A;&#xFF0C;&#x4F46;&#x5E38;&#x7F3A;&#x5C11;&#x7533;&#x8BC9;&#x673A;&#x5236;&#x4E0E;&#x72EC;&#x7ACB;&#x5BA1;&#x8BA1;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>&#x7269;&#x7406;&#x9694;&#x79BB;&#x4E3B;&#x6743;&#x4F01;&#x4E1A;&#x7EA7; RAG</strong><br />
+                                        <small class="rfsg-muted">&#x672C;&#x5730;&#x4E3B;&#x6743;&#x90E8;&#x7F72;</small>
+                                    </td>
+                                    <td class="rfsg-mono">8 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>43%</strong><br />
+                                        <small>&#x90E8;&#x5206;&#x8986;&#x76D6; / &#x5B58;&#x5728;&#x7F3A;&#x53E3;</small>
+                                    </td>
+                                    <td class="rfsg-mono">4 / 7</td>
+                                    <td>&#x4F4D;&#x4E8E;&#x4F01;&#x4E1A;&#x9632;&#x706B;&#x5899;&#x5185;&#x3001;&#x65E0;&#x4E91;&#x7AEF;&#x4F9D;&#x8D56;&#x7684;&#x5185;&#x90E8;&#x77E5;&#x8BC6;&#x5F15;&#x64CE;&#x3002;&#x5B89;&#x5168;&#x57FA;&#x7EBF;&#x8F83;&#x9AD8;&#xFF0C;&#x4F46;&#x4ECD;&#x9700;&#x6838;&#x67E5;&#x6A21;&#x578B;&#x6F02;&#x79FB;&#x3001;&#x6F14;&#x7EC3;&#x4E0E;&#x4EBA;&#x5DE5;&#x76D1;&#x7763;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>&#x5B9A;&#x5236;&#xFF0F;&#x524D;&#x6CBF;&#x6A21;&#x578B;&#x8BAD;&#x7EC3;&#x6D41;&#x6C34;&#x7EBF;</strong><br />
+                                        <small class="rfsg-muted">&#x6A21;&#x578B;&#x5F00;&#x53D1;&#x8005;</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>39%</strong><br />
+                                        <small>&#x8106;&#x5F31;&#x67B6;&#x6784;</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 7</td>
+                                    <td>&#x9AD8;&#x80FD;&#x529B;&#x6A21;&#x578B;&#x7684;&#x8BAD;&#x7EC3;&#x4E0E;&#x53D1;&#x5E03;&#x3002;&#x5FC5;&#x987B;&#x914D;&#x5957;&#x8054;&#x52A8;&#x7684;&#x80FD;&#x529B;&#x9608;&#x503C;&#x3001;&#x7EA2;&#x961F;&#x6D4B;&#x8BD5;&#x3001;&#x6743;&#x91CD;&#x5B89;&#x5168;&#x4E0E;&#x4F26;&#x7406;&#x4E3E;&#x62A5;&#x6E20;&#x9053;&#x3002;</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>&#x7A7A;&#x767D;&#x753B;&#x5E03;&#xFF08;&#x4ECE;&#x96F6;&#x5F00;&#x59CB;&#xFF09;</strong><br />
+                                        <small class="rfsg-muted">&#x81EA;&#x5B9A;&#x4E49;&#x6784;&#x5EFA;</small>
+                                    </td>
+                                    <td class="rfsg-mono">0 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>0%</strong><br />
+                                        <small>&#x8106;&#x5F31;&#x67B6;&#x6784;</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 7</td>
+                                    <td>&#x4ECE;&#x96F6;&#x642D;&#x5EFA;&#x60A8;&#x81EA;&#x5DF1;&#x7684; AI &#x9632;&#x5FA1;&#x67B6;&#x6784;&#xFF0C;&#x5E76;&#x5BF9;&#x6BCF;&#x4E00;&#x5C42;&#x8FDB;&#x884C;&#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x3002;</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>&#x9632;&#x62A4;&#x63AA;&#x65BD;&#x5361;&#x7247;&#x4F7F;&#x7528;&#x8BF4;&#x660E;</h3>
+                <div class="rfsg-card-grid-2">
+                        <div class="rfsg-info-card">
+                            <h4>&#x542F;&#x7528; / &#x5173;&#x95ED;&#x5F00;&#x5173;&#xFF08;ACTIVE / OFF&#xFF09;</h4>
+                            <p>&#x5373;&#x65F6;&#x542F;&#x7528;&#x6216;&#x7981;&#x7528;&#x8BE5;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#xFF0C;&#x5E76;&#x540C;&#x6B65;&#x91CD;&#x65B0;&#x8BA1;&#x7B97;&#x6240;&#x6709; KPI&#x3001;&#x8BCA;&#x65AD;&#x544A;&#x8B66;&#x3001;&#x77E9;&#x9635;&#x5355;&#x5143;&#x683C;&#x548C; Mermaid &#x56FE;&#x8868;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x5206;&#x7C7B;&#x5143;&#x6570;&#x636E;&#x6807;&#x7B7E;</h4>
+                            <p>&#x5E26;&#x989C;&#x8272;&#x7F16;&#x7801;&#x7684;&#x9886;&#x57DF;&#x5FBD;&#x7AE0;&#xFF08;&#x9752;&#x8272; = AI&#x7CFB;&#x7EDF;&#xFF0C;&#x7D2B;&#x8272; = &#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;&#xFF0C;&#x7425;&#x73C0;&#x8272; = &#x793E;&#x4F1A;&#x4E0E;&#x751F;&#x6001;&#xFF09;&#xFF0C;&#x4EE5;&#x53CA;&#x529F;&#x80FD;&#xFF0F;&#x624B;&#x6BB5;&#x3001;&#x4E3B;&#x4F53;&#x4E0E;&#x751F;&#x547D;&#x5468;&#x671F;&#x9636;&#x6BB5;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x72B6;&#x6001;&#x4E0B;&#x62C9;&#x83DC;&#x5355;&#xFF08;&#x5DF2;&#x4E0A;&#x7EBF; / &#x8BD5;&#x70B9;&#x4E2D; / &#x89C4;&#x5212;&#x4E2D;&#xFF09;</h4>
+                            <p>&#x63A7;&#x5236;&#x9879;&#x5904;&#x4E8E;&#x542F;&#x7528;&#x72B6;&#x6001;&#x65F6;&#x81EA;&#x52A8;&#x89E3;&#x9501;&#xFF0C;&#x65B9;&#x4FBF;&#x5728; JSON &#x548C; Markdown &#x5BFC;&#x51FA;&#x6587;&#x4EF6;&#x4E2D;&#x533A;&#x5206;&#x7EBF;&#x4E0A;&#x751F;&#x6548;&#x63A7;&#x5236;&#x3001;&#x8BD5;&#x70B9;&#x9879;&#x76EE;&#x4E0E;&#x8DEF;&#x7EBF;&#x56FE;&#x8BA1;&#x5212;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x2192; &#x5728; PRIMER &#x4E2D;&#x7EC6;&#x5316;&#x89C4;&#x8303;</h4>
+                            <p>&#x4E00;&#x952E;&#x4F20;&#x8F93;&#x81F3;&#x6807;&#x7B7E;&#x9875; 3&#xFF0C;&#x81EA;&#x52A8;&#x9884;&#x586B;&#x5168;&#x90E8; 8 &#x4E2A; PRIMER &#x5B57;&#x6BB5;&#x53CA;&#x53EF;&#x89C2;&#x6D4B;&#x8BC1;&#x636E;&#xFF0C;&#x52A9;&#x60A8;&#x5FEB;&#x901F;&#x4EA7;&#x51FA;&#x53EF;&#x5BA1;&#x8BA1;&#x7684;&#x63A7;&#x5236;&#x89C4;&#x8303;&#x3002;</p>
+                        </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: SCORING ENGINE & READINESS -->
+            <section id="scoring" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x7B2C; 5 &#x7AE0;</span>
+                <h2>&#x900F;&#x660E;&#x8BC4;&#x5206;&#x5F15;&#x64CE;&#x4E0E;&#x5C31;&#x7EEA;&#x5EA6;&#x9608;&#x503C;</h2>
+                <p>&#x7EB5;&#x6DF1;&#x9632;&#x5FA1;&#x8BC4;&#x5206;&#xFF08;0&#x2013;100%&#xFF09;&#x5B8C;&#x5168;&#x900F;&#x660E;&#x4E14;&#x786E;&#x5B9A;&#xFF0C;&#x7EDD;&#x975E;&#x9ED1;&#x7BB1;&#x6253;&#x5206;&#x3002;&#x5F53;&#x542F;&#x7528;&#x63A7;&#x5236;&#x9879;&#x4E3A; 0 &#x65F6;&#xFF0C;&#x5F97;&#x5206;&#x4E3A; 0%&#xFF1B;&#x5176;&#x4F59;&#x60C5;&#x51B5;&#x4E0B;&#x7531;&#x56DB;&#x4E2A;&#x52A0;&#x6743;&#x5206;&#x9879;&#x76F8;&#x52A0;&#x800C;&#x6210;&#xFF1A;</p>
+
+                <!-- Pure CSS Stacked Formula Bar -->
+                <div class="rfsg-score-bar" role="img" aria-label="&#x7EB5;&#x6DF1;&#x9632;&#x5FA1;&#x8BC4;&#x5206;&#x6743;&#x91CD;&#xFF1A;35% &#x9886;&#x57DF;&#x5E7F;&#x5EA6;&#x3001;30% &#x6760;&#x6746;&#x591A;&#x6837;&#x6027;&#x3001;20% &#x5C42;&#x7EA7;&#x5747;&#x8861;&#x5EA6;&#x3001;15% &#x76F2;&#x70B9;&#x8986;&#x76D6;&#x5EA6;">
+                        <div class="rfsg-bar-seg rfsg-seg-teal" style="flex: 35;">
+                            <strong>35%</strong>
+                            <span>&#x9886;&#x57DF;&#x5E7F;&#x5EA6;</span>
+                        </div>
+                        <div class="rfsg-bar-seg rfsg-seg-navy" style="flex: 30;">
+                            <strong>30%</strong>
+                            <span>&#x6760;&#x6746;&#x591A;&#x6837;&#x6027;</span>
+                        </div>
+                        <div class="rfsg-bar-seg rfsg-seg-purple" style="flex: 20;">
+                            <strong>20%</strong>
+                            <span>&#x5C42;&#x7EA7;&#x5747;&#x8861;&#x5EA6;</span>
+                        </div>
+                        <div class="rfsg-bar-seg rfsg-seg-amber" style="flex: 15;">
+                            <strong>15%</strong>
+                            <span>&#x76F2;&#x70B9;&#x8986;&#x76D6;&#x5EA6;</span>
+                        </div>
+                </div>
+
+                <div class="rfsg-card-grid-2">
+                        <div class="rfsg-info-card">
+                            <h4>&#x9886;&#x57DF;&#x5E7F;&#x5EA6; (35%)</h4>
+                            <code class="rfsg-formula">&#xFF08;&#x8986;&#x76D6;&#x7684;&#x72EC;&#x7ACB;&#x9886;&#x57DF;&#x6570; &#xF7; 17&#xFF09;&#xD7; 35</code>
+                            <p>&#x9F13;&#x52B1;&#x8986;&#x76D6;&#x4E0D;&#x540C;&#x98CE;&#x9669;&#x9886;&#x57DF;&#xFF0C;&#x800C;&#x975E;&#x5728;&#x5355;&#x4E00;&#x9886;&#x57DF;&#x91CD;&#x590D;&#x53E0;&#x52A0;&#x540C;&#x7C7B;&#x63AA;&#x65BD;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x6760;&#x6746;&#x591A;&#x6837;&#x6027; (30%)</h4>
+                            <code class="rfsg-formula">&#xFF08;&#x8986;&#x76D6;&#x7684;&#x72EC;&#x7ACB;&#x624B;&#x6BB5;&#x6570; &#xF7; 9&#xFF09;&#xD7; 30</code>
+                            <p>&#x9F13;&#x52B1;&#x7EFC;&#x5408;&#x8FD0;&#x7528;&#x4FE1;&#x606F;&#x901A;&#x62A5;&#x3001;&#x6CBB;&#x7406;&#x4E0E;&#x5B9E;&#x65BD;&#x624B;&#x6BB5;&#xFF0C;&#x800C;&#x975E;&#x4EC5;&#x4F9D;&#x8D56;&#x7EAF;&#x6280;&#x672F;&#x8FC7;&#x6EE4;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x5C42;&#x7EA7;&#x5747;&#x8861;&#x5EA6; (20%)</h4>
+                            <code class="rfsg-formula">&#xFF08;&#x5DF2;&#x6FC0;&#x6D3B;&#x8FD0;&#x884C;&#x5C42;&#x7EA7;&#x6570; &#xF7; 3&#xFF09;&#xD7; 20</code>
+                            <p>&#x6BCF;&#x6FC0;&#x6D3B;&#x4E00;&#x4E2A;&#x8FD0;&#x884C;&#x5C42;&#x7EA7;&#xFF08;AI&#x7CFB;&#x7EDF;&#x3001;&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;&#x3001;&#x793E;&#x4F1A;&#x4E0E;&#x751F;&#x6001;&#xFF09;&#x5373;&#x5F97; 6.67 &#x5206;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x76F2;&#x70B9;&#x8986;&#x76D6;&#x5EA6; (15%)</h4>
+                            <code class="rfsg-formula">&#xFF08;&#xFF08;7 &#x2212; &#x66B4;&#x9732;&#x76F2;&#x70B9;&#x6570;&#xFF09;&#xF7; 7&#xFF09;&#xD7; 15</code>
+                            <p>&#x9F13;&#x52B1;&#x8865;&#x9F50;&#x5B9E;&#x8DF5;&#x4E2D;&#x6700;&#x5E38;&#x88AB;&#x5FFD;&#x7565;&#x7684; 7 &#x5927;&#x9AD8;&#x4F18;&#x5148;&#x7EA7;&#x76F2;&#x70B9;&#x3002;</p>
+                        </div>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-info">
+                    <h4><i class="fas fa-calculator"></i> &#x8BA1;&#x7B97;&#x793A;&#x4F8B; &#x2014; &#x9ED8;&#x8BA4;&#x9884;&#x8BBE;&#xFF08;&#x9762;&#x5411;&#x5BA2;&#x6237;&#x7684;&#x81EA;&#x4E3B; AI &#x667A;&#x80FD;&#x4F53; = 29%&#xFF09;</h4>
+                    <p>6 &#x9879;&#x5DF2;&#x542F;&#x7528;&#x63A7;&#x5236;&#x8986;&#x76D6; 6/17 &#x4E2A;&#x9886;&#x57DF;&#xFF08;12.35 &#x5206;&#xFF09;&#x3001;3/9 &#x79CD;&#x624B;&#x6BB5;&#xFF08;10.00 &#x5206;&#xFF09;&#x3001;1/3 &#x4E2A;&#x5C42;&#x7EA7;&#xFF08;&#x4EC5; AI&#x7CFB;&#x7EDF; = 6.67 &#x5206;&#xFF09;&#x4EE5;&#x53CA; 0/7 &#x4E2A;&#x5DF2;&#x6D88;&#x9664;&#x76F2;&#x70B9;&#xFF08;0.00 &#x5206;&#xFF09;&#x2192; &#x5408;&#x8BA1; = 29.02 &#x2192; 29%&#xFF08;&#x8106;&#x5F31;&#x67B6;&#x6784;&#xFF09;&#x3002;</p>
+                </div>
+
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-tier-card rfsg-tier-danger">
+                            <span class="rfsg-tier-pill">&#x8106;&#x5F31;&#x67B6;&#x6784;</span>
+                            <div class="rfsg-tier-rule">&#x8BC4;&#x5206; &lt; 40%</div>
+                            <p>&#x63A7;&#x5236;&#x63AA;&#x65BD;&#x9AD8;&#x5EA6;&#x96C6;&#x4E2D;&#x4E8E;&#x5355;&#x4E00;&#x5C42;&#x7EA7;&#x6216;&#x5355;&#x4E00;&#x6760;&#x6746;&#xFF0C;&#x5728;&#x4E8B;&#x4EF6;&#x98DE;&#x884C;&#x6D4B;&#x8BD5;&#x4E2D;&#x6781;&#x6613;&#x53D1;&#x751F;&#x591A;&#x9636;&#x6BB5;&#x8FDE;&#x9501;&#x5931;&#x6548;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-warn">
+                            <span class="rfsg-tier-pill">&#x90E8;&#x5206;&#x8986;&#x76D6; / &#x5B58;&#x5728;&#x7F3A;&#x53E3;</span>
+                            <div class="rfsg-tier-rule">&#x8BC4;&#x5206; 40%&#x2013;69%&#xFF08;&#x6216; &#x2265; 70% &#x4F46;&#x5B58;&#x5728; &gt; 1 &#x4E2A;&#x76F2;&#x70B9;&#xFF09;</div>
+                            <p>&#x5DF2;&#x5177;&#x5907;&#x8F83;&#x7A33;&#x56FA;&#x57FA;&#x7EBF;&#xFF0C;&#x4F46;&#x5173;&#x952E;&#x7684;&#x7EC4;&#x7EC7;&#x3001;&#x76D1;&#x63A7;&#x6216;&#x751F;&#x6001;&#x5C42;&#x9762;&#x7F3A;&#x53E3;&#x4ECD;&#x5904;&#x4E8E;&#x66B4;&#x9732;&#x72B6;&#x6001;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-ok">
+                            <span class="rfsg-tier-pill">&#x5206;&#x5C42;&#x9632;&#x5FA1;</span>
+                            <div class="rfsg-tier-rule">&#x8BC4;&#x5206; &#x2265; 70% &#x4E14; &#x66B4;&#x9732;&#x76F2;&#x70B9; &#x2264; 1 &#x4E2A;</div>
+                            <p>&#x6A2A;&#x8DE8;&#x7CFB;&#x7EDF;&#x3001;&#x7EC4;&#x7EC7;&#x4E0E;&#x751F;&#x6001;&#x7684;&#x5747;&#x8861;&#x793E;&#x4F1A;&#x6280;&#x672F;&#x9632;&#x5FA1;&#x4F53;&#x7CFB;&#xFF0C;&#x5404;&#x7C7B;&#x6760;&#x6746;&#x5F62;&#x6210;&#x6709;&#x6548;&#x4E92;&#x8865;&#x3002;</p>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-bell"></i> &#x81EA;&#x52A8;&#x8106;&#x5F31;&#x6027;&#x89E6;&#x53D1;&#x89C4;&#x5219;&#xFF1A;&#x5F53;&#x5355;&#x4E00;&#x624B;&#x6BB5;&#x5360;&#x6BD4; &#x2265; 60% &#x65F6;&#xFF0C;KPI &#x6458;&#x8981;&#x5E26;&#x4F1A;&#x5F39;&#x51FA;&#x201C;&#x5355;&#x4E00;&#x6760;&#x6746;&#x8106;&#x5F31;&#x6027;&#x201D;&#x544A;&#x8B66;&#xFF08;&#x6807;&#x7B7E;&#x9875; 2 &#x96F7;&#x8FBE;&#x7684;&#x9608;&#x503C;&#x4E3A; &#x2265; 55%&#xFF09;&#x3002;&#x5F53;&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;&#x5C42;&#x63A7;&#x5236;&#x6570;&#x4E3A; 0&#xFF08;&#x4E25;&#x91CD;&#xFF09;&#x6216;&#x793E;&#x4F1A;&#x4E0E;&#x751F;&#x6001;&#x5C42;&#x63A7;&#x5236;&#x6570;&#x4E3A; 0&#xFF08;&#x8B66;&#x544A;&#xFF09;&#x65F6;&#xFF0C;&#x5C06;&#x89E6;&#x53D1;&#x5C42;&#x7EA7;&#x7F3A;&#x5931;&#x544A;&#x8B66;&#x3002;</p>
+            </section>
+
+            <!-- SECTION 6: TAB 2 RADAR, MATRIX & INCIDENT TESTS -->
+            <section id="tab2" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x7B2C; 6 &#x7AE0;</span>
+                <h2>&#x6807;&#x7B7E;&#x9875; 2 &#x2014; &#x76F2;&#x70B9;&#x96F7;&#x8FBE;&#x3001;17&#xD7;9 &#x77E9;&#x9635;&#x4E0E;&#x4E8B;&#x4EF6;&#x98DE;&#x884C;&#x6D4B;&#x8BD5;</h2>
+                <p>&#x6807;&#x7B7E;&#x9875; 2 &#x9488;&#x5BF9;&#x771F;&#x5B9E;&#x6545;&#x969C;&#x94FE;&#x5BF9;&#x5F53;&#x524D;&#x542F;&#x7528;&#x7684;&#x9632;&#x62A4;&#x6808;&#x8FDB;&#x884C;&#x538B;&#x529B;&#x6D4B;&#x8BD5;&#xFF0C;&#x6807;&#x51FA;&#x6700;&#x6613;&#x5FFD;&#x89C6;&#x7684; 7 &#x5927;&#x76F2;&#x70B9;&#xFF0C;&#x5E76;&#x5728;&#x53EF;&#x70B9;&#x51FB;&#x7684; 17&#xD7;9 &#x77E9;&#x9635;&#x4E2D;&#x7CBE;&#x786E;&#x7ED8;&#x5236;&#x60A8;&#x7684;&#x8986;&#x76D6;&#x60C5;&#x51B5;&#x3002;</p>
+
+                <h3>&#x5B9E;&#x65F6;&#x4E8B;&#x4EF6;&#x98DE;&#x884C;&#x6D4B;&#x8BD5;&#xFF08;5 &#x4E2A;&#x771F;&#x5B9E;&#x573A;&#x666F;&#xFF09;</h3>
+                <p>&#x4ECE;&#x4E0B;&#x62C9;&#x83DC;&#x5355;&#x4E2D;&#x4EFB;&#x9009;&#x573A;&#x666F;&#x5E76;&#x70B9;&#x51FB;&#x201C;&#x6A21;&#x62DF;&#x4E8B;&#x4EF6;&#x201D;&#x3002;&#x6BCF;&#x9879;&#x6D4B;&#x8BD5;&#x90FD;&#x4F1A;&#x4F9D;&#x6B21;&#x8BC4;&#x4F30;&#x56DB;&#x4E2A;&#x8FDE;&#x7EED;&#x9636;&#x6BB5;&#xFF08;&#x9884;&#x9632; &#x2192; &#x904F;&#x5236; &#x2192; &#x68C0;&#x6D4B; &#x2192; &#x54CD;&#x5E94;/&#x95EE;&#x8D23;&#xFF09;&#x5E76;&#x7ED9;&#x51FA;&#x5B9E;&#x65F6;&#x5224;&#x5B9A;&#xFF1A;</p>
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-tier-card rfsg-tier-danger">
+                            <span class="rfsg-tier-pill">&#x88AB;&#x653B;&#x7834;&#xFF08;&#x5B88;&#x4F4F; 0&#x2013;1 / 4 &#x5C42;&#xFF09;</span>
+                            <p>&#x9AD8;&#x5F71;&#x54CD;&#x6545;&#x969C;&#x51E0;&#x4E4E;&#x672A;&#x53D7;&#x62E6;&#x622A;&#x4FBF;&#x7A7F;&#x900F;&#x4E86;&#x6574;&#x4E2A;&#x9632;&#x5FA1;&#x6808;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-warn">
+                            <span class="rfsg-tier-pill">&#x964D;&#x7EA7;&#x53D7;&#x635F;&#xFF08;&#x5B88;&#x4F4F; 2&#x2013;3 / 4 &#x5C42;&#xFF09;</span>
+                            <p>&#x90E8;&#x5206;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#x51CF;&#x7F13;&#x4E86;&#x4E8B;&#x4EF6;&#x8513;&#x5EF6;&#xFF0C;&#x4F46;&#x4ECD;&#x6709;&#x4E00;&#x5230;&#x4E24;&#x4E2A;&#x9636;&#x6BB5;&#x5B58;&#x5728;&#x6B8B;&#x4F59;&#x655E;&#x53E3;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-ok">
+                            <span class="rfsg-tier-pill">&#x5DF2;&#x904F;&#x5236;&#xFF08;&#x5B88;&#x4F4F; 4 / 4 &#x5C42;&#xFF09;</span>
+                            <p>&#x5206;&#x5C42;&#x9632;&#x5FA1;&#x4ECE;&#x5165;&#x53E3;&#x5230;&#x6062;&#x590D;&#x7684;&#x5168;&#x6D41;&#x7A0B;&#x5747;&#x6210;&#x529F;&#x62E6;&#x622A;&#x6216;&#x53D7;&#x63A7;&#x3002;</p>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-wand-magic-sparkles"></i> &#x6BCF;&#x5F20;&#x672A;&#x901A;&#x8FC7;&#x7684;&#x9636;&#x6BB5;&#x5361;&#x7247;&#x90FD;&#x5E26;&#x6709;&#x4E00;&#x952E;&#x201C;&#x2B; &#x542F;&#x7528;&#xFF1A;[&#x63A7;&#x5236;&#x9879;&#x540D;&#x79F0;]&#x201D;&#x6309;&#x94AE;&#xFF0C;&#x70B9;&#x51FB;&#x5373;&#x53EF;&#x542F;&#x7528;&#x7F3A;&#x5931;&#x9632;&#x62A4;&#x3001;&#x5237;&#x65B0;&#x5168;&#x90E8; KPI &#x5E76;&#x81EA;&#x52A8;&#x91CD;&#x8DD1;&#x8BE5;&#x4E8B;&#x4EF6;&#xFF0C;&#x8BA9;&#x60A8;&#x5B9E;&#x65F6;&#x89C1;&#x8BC1;&#x9632;&#x5FA1;&#x5347;&#x7EA7;&#x3002;</p>
+
+                <h3>7 &#x5927;&#x9AD8;&#x4F18;&#x5148;&#x7EA7;&#x76F2;&#x70B9;</h3>
+                <p>&#x4E03;&#x5F20;&#x8BCA;&#x65AD;&#x5361;&#x7247;&#x6301;&#x7EED;&#x68C0;&#x6D4B;&#x60A8;&#x662F;&#x5426;&#x5DF2;&#x542F;&#x7528;&#x4EE5;&#x4E0B;&#x9886;&#x57DF;&#x7684;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#xFF1A;(1) &#x4EBA;&#x5DE5;&#x76D1;&#x7763;&#x4E0E;&#x667A;&#x80FD;&#x4F53;&#x63A7;&#x5236;&#xFF0C;(2) &#x8BDA;&#x4FE1;&#x4E0E;&#x5439;&#x54E8;&#x4EBA;&#x6E20;&#x9053;&#xFF0C;(3) &#x5458;&#x5DE5;&#x5B89;&#x5168;&#x57F9;&#x8BAD;&#x4E0E;&#x5B9E;&#x6218;&#x5173;&#x505C;&#x6F14;&#x7EC3;&#xFF0C;(4) &#x7EC8;&#x7AEF;&#x4F7F;&#x7528;&#x6CBB;&#x7406;&#x4E0E;&#x7528;&#x6237;&#x6743;&#x5229;&#xFF0C;(5) &#x7B97;&#x529B;&#x3001;&#x786C;&#x4EF6;&#x4E0E;&#x8D44;&#x6E90;&#x7BA1;&#x7406;&#xFF0C;(6) &#x4E8B;&#x4EF6;&#x6062;&#x590D;&#x4E0E;&#x5371;&#x673A;&#x97E7;&#x6027;&#xFF0C;&#x4EE5;&#x53CA; (7) &#x72EC;&#x7ACB;&#x5BA1;&#x8BA1;&#x4E0E;&#x5916;&#x90E8;&#x6807;&#x51C6;&#x3002;&#x6BCF;&#x5F20;&#x5361;&#x7247;&#x663E;&#x793A;&#x201C;&#x66B4;&#x9732;&#x201D;&#x201C;&#x90E8;&#x5206;&#x8986;&#x76D6;&#x201D;&#x6216;&#x201C;&#x5DF2;&#x8986;&#x76D6;&#x201D;&#xFF0C;&#x5E76;&#x63D0;&#x4F9B;&#x4E00;&#x952E;&#x201C;&#x2B; &#x542F;&#x7528;&#x7F3A;&#x5931;&#x63A7;&#x5236;&#x9879;&#x201D;&#x6309;&#x94AE;&#x3002;</p>
+
+                <h3>&#x9605;&#x8BFB;&#x4E0E;&#x70B9;&#x51FB; 17&#xD7;9 &#x8986;&#x76D6;&#x77E9;&#x9635;</h3>
+                <p>153 &#x683C;&#x77E9;&#x9635;&#x5C06;&#x5168;&#x90E8; 17 &#x4E2A;&#x9886;&#x57DF;&#xFF08;&#x884C;&#xFF09;&#x4E0E;&#x5168;&#x90E8; 9 &#x79CD;&#x624B;&#x6BB5;&#xFF08;&#x5217;&#xFF09;&#x4EA4;&#x53C9;&#x5448;&#x73B0;&#x3002;&#x6D45;&#x8272;&#x5706;&#x70B9;&#xFF08;&#x201C;&#xB7;&#x201D;&#xFF09;&#x4EE3;&#x8868;&#x76EE;&#x5F55;&#x4E2D;&#x5F53;&#x524D;&#x5173;&#x95ED;&#x7684;&#x63A7;&#x5236;&#x9879;&#xFF1B;&#x84DD;&#x8272;&#x683C;&#xFF08;&#x201C;1&#x201D;&#xFF09;&#x4EE3;&#x8868;&#x5355;&#x9879;&#x8986;&#x76D6;&#xFF1B;&#x7FE0;&#x7EFF;&#x8272;&#x683C;&#xFF08;&#x201C;2&#x2B;&#x201D;&#xFF09;&#x4EE3;&#x8868;&#x591A;&#x91CD;&#x52A0;&#x56FA;&#x8986;&#x76D6;&#x3002;&#x70B9;&#x51FB;&#x4EFB;&#x610F;&#x5355;&#x5143;&#x683C;&#x5373;&#x53EF;&#x76F4;&#x63A5;&#x8DF3;&#x8F6C;&#x81F3;&#x6807;&#x7B7E;&#x9875; 1 &#x5E76;&#x7CBE;&#x51C6;&#x7B5B;&#x9009;&#x51FA;&#x8BE5;&#x201C;&#x9886;&#x57DF; &#xD7; &#x624B;&#x6BB5;&#x201D;&#x7EC4;&#x5408;&#x3002;</p>
+            </section>
+
+            <!-- SECTION 7: TAB 3 PRIMER BUILDER -->
+            <section id="tab3" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x7B2C; 7 &#x7AE0;</span>
+                <h2>&#x6807;&#x7B7E;&#x9875; 3 &#x2014; PRIMER &#x89C4;&#x8303;&#x6784;&#x5EFA;&#x5668;&#xFF08;&#x201C;&#x8BDD;&#x672F;&#x68C0;&#x6D4B;&#x5668;&#x201D;&#xFF09;</h2>
+                <p>PRIMER&#xFF08;&#x65B0;&#x5174;&#x98CE;&#x9669;&#x7F13;&#x89E3;&#x63AA;&#x65BD;&#x4F18;&#x9009;&#x62A5;&#x544A;&#x6761;&#x76EE;&#xFF0C;Preferred Reporting Items for Mitigations of Emerging Risks&#xFF09;&#x53EF;&#x5C06;&#x7A7A;&#x6CDB;&#x7684;&#x5B89;&#x5168;&#x53E3;&#x53F7;&#x8F6C;&#x5316;&#x4E3A;&#x5177;&#x4F53;&#x3001;&#x53EF;&#x5BA1;&#x8BA1;&#x7684;&#x5B9E;&#x65BD;&#x89C4;&#x8303;&#x3002;&#x60A8;&#x53EF;&#x4EE5;&#x70B9;&#x51FB;&#x6807;&#x7B7E;&#x9875; 3 &#x9876;&#x90E8;&#x7684; 5 &#x4E2A;&#x5185;&#x7F6E;&#x6F14;&#x793A;&#x6807;&#x7B7E;&#x3001;&#x7C98;&#x8D34;&#x4F9B;&#x5E94;&#x5546; RFP &#x627F;&#x8BFA;&#xFF0C;&#x6216;&#x5728;&#x6807;&#x7B7E;&#x9875; 1 &#x4EFB;&#x610F;&#x5361;&#x7247;&#x4E0A;&#x70B9;&#x51FB;&#x201C;&#x2192; &#x5728; PRIMER &#x4E2D;&#x7EC6;&#x5316;&#x89C4;&#x8303;&#x201D;&#x3002;</p>
+
+                <h3>&#x4E09;&#x79CD;&#x8FD0;&#x884C;&#x89D2;&#x8272;&#xFF08;&#x5207;&#x52FF;&#x5C06;&#x610F;&#x613F;&#x4E0E;&#x9632;&#x7EBF;&#x6DF7;&#x4E3A;&#x4E00;&#x8C08;&#xFF09;</h3>
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-info-card">
+                            <h4>&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</h4>
+                            <p>&#x76F4;&#x63A5;&#x5728;&#x98CE;&#x9669;&#x8DEF;&#x5F84;&#x4E0A;&#x964D;&#x4F4E;&#x5371;&#x5BB3;&#x53D1;&#x751F;&#x6982;&#x7387;&#x6216;&#x5F71;&#x54CD;&#x7A0B;&#x5EA6;&#xFF08;&#x4F8B;&#x5982;&#xFF1A;&#x6C99;&#x7BB1;&#x9694;&#x79BB;&#x3001;HSM &#x6743;&#x91CD;&#x52A0;&#x5BC6;&#x3001;PII &#x8131;&#x654F;&#x3001;HITL &#x7194;&#x65AD;&#x5F00;&#x5173;&#xFF09;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x652F;&#x6491;&#x6280;&#x672F;</h4>
+                            <p>&#x5355;&#x72EC;&#x5B58;&#x5728;&#x65F6;&#x4E0D;&#x76F4;&#x63A5;&#x964D;&#x4F4E;&#x98CE;&#x9669;&#xFF0C;&#x4F46;&#x7528;&#x4E8E;&#x4FC3;&#x6210;&#x6216;&#x89E6;&#x53D1;&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;&#xFF08;&#x4F8B;&#x5982;&#xFF1A;&#x5B9A;&#x4E49;&#x98CE;&#x9669;&#x9608;&#x503C;&#x3001;&#x8FD0;&#x884C;&#x7EA2;&#x961F;&#x57FA;&#x51C6;&#x6D4B;&#x8BD5;&#xFF09;&#x3002;&#x52A1;&#x5FC5;&#x5728; 8b &#x5B57;&#x6BB5;&#x4E2D;&#x81F3;&#x5C11;&#x5173;&#x8054;&#x4E00;&#x9879;&#x540E;&#x7EED;&#x884C;&#x52A8;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x8D4B;&#x80FD;&#x6761;&#x4EF6;</h4>
+                            <p>&#x80CC;&#x666F;&#x72B6;&#x6001;&#x6216;&#x6587;&#x5316;&#x5C5E;&#x6027;&#xFF08;&#x4F8B;&#x5982;&#xFF1A;&#x201C;&#x5F3A;&#x5927;&#x7684;&#x5B89;&#x5168;&#x6587;&#x5316;&#x201D;&#xFF09;&#x3002;&#x7CFB;&#x7EDF;&#x4F1A;&#x81EA;&#x52A8;&#x5224;&#x5B9A;&#x5176;&#x672A;&#x901A;&#x8FC7;&#x95F8;&#x95E8; 2&#xFF08;&#x53EF;&#x89C2;&#x6D4B;&#x6027;&#xFF09;&#xFF0C;&#x9632;&#x6B62;&#x53E3;&#x53F7;&#x5F0F;&#x613F;&#x666F;&#x4F2A;&#x88C5;&#x6210;&#x53EF;&#x9A8C;&#x8BC1;&#x63A7;&#x5236;&#x3002;</p>
+                        </div>
+                </div>
+
+                <h3>&#x4E24;&#x9053;&#x5F3A;&#x5236;&#x8D28;&#x91CF;&#x95F8;&#x95E8;&#xFF08;&#x901A;&#x8FC7;&#xFF0F;&#x672A;&#x901A;&#x8FC7;&#xFF09;&#x2B; &#x63A7;&#x5236;&#x94FE;&#x63D0;&#x793A;</h3>
+                <div class="rfsg-gates-stack">
+                        <div class="rfsg-callout rfsg-callout-warn">
+                            <h4>&#x95F8;&#x95E8; 1 &#x2014; &#x5177;&#x4F53;&#x6027;&#xFF08;&#x901A;&#x8FC7; / &#x672A;&#x901A;&#x8FC7;&#xFF09;</h4>
+                            <p>&#x82E5;&#x540D;&#x79F0;&#x8FC7;&#x4E8E;&#x7B80;&#x7565;&#xFF0F;&#x7B3C;&#x7EDF;&#x3001;&#x4EE5;&#x5BBD;&#x6CDB;&#x76EE;&#x6807;&#x52A8;&#x8BCD;&#x5F00;&#x5934;&#xFF08;&#x5982;&#x201C;&#x6539;&#x8FDB;&#x201D;&#x201C;&#x786E;&#x4FDD;&#x201D;&#x201C;&#x63A8;&#x52A8;&#x201D;&#xFF09;&#xFF0C;&#x6216;&#x5C06;&#x591A;&#x9879;&#x52A8;&#x4F5C;&#x6346;&#x7ED1;&#x5728;&#x4E00;&#x6761;&#x4E2D;&#xFF08;&#x5982;&#x201C;&#x2026;&#x2026;&#x5E76;&#x6682;&#x505C;&#x2026;&#x2026;&#x5E76;&#x901A;&#x77E5;&#x201D;&#xFF09;&#xFF0C;&#x5373;&#x5224;&#x5B9A;&#x672A;&#x901A;&#x8FC7;&#x3002;&#x8BF7;&#x5C06;&#x6346;&#x7ED1;&#x627F;&#x8BFA;&#x62C6;&#x5206;&#x4E3A;&#x72EC;&#x7ACB;&#x4E14;&#x76F8;&#x4E92;&#x5173;&#x8054;&#x7684; PRIMER &#x8BB0;&#x5F55;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-callout rfsg-callout-purple">
+                            <h4>&#x95F8;&#x95E8; 2 &#x2014; &#x53EF;&#x89C2;&#x6D4B;&#x6027;&#xFF08;&#x901A;&#x8FC7; / &#x672A;&#x901A;&#x8FC7;&#xFF09;</h4>
+                            <p>&#x82E5;&#x89D2;&#x8272;&#x4E3A;&#x201C;&#x8D4B;&#x80FD;&#x6761;&#x4EF6;&#x201D;&#x3001;&#x53EF;&#x89C2;&#x6D4B;&#x8BC1;&#x636E;&#x5236;&#x54C1;&#x4E3A;&#x7A7A;&#x6216;&#x8FC7;&#x77ED;&#xFF0C;&#x6216;&#x8BC1;&#x636E;&#x4EC5;&#x4F9D;&#x8D56;&#x6A21;&#x7CCA;&#x63AA;&#x8F9E;&#xFF08;&#x5982;&#x201C;&#x603B;&#x4F53;&#x627F;&#x8BFA;&#x201D;&#x201C;&#x613F;&#x666F;&#x76EE;&#x6807;&#x201D;&#xFF09;&#xFF0C;&#x5373;&#x5224;&#x5B9A;&#x672A;&#x901A;&#x8FC7;&#x3002;&#x8BF7;&#x5199;&#x660E;&#x771F;&#x5B9E;&#x53EF;&#x68C0;&#x67E5;&#x7684;&#x5236;&#x54C1;&#xFF08;&#x5982;&#x5DF2;&#x7B7E;&#x653F;&#x7B56;&#x3001;CI/CD &#x6821;&#x9A8C;&#x3001;&#x5BA1;&#x8BA1;&#x65E5;&#x5FD7;&#xFF09;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-callout rfsg-callout-neutral">
+                            <h4>&#x63A7;&#x5236;&#x94FE;&#x63D0;&#x793A;&#xFF08;&#x8B66;&#x544A;&#xFF09;</h4>
+                            <p>&#x81EA;&#x52A8;&#x6807;&#x51FA;&#x672A;&#x5173;&#x8054;&#x4EFB;&#x4F55;&#x540E;&#x7EED;&#xFF08;AFTER&#xFF09;&#x884C;&#x52A8;&#x7684;&#x652F;&#x6491;&#x6280;&#x672F;&#xFF0C;&#x4EE5;&#x53CA;&#x65E2;&#x65E0;&#x524D;&#x7F6E;&#x6761;&#x4EF6;&#xFF08;Before&#xFF09;&#x4E5F;&#x65E0;&#x540E;&#x7EED;&#x52A8;&#x4F5C;&#xFF08;After&#xFF09;&#x7684;&#x5B64;&#x7ACB;&#x63A7;&#x5236;&#x9879;&#xFF0C;&#x5E2E;&#x52A9;&#x5C3D;&#x65E9;&#x53D1;&#x73B0;&#x65AD;&#x88C2;&#x7684;&#x63A7;&#x5236;&#x94FE;&#x3002;</p>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-list-check"></i> &#x5DF2;&#x4FDD;&#x5B58;&#x7684; PRIMER &#x767B;&#x8BB0;&#x5E93;&#xFF1A;&#x70B9;&#x51FB;&#x201C;&#x4FDD;&#x5B58;&#x5230; PRIMER &#x767B;&#x8BB0;&#x5E93;&#x201D;&#x65E2;&#x53EF;&#x5F52;&#x6863;&#x901A;&#x8FC7;&#x5BA1;&#x6838;&#x7684;&#x89C4;&#x8303;&#xFF08;PRIMER &#x901A;&#x8FC7;&#xFF09;&#xFF0C;&#x4E5F;&#x53EF;&#x4FDD;&#x7559;&#x672A;&#x901A;&#x8FC7;&#x7684;&#x5BA1;&#x8BA1;&#x53D1;&#x73B0;&#xFF08;&#x9700;&#x91CD;&#x5199;&#xFF09;&#x3002;&#x70B9;&#x51FB;&#x201C;&#x7F16;&#x8F91;&#x201D;&#x53EF;&#x91CD;&#x65B0;&#x8F7D;&#x5165;&#x8868;&#x5355;&#xFF0C;&#x70B9;&#x51FB;&#x201C;&#x79FB;&#x9664;&#x201D;&#x53EF;&#x5220;&#x9664;&#x6761;&#x76EE;&#xFF0C;&#x70B9;&#x51FB;&#x201C;&#x5728; Mermaid &#x4E2D;&#x53EF;&#x89C6;&#x5316;&#x63A7;&#x5236;&#x94FE;&#x201D;&#x5373;&#x53EF;&#x5728;&#x6807;&#x7B7E;&#x9875; 4 &#x67E5;&#x770B;&#x8054;&#x52A8;&#x6D41;&#x7A0B;&#x56FE;&#x3002;</p>
+            </section>
+
+            <!-- SECTION 8: TAB 4 MERMAID & EXPORTS -->
+            <section id="tab4" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x7B2C; 8 &#x7AE0;</span>
+                <h2>&#x6807;&#x7B7E;&#x9875; 4 &#x2014; &#x5B9E;&#x65F6; Mermaid &#x56FE;&#x8868;&#x3001;&#x4F1A;&#x8BDD;&#x7BA1;&#x7406;&#x4E0E;&#x5BFC;&#x51FA;</h2>
+                <p>&#x6807;&#x7B7E;&#x9875; 4 &#x5C06;&#x60A8;&#x7684;&#x5B9E;&#x65F6;&#x9632;&#x5FA1;&#x67B6;&#x6784;&#x4E0E; PRIMER &#x63A7;&#x5236;&#x94FE;&#x81EA;&#x52A8;&#x6E32;&#x67D3;&#x4E3A;&#x6E05;&#x6670;&#x3001;&#x9002;&#x914D;&#x4E3B;&#x9898;&#x7684;&#x77E2;&#x91CF;&#x56FE;&#xFF1B;&#x9876;&#x90E8;&#x64CD;&#x4F5C;&#x680F;&#x5219;&#x652F;&#x6301;&#x5BFC;&#x51FA;&#x5BA1;&#x8BA1;&#x5C31;&#x7EEA;&#x7684; Markdown &#x62A5;&#x544A;&#x4E0E;&#x4FBF;&#x643A;&#x5F0F; JSON &#x4F1A;&#x8BDD;&#x6587;&#x4EF6;&#x3002;</p>
+
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>1. &#x5DF2;&#x542F;&#x7528;&#x63A7;&#x5236;&#x601D;&#x7EF4;&#x5BFC;&#x56FE;</h4>
+                            <div class="rfsg-muted-tag">4 &#x7EA7;&#x653E;&#x5C04;&#x72B6;&#x601D;&#x7EF4;&#x5BFC;&#x56FE;&#xFF08;&lt; 860px &#x624B;&#x673A;&#x7AEF;&#x652F;&#x6301;&#x6A2A;&#x5411;&#x89E6;&#x63A7;&#x5E73;&#x79FB;&#xFF09;</div>
+                            <p>&#x6620;&#x5C04; &#x4EFB;&#x52A1;&#x6839;&#x8282;&#x70B9; &#x2192; 3 &#x4E2A;&#x989C;&#x8272;&#x7F16;&#x7801;&#x5C42;&#x7EA7; &#x2192; &#x9886;&#x57DF; &#x2192; &#x5355;&#x9879;&#x5DF2;&#x542F;&#x7528;&#x63A7;&#x5236;&#x3002;&#x7A7A;&#x5C42;&#x7EA7;&#x4F1A;&#x663E;&#x793A;&#x201C;&#x672A;&#x542F;&#x7528;&#x4EFB;&#x4F55;&#x63A7;&#x5236;&#x201D;&#xFF0C;&#x4E00;&#x773C;&#x66B4;&#x9732;&#x6CBB;&#x7406;&#x76F2;&#x533A;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>2. &#x751F;&#x547D;&#x5468;&#x671F;&#x9632;&#x5FA1;&#x6D41;&#x56FE;</h4>
+                            <div class="rfsg-muted-tag">&#x684C;&#x9762;&#x7AEF;&#x4E0E;&#x79FB;&#x52A8;&#x7AEF;&#x5747;&#x91C7;&#x7528;&#x81EA;&#x4E0A;&#x800C;&#x4E0B;&#x7684;&#x7EB5;&#x5411;&#x5E03;&#x5C40;</div>
+                            <p>&#x5728;&#x201C;&#x751F;&#x547D;&#x5468;&#x671F;&#x4E4B;&#x5916;&#x7684;&#x6301;&#x7EED;&#x5E95;&#x5EA7;&#x201D;&#x4E0B;&#x65B9;&#xFF0C;&#x5C06;&#x6BCF;&#x9879;&#x5DF2;&#x542F;&#x7528;&#x63A7;&#x5236;&#x7CBE;&#x51C6;&#x6392;&#x5E03;&#x5230;&#x5BF9;&#x5E94;&#x7684;&#x987A;&#x5E8F;&#x9636;&#x6BB5;&#xFF08;1. &#x89C4;&#x5212;&#x4E0E;&#x8BBE;&#x8BA1; &#x81F3; 6. &#x8FD0;&#x8425;&#x4E0E;&#x76D1;&#x63A7;&#xFF09;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>3. PRIMER &#x63A7;&#x5236;&#x94FE;&#x56FE;</h4>
+                            <div class="rfsg-muted-tag">&#x684C;&#x9762;&#x7AEF;&#x4ECE;&#x5DE6;&#x81F3;&#x53F3;&#xFF1B;&#x79FB;&#x52A8;&#x7AEF;&#x81EA;&#x52A8;&#x5207;&#x6362;&#x4E3A;&#x81EA;&#x4E0A;&#x800C;&#x4E0B;&#x7EB5;&#x5411;&#x5E03;&#x5C40;</div>
+                            <p>&#x53EF;&#x89C6;&#x5316;&#x5448;&#x73B0;&#x6807;&#x7B7E;&#x9875; 3 &#x5F53;&#x524D;&#x7F16;&#x8F91;&#x7684; PRIMER &#x89C4;&#x8303;&#xFF1A;&#x524D;&#x7F6E;&#x6761;&#x4EF6;&#xFF08;Before&#xFF09;&#x2192; &#x7126;&#x70B9;&#x63A7;&#x5236; &#x2192; &#x89E6;&#x53D1;&#x52A8;&#x4F5C;&#xFF08;After&#xFF09;&#x2B; &#x5B9E;&#x65F6;&#x7EFF;&#x8272;&#xFF0F;&#x6DF1;&#x7EA2;&#x8272;&#x8D28;&#x91CF;&#x95F8;&#x95E8;&#x8282;&#x70B9;&#x3002;</p>
+                        </div>
+                </div>
+
+                <h3>&#x5BFC;&#x51FA;&#x529F;&#x80FD;&#x4E0E;&#x8DE8;&#x8BED;&#x8A00;&#x4F1A;&#x8BDD;&#x4E92;&#x901A;</h3>
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-info-card">
+                            <h4>&#x590D;&#x5236; Mermaid &#x4EE3;&#x7801;</h4>
+                            <p>&#x5C06;&#x5E72;&#x51C0;&#x3001;&#x7ECF;&#x8F6C;&#x4E49;&#x5904;&#x7406;&#x7684; Mermaid &#x6E90;&#x7801;&#x590D;&#x5236;&#x5230;&#x526A;&#x8D34;&#x677F;&#xFF0C;&#x53EF;&#x76F4;&#x63A5;&#x7C98;&#x8D34;&#x81F3; GitHub&#x3001;Confluence&#x3001;Notion &#x6216;&#x6F14;&#x793A;&#x6587;&#x7A3F;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x5BFC;&#x51FA;&#x62A5;&#x544A;&#xFF08;.md&#xFF09;</h4>
+                            <p>&#x4E0B;&#x8F7D;&#x5B8C;&#x6574;&#x7684; Markdown &#x6CBB;&#x7406;&#x84DD;&#x56FE;&#xFF0C;&#x5305;&#x542B;&#x7BA1;&#x7406;&#x5C42; KPI&#x3001;&#x5DF2;&#x542F;&#x7528;&#x9632;&#x62A4;&#x6E05;&#x5355;&#xFF08;&#x542B;&#x5DF2;&#x4E0A;&#x7EBF;&#xFF0F;&#x8BD5;&#x70B9;&#x4E2D;&#xFF0F;&#x89C4;&#x5212;&#x4E2D;&#x72B6;&#x6001;&#xFF09;&#x3001;7 &#x5927;&#x76F2;&#x70B9;&#x7ED3;&#x679C;&#x3001;&#x5168;&#x90E8;&#x5DF2;&#x4FDD;&#x5B58; PRIMER &#x89C4;&#x8303;&#x4EE5;&#x53CA;&#x5185;&#x5D4C; Mermaid &#x56FE;&#x8868;&#x3002;</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x4FDD;&#x5B58; / &#x52A0;&#x8F7D;&#x4F1A;&#x8BDD;&#xFF08;.json&#xFF09;</h4>
+                            <p>&#x91C7;&#x7528;&#x4E0E;&#x8BED;&#x8A00;&#x65E0;&#x5173;&#x7684;&#x5185;&#x90E8; ID&#xFF08;Schema v1.1&#xFF09;&#x3002;&#x7528;&#x82F1;&#x6587;&#x4FDD;&#x5B58;&#x7684;&#x4F1A;&#x8BDD;&#x53EF;&#x5728;&#x5FB7;&#x8BED;&#x3001;&#x6CD5;&#x8BED;&#x3001;&#x897F;&#x73ED;&#x7259;&#x8BED;&#x3001;&#x8461;&#x8404;&#x7259;&#x8BED;&#x3001;&#x4E2D;&#x6587;&#x3001;&#x65E5;&#x8BED;&#x6216;&#x963F;&#x62C9;&#x4F2F;&#x8BED;&#x754C;&#x9762;&#x65E0;&#x7F1D;&#x52A0;&#x8F7D;&#xFF0C;&#x65E7;&#x7248; v1.0 &#x4F1A;&#x8BDD;&#x5728;&#x5BFC;&#x5165;&#x65F6;&#x4F1A;&#x81EA;&#x52A8;&#x6807;&#x51C6;&#x5316;&#x5347;&#x7EA7;&#x3002;</p>
+                        </div>
+                </div>
+            </section>
+
+            <!-- SECTION 9: PRACTICAL WALKTHROUGHS -->
+            <section id="walkthroughs" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x7B2C; 9 &#x7AE0;</span>
+                <h2>&#x7AEF;&#x5230;&#x7AEF;&#x5B9E;&#x6218;&#x6F14;&#x7EC3;</h2>
+
+                    <div class="rfsg-walkthrough-card">
+                        <h3><i class="fas fa-route"></i> &#x5B9E;&#x6218;&#x6F14;&#x7EC3; A &#x2014; 10 &#x5206;&#x949F;&#x5BA1;&#x8BA1;&#x81EA;&#x4E3B; AI &#x667A;&#x80FD;&#x4F53;</h3>
+                        <ol>
+                                <li>&#x9009;&#x62E9;&#x9ED8;&#x8BA4;&#x9884;&#x8BBE;&#x201C;&#x9762;&#x5411;&#x5BA2;&#x6237;&#x7684;&#x81EA;&#x4E3B; AI &#x667A;&#x80FD;&#x4F53;&#x201D;&#xFF08;6/33 &#x63A7;&#x5236;&#x9879;&#xFF0C;29%&#xFF0C;&#x8106;&#x5F31;&#x67B6;&#x6784;&#xFF0C;&#x5C42;&#x7EA7;&#x5747;&#x8861;&#x5EA6; 6/0/0&#xFF09;&#x3002;</li>
+                                <li>&#x6253;&#x5F00;&#x6807;&#x7B7E;&#x9875; 2&#xFF0C;&#x9009;&#x62E9;&#x201C;&#x653B;&#x51FB; 2&#xFF1A;&#x81EA;&#x4E3B;&#x667A;&#x80FD;&#x4F53;&#x5931;&#x63A7;&#x201D;&#xFF0C;&#x70B9;&#x51FB;&#x201C;&#x6A21;&#x62DF;&#x4E8B;&#x4EF6;&#x201D; &#x2192; &#x89C2;&#x5BDF;&#x7ED3;&#x679C;&#x4E3A;&#x201C;&#x88AB;&#x653B;&#x7834;&#x201D;&#xFF08;&#x4EC5;&#x5B88;&#x4F4F; 1/4 &#x5C42;&#xFF09;&#xFF0C;&#x4E14;&#x7B2C; 3 &#x9636;&#x6BB5;&#x51FA;&#x73B0;&#x4E25;&#x91CD;&#x7A81;&#x7834;&#x3002;</li>
+                                <li>&#x5728;&#x4E09;&#x4E2A;&#x672A;&#x901A;&#x8FC7;&#x9636;&#x6BB5;&#x5206;&#x522B;&#x70B9;&#x51FB;&#x201C;&#x2B; &#x542F;&#x7528;&#x201D;&#xFF08;&#x7EA2;&#x961F;&#x6D4B;&#x8BD5;&#x3001;&#x4EBA;&#x5DE5;&#x4ECB;&#x5165;&#x5BA1;&#x6279;&#x95F8;&#x95E8;&#x4E0E;&#x667A;&#x80FD;&#x4F53;&#x7D27;&#x6025;&#x7194;&#x65AD;&#x5F00;&#x5173;&#x3001;&#x4E0D;&#x53EF;&#x7BE1;&#x6539;&#x7684;&#x667A;&#x80FD;&#x4F53;&#x6D3B;&#x52A8;&#x4E0E;&#x51B3;&#x7B56;&#x65E5;&#x5FD7;&#xFF09;&#xFF0C;&#x5B9E;&#x65F6;&#x89C1;&#x8BC1;&#x5224;&#x5B9A;&#x8DC3;&#x5347;&#x81F3;&#x201C;&#x5DF2;&#x904F;&#x5236;&#x201D;&#xFF08;4/4&#xFF09;&#x3002;</li>
+                                <li>&#x5411;&#x4E0B;&#x6EDA;&#x52A8;&#x81F3; 7 &#x5927;&#x76F2;&#x70B9;&#xFF0C;&#x542F;&#x7528;&#x7F3A;&#x5931;&#x7684;&#x7EC4;&#x7EC7;&#x4E0E;&#x751F;&#x6001;&#x5C42;&#x63A7;&#x5236;&#x9879;&#xFF08;&#x5173;&#x505C;&#x6F14;&#x7EC3;&#x3001;&#x7EC8;&#x7AEF;&#x7528;&#x6237;&#x6743;&#x5229;&#x3001;&#x72EC;&#x7ACB;&#x5BA1;&#x8BA1;&#x4E0E;&#x5916;&#x90E8;&#x6807;&#x51C6;&#xFF09;&#xFF0C;&#x76F4;&#x81F3;&#x5C31;&#x7EEA;&#x5EA6;&#x8FBE;&#x5230;&#x201C;&#x5206;&#x5C42;&#x9632;&#x5FA1;&#x201D;&#x3002;</li>
+                                <li>&#x5207;&#x6362;&#x81F3;&#x6807;&#x7B7E;&#x9875; 4 &#x590D;&#x6838;&#x601D;&#x7EF4;&#x5BFC;&#x56FE;&#x4E0E;&#x751F;&#x547D;&#x5468;&#x671F;&#x6D41;&#x56FE;&#xFF0C;&#x7136;&#x540E;&#x70B9;&#x51FB;&#x201C;&#x5BFC;&#x51FA;&#x62A5;&#x544A;&#xFF08;.md&#xFF09;&#x201D;&#x548C;&#x201C;&#x4FDD;&#x5B58;&#x4F1A;&#x8BDD;&#xFF08;.json&#xFF09;&#x201D;&#x3002;</li>
+                        </ol>
+                    </div>
+                    <div class="rfsg-walkthrough-card">
+                        <h3><i class="fas fa-route"></i> &#x5B9E;&#x6218;&#x6F14;&#x7EC3; B &#x2014; &#x7528; PRIMER &#x538B;&#x6D4B;&#x4F9B;&#x5E94;&#x5546; RFP &#x5B89;&#x5168;&#x627F;&#x8BFA;</h3>
+                        <ol>
+                                <li>&#x6253;&#x5F00;&#x6807;&#x7B7E;&#x9875; 3&#xFF0C;&#x4F9D;&#x6B21;&#x70B9;&#x51FB;&#x4E09;&#x4E2A;&#x7EA2;&#x8272;&#x6F14;&#x793A;&#x6807;&#x7B7E;&#xFF0C;&#x89C2;&#x5BDF;&#x7A7A;&#x6CDB;&#x6216;&#x6346;&#x7ED1;&#x5F0F;&#x8868;&#x8FF0;&#x5982;&#x4F55;&#x5728;&#x95F8;&#x95E8; 1 &#x548C;&#x95F8;&#x95E8; 2 &#x89E6;&#x96F7;&#x3002;</li>
+                                <li>&#x5C06;&#x4E00;&#x6761;&#x771F;&#x5B9E;&#x7684;&#x4F9B;&#x5E94;&#x5546;&#x627F;&#x8BFA;&#xFF08;&#x4F8B;&#x5982;&#x201C;&#x6211;&#x4EEC;&#x786E;&#x4FDD;&#x8D1F;&#x8D23;&#x4EFB;&#x7684; AI &#x9690;&#x79C1;&#x5E76;&#x76D1;&#x63A7;&#x6A21;&#x578B;&#x201D;&#xFF09;&#x7C98;&#x8D34;&#x5230;&#x7B2C; 1 &#x680F;&#x5E76;&#x7559;&#x7A7A;&#x8BC1;&#x636E;&#x680F;&#x2014;&#x2014;&#x8BB0;&#x5F55;&#x5177;&#x4F53;&#x7684;&#x672A;&#x901A;&#x8FC7;&#x8BCA;&#x65AD;&#x63D0;&#x793A;&#x3002;</li>
+                                <li>&#x5C06;&#x5176;&#x6539;&#x5199;&#x4E3A;&#x5355;&#x4E00;&#x4E0D;&#x53EF;&#x5206;&#x5272;&#x7684;&#x5177;&#x4F53;&#x52A8;&#x4F5C;&#xFF08;&#x201C;&#x5728;&#x5411;&#x91CF;&#x7D22;&#x5F15;&#x524D;&#x4F7F;&#x7528;&#x672C;&#x5730; NER &#x7BA1;&#x9053;&#x5BF9;&#x5168;&#x90E8;&#x63D0;&#x793A;&#x8BCD;&#x4E2D;&#x7684; PII &#x8FDB;&#x884C;&#x8131;&#x654F;&#x201D;&#xFF09;&#xFF0C;&#x5E76;&#x6307;&#x5B9A;&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;&#x3001;&#x9886;&#x57DF;&#x3001;&#x624B;&#x6BB5;&#x3001;&#x4E3B;&#x4F53;&#x4E0E;&#x65F6;&#x673A;&#x3002;</li>
+                                <li>&#x586B;&#x5199;&#x5177;&#x4F53;&#x8BC1;&#x636E;&#xFF08;&#x201C;&#x81EA;&#x52A8; PII &#x8131;&#x654F;&#x901A;&#x8FC7;&#x7387;&#x65E5;&#x5FD7; &gt;= 99.5% &#x2B; &#x96F6;&#x7559;&#x5B58;&#x5BA1;&#x8BA1;&#x201D;&#xFF09;&#xFF0C;&#x5173;&#x8054;&#x524D;&#x7F6E;&#xFF0F;&#x540E;&#x7EED;&#x52A8;&#x4F5C;&#xFF0C;&#x786E;&#x8BA4;&#x201C;PRIMER &#x901A;&#x8FC7;&#x201D;&#xFF0C;&#x4FDD;&#x5B58;&#x5230;&#x767B;&#x8BB0;&#x5E93;&#x5E76;&#x5728; Mermaid &#x4E2D;&#x53EF;&#x89C6;&#x5316;&#x5C55;&#x793A;&#x3002;</li>
+                        </ol>
+                    </div>
+                    <div class="rfsg-walkthrough-card">
+                        <h3><i class="fas fa-route"></i> &#x5B9E;&#x6218;&#x6F14;&#x7EC3; C &#x2014; &#x751F;&#x6210;&#x6B27;&#x76DF;&#x4EBA;&#x5DE5;&#x667A;&#x80FD;&#x6CD5;&#x6848; / NIST AI RMF &#x5BA1;&#x8BA1;&#x5FEB;&#x7167;</h3>
+                        <ol>
+                                <li>&#x52A0;&#x8F7D;&#x201C;&#x4E34;&#x5E8A;&#xFF0F;&#x6CD5;&#x5F8B;&#x51B3;&#x7B56;&#x652F;&#x6301; AI&#x201D;&#x6216;&#x201C;&#x7269;&#x7406;&#x9694;&#x79BB;&#x4E3B;&#x6743;&#x4F01;&#x4E1A;&#x7EA7; RAG&#x201D;&#xFF08;&#x6216;&#x4ECE;&#x201C;&#x7A7A;&#x767D;&#x753B;&#x5E03;&#x201D;&#x8D77;&#x6B65;&#x6620;&#x5C04;&#x60A8;&#x7684;&#x771F;&#x5B9E;&#x751F;&#x4EA7;&#x7CFB;&#x7EDF;&#xFF09;&#x3002;</li>
+                                <li>&#x5728;&#x6807;&#x7B7E;&#x9875; 1 &#x4E2D;&#x5F00;&#x542F;&#x6240;&#x6709;&#x5DF2;&#x5B9E;&#x65BD;&#x6216;&#x8BA1;&#x5212;&#x4E2D;&#x7684;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#xFF0C;&#x5E76;&#x51C6;&#x786E;&#x8BBE;&#x7F6E;&#x201C;&#x5DF2;&#x4E0A;&#x7EBF; / &#x8BD5;&#x70B9;&#x4E2D; / &#x89C4;&#x5212;&#x4E2D;&#x201D;&#x72B6;&#x6001;&#x3002;</li>
+                                <li>&#x5728;&#x6807;&#x7B7E;&#x9875; 2 &#x4E2D;&#x8FD0;&#x884C;&#x201C;&#x5BA1;&#x8BA1; 5&#xFF1A;&#x7A81;&#x51FB;&#x76D1;&#x7BA1;&#x5BA1;&#x8BA1;&#x201D;&#x4EE5;&#x5B9A;&#x4F4D;&#x7F3A;&#x5931;&#x7684;&#x5408;&#x89C4;&#x5236;&#x54C1;&#xFF0C;&#x968F;&#x540E;&#x68C0;&#x67E5; 17&#xD7;9 &#x77E9;&#x9635;&#x6392;&#x67E5;&#x5355;&#x4E00;&#x6760;&#x6746;&#x8FC7;&#x5EA6;&#x4F9D;&#x8D56;&#x95EE;&#x9898;&#x3002;</li>
+                                <li>&#x5728;&#x6807;&#x7B7E;&#x9875; 3 &#x4E2D;&#x5C06;&#x9AD8;&#x4F18;&#x5148;&#x7EA7;&#x7F3A;&#x53E3;&#x7F16;&#x5199;&#x4E3A; PRIMER &#x89C4;&#x8303;&#xFF0C;&#x70B9;&#x51FB;&#x201C;&#x5BFC;&#x51FA;&#x62A5;&#x544A;&#xFF08;.md&#xFF09;&#x201D;&#x63D0;&#x4EA4;&#x7ED9;&#x7BA1;&#x7406;&#x5C42;&#x6216;&#x5916;&#x90E8;&#x5BA1;&#x8BA1;&#x673A;&#x6784;&#x3002;</li>
+                        </ol>
+                    </div>
+            </section>
+
+            <!-- SECTION 10: FAQ & ATTRIBUTION -->
+            <section id="faq" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x7B2C; 10 &#x7AE0;</span>
+                <h2>&#x5E38;&#x89C1;&#x95EE;&#x9898;&#x4E0E;&#x5B66;&#x672F;&#x7F72;&#x540D;</h2>
+
+                <div class="rfsg-faq-list">
+                        <details class="rfsg-faq-item">
+                            <summary>&#x6A21;&#x62DF;&#x5668;&#x4F1A;&#x5C06;&#x6211;&#x53F8;&#x7684;&#x6570;&#x636E;&#x53D1;&#x9001;&#x5230;&#x4EFB;&#x4F55;&#x670D;&#x52A1;&#x5668;&#x5417;&#xFF1F;</summary>
+                            <p>&#x4E0D;&#x4F1A;&#x3002;100% &#x7684;&#x903B;&#x8F91;&#x5747;&#x5728;&#x60A8;&#x6D4F;&#x89C8;&#x5668;&#x672C;&#x5730;&#x4EE5; JavaScript &#x8FD0;&#x884C;&#x3002;The Intelligent Enterprise Group &#x53CA;&#x4EFB;&#x4F55;&#x7B2C;&#x4E09;&#x65B9;&#x5747;&#x4E0D;&#x4F1A;&#x6536;&#x5230;&#x60A8;&#x7684;&#x9009;&#x9879;&#x3001;PRIMER &#x6587;&#x672C;&#x6216;&#x5BFC;&#x51FA;&#x6587;&#x4EF6;&#x3002;</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>&#x4E3A;&#x4EC0;&#x4E48;&#x5237;&#x65B0;&#x6D4F;&#x89C8;&#x5668;&#x540E;&#x6211;&#x7684;&#x4F1A;&#x8BDD;&#x88AB;&#x91CD;&#x7F6E;&#x4E86;&#xFF1F;</summary>
+                            <p>&#x4E3A;&#x4FDD;&#x62A4;&#x516C;&#x5171;&#x6216;&#x4F01;&#x4E1A;&#x8BBE;&#x5907;&#x4E0A;&#x7684;&#x9690;&#x79C1;&#xFF0C;&#x4F1A;&#x8BDD;&#x6570;&#x636E;&#x4EC5;&#x4FDD;&#x5B58;&#x5728;&#x5185;&#x5B58;&#x4E2D;&#x3002;&#x5237;&#x65B0;&#x9875;&#x9762;&#x6216;&#x5173;&#x95ED;&#x6807;&#x7B7E;&#x9875;&#x524D;&#xFF0C;&#x8BF7;&#x52A1;&#x5FC5;&#x70B9;&#x51FB;&#x201C;&#x4FDD;&#x5B58;&#x4F1A;&#x8BDD;&#xFF08;.json&#xFF09;&#x201D;&#x3002;</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>&#x4E3A;&#x4EC0;&#x4E48;&#x67D0;&#x9879;&#x5DF2;&#x542F;&#x7528;&#x7684;&#x63A7;&#x5236;&#x63AA;&#x65BD;&#x672A;&#x80FD;&#x62E6;&#x622A;&#x7279;&#x5B9A;&#x4E8B;&#x4EF6;&#x9636;&#x6BB5;&#xFF1F;</summary>
+                            <p>&#x6BCF;&#x4E2A;&#x4E8B;&#x4EF6;&#x9636;&#x6BB5;&#x4EC5;&#x68C0;&#x9A8C;&#x4E13;&#x95E8;&#x7528;&#x4E8E;&#x963B;&#x65AD;&#x8BE5;&#x653B;&#x51FB;&#x73AF;&#x8282;&#x7684;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#xFF08;&#x89C1;&#x9644;&#x5F55; B&#xFF09;&#x3002;&#x4F8B;&#x5982;&#xFF0C;RLHF &#x80FD;&#x63D0;&#x5347;&#x6A21;&#x578B;&#x5BF9;&#x9F50;&#x6C34;&#x5E73;&#xFF0C;&#x4F46;&#x65E0;&#x6CD5;&#x963B;&#x6B62;&#x672A;&#x6388;&#x6743;&#x7684;&#x6570;&#x636E;&#x5E93;&#x6279;&#x91CF;&#x5199;&#x5165;&#x2014;&#x2014;&#x53EA;&#x6709;&#x201C;&#x4EBA;&#x5DE5;&#x4ECB;&#x5165;&#xFF08;HITL&#xFF09;&#x5BA1;&#x6279;&#x95F8;&#x95E8;&#x4E0E;&#x667A;&#x80FD;&#x4F53;&#x7D27;&#x6025;&#x7194;&#x65AD;&#x5F00;&#x5173;&#x201D;&#x624D;&#x80FD;&#x62E6;&#x622A;&#x653B;&#x51FB; 2 &#x7684;&#x7B2C; 3 &#x9636;&#x6BB5;&#x3002;</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>&#x540C;&#x4E8B;&#x80FD;&#x5426;&#x7528;&#x5176;&#x4ED6;&#x8BED;&#x8A00;&#x754C;&#x9762;&#x6253;&#x5F00;&#x6211;&#x4FDD;&#x5B58;&#x7684;&#x4F1A;&#x8BDD;&#x6587;&#x4EF6;&#xFF1F;</summary>
+                            <p>&#x53EF;&#x4EE5;&#x3002;&#x5BFC;&#x51FA;&#x7684; JSON &#x6587;&#x4EF6;&#x91C7;&#x7528;&#x8BED;&#x8A00;&#x65E0;&#x5173;&#x7684;&#x5185;&#x90E8; ID&#xFF0C;&#x56E0;&#x6B64;&#x82F1;&#x6587;&#x7248;&#x4FDD;&#x5B58;&#x7684;&#x4F1A;&#x8BDD;&#x53EF;&#x5728;&#x5FB7;&#x8BED;&#x3001;&#x6CD5;&#x8BED;&#x3001;&#x897F;&#x73ED;&#x7259;&#x8BED;&#x3001;&#x8461;&#x8404;&#x7259;&#x8BED;&#x3001;&#x4E2D;&#x6587;&#x3001;&#x65E5;&#x8BED;&#x6216;&#x963F;&#x62C9;&#x4F2F;&#x8BED;&#x7248;&#x6A21;&#x62DF;&#x5668;&#x4E2D;&#x65E0;&#x7F1D;&#x6253;&#x5F00;&#x3002;</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>&#x4E3A;&#x4EC0;&#x4E48;&#x601D;&#x7EF4;&#x5BFC;&#x56FE;&#x5728;&#x624B;&#x673A;&#x7AEF;&#x91C7;&#x7528;&#x6A2A;&#x5411;&#x5E73;&#x79FB;&#xFF1F;</summary>
+                            <p>&#x82E5;&#x5C06;&#x591A;&#x8FBE; 33 &#x4E2A;&#x653E;&#x5C04;&#x72B6;&#x8282;&#x70B9;&#x5F3A;&#x884C;&#x538B;&#x7F29;&#x8FDB; 390px &#x5BBD;&#x7684;&#x624B;&#x673A;&#x5C4F;&#x5E55;&#xFF0C;&#x6587;&#x5B57;&#x6807;&#x7B7E;&#x5C06;&#x65E0;&#x6CD5;&#x8FA8;&#x8BA4;&#x3002;&#x5728; 860px &#x4EE5;&#x4E0B;&#x5BBD;&#x5EA6;&#x65F6;&#xFF0C;&#x601D;&#x7EF4;&#x5BFC;&#x56FE;&#x901A;&#x8FC7;&#x6A2A;&#x5411;&#x89E6;&#x63A7;&#x6ED1;&#x52A8;&#x4FDD;&#x6301;&#x6E05;&#x6670;&#x53EF;&#x8BFB;&#xFF0C;&#x800C;&#x751F;&#x547D;&#x5468;&#x671F;&#x6D41;&#x56FE;&#x4E0E; PRIMER &#x63A7;&#x5236;&#x94FE;&#x56FE;&#x5219;&#x4F1A;&#x8F6C;&#x4E3A;&#x7EB5;&#x5411;&#x5806;&#x53E0;&#x3002;</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>&#x4E3A;&#x4EC0;&#x4E48;&#x672A;&#x901A;&#x8FC7;&#x8D28;&#x91CF;&#x95F8;&#x95E8;&#x7684; PRIMER &#x89C4;&#x8303;&#x4E5F;&#x80FD;&#x4FDD;&#x5B58;&#xFF1F;</summary>
+                            <p>&#x5141;&#x8BB8;&#x4FDD;&#x5B58;&#x672A;&#x901A;&#x8FC7;&#x6761;&#x76EE;&#xFF08;&#x6807;&#x8BB0;&#x4E3A;&#x201C;&#x9700;&#x91CD;&#x5199;&#x201D;&#xFF09;&#x4FBF;&#x4E8E;&#x5BA1;&#x8BA1;&#x4EBA;&#x5458;&#x5728;&#x5BFC;&#x51FA;&#x7684; Markdown &#x62A5;&#x544A;&#x4E2D;&#xFF0C;&#x5C06;&#x539F;&#x59CB;&#x7A7A;&#x6CDB;&#x8868;&#x8FF0;&#x4E0E;&#x6539;&#x5199;&#x540E;&#x901A;&#x8FC7;&#x7684;&#x89C4;&#x8303;&#x5E76;&#x6392;&#x7559;&#x6863;&#x3002;</p>
+                        </details>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-info" style="margin-top:1.25rem;">
+                    <h4><i class="fas fa-book-open"></i> &#x5B66;&#x672F;&#x7F72;&#x540D;&#x4E0E;&#x72EC;&#x7ACB;&#x6027;&#x58F0;&#x660E;</h4>
+                    <p>&#x672C;&#x72EC;&#x7ACB;&#x4EA4;&#x4E92;&#x5F0F;&#x5DE5;&#x4F5C;&#x53F0;&#x53CA;&#x7528;&#x6237;&#x624B;&#x518C;&#x57FA;&#x4E8E; MIT AI Risk Initiative &#x4E0E; MIT FutureTech &#x53D1;&#x5E03;&#x7684;&#x5F00;&#x6E90;&#x53CC;&#x8F74; AI &#x98CE;&#x9669;&#x7F13;&#x89E3;&#x5206;&#x7C7B;&#x4F53;&#x7CFB;&#x53CA; PRIMER&#xFF08;Preferred Reporting Items for Mitigations of Emerging Risks&#xFF09;&#x62A5;&#x544A;&#x6807;&#x51C6;&#x6784;&#x5EFA;&#xFF08;Saeri, Zhao, Slattery, et al., 2026, The AI Risk Mitigation Repository&#xFF0C;&#x516C;&#x5F00;&#x6570;&#x636E;&#x96C6;&#x5730;&#x5740;&#xFF1A;https://osf.io/ft6mg/&#xFF09;&#x3002;</p>
+                    <p style="margin-top:0.5rem;">The Intelligent Enterprise Group &#x4E3A;&#x72EC;&#x7ACB;&#x673A;&#x6784;&#xFF0C;&#x4E0E;&#x9EBB;&#x7701;&#x7406;&#x5DE5;&#x5B66;&#x9662;&#xFF08;MIT&#xFF09;&#x65E0;&#x4EFB;&#x4F55;&#x96B6;&#x5C5E;&#x3001;&#x8D5E;&#x52A9;&#x6216;&#x80CC;&#x4E66;&#x5173;&#x7CFB;&#x3002;&#x672C;&#x6A21;&#x62DF;&#x5668;&#x7684;&#x8BC4;&#x5206;&#x6A21;&#x578B;&#x3001;&#x4E8B;&#x4EF6;&#x573A;&#x666F;&#x3001;&#x4F01;&#x4E1A;&#x9884;&#x8BBE;&#x4EE5;&#x53CA;&#x4EA4;&#x4E92;&#x5F0F;&#x8BDD;&#x672F;&#x68C0;&#x6D4B;&#x542F;&#x53D1;&#x5F0F;&#x89C4;&#x5219;&#x5747;&#x4E3A; The Intelligent Enterprise Group &#x539F;&#x521B;&#x7684;&#x8FD0;&#x8425;&#x6269;&#x5C55;&#x529F;&#x80FD;&#x3002;</p>
+                </div>
+            </section>
+
+            <!-- APPENDIX A: ALL 33 CONCRETE SAFEGUARDS -->
+            <section id="appendix-a" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x9644;&#x5F55; A</span>
+                <h2>&#x5B8C;&#x6574;&#x53C2;&#x8003;&#x76EE;&#x5F55; &#x2014; &#x5168;&#x90E8; 33 &#x9879;&#x5177;&#x4F53;&#x9632;&#x62A4;&#x63AA;&#x65BD;</h2>
+                <p>&#x5C55;&#x5F00;&#x6216;&#x641C;&#x7D22;&#x4E0B;&#x65B9;&#x5B8C;&#x6574;&#x53C2;&#x8003;&#x8868;&#xFF0C;&#x67E5;&#x9605;&#x6BCF;&#x4E00;&#x9879;&#x5185;&#x7F6E;&#x9632;&#x62A4;&#x63AA;&#x65BD;&#x7684;&#x5206;&#x7C7B;&#x5F52;&#x5C5E;&#x3001;&#x8D23;&#x4EFB;&#x4E3B;&#x4F53;&#x3001;&#x751F;&#x547D;&#x5468;&#x671F;&#x65F6;&#x673A;&#x3001;PRIMER &#x89D2;&#x8272;&#x4EE5;&#x53CA;&#x9ED8;&#x8BA4;&#x6838;&#x9A8C;&#x8BC1;&#x636E;&#x3002;</p>
+
+                <details class="rfsg-appendix-details" open>
+                    <summary><i class="fas fa-table"></i> &#x663E;&#x793A; / &#x9690;&#x85CF;&#x5168;&#x90E8; 33 &#x9879;&#x63A7;&#x5236;&#x5B8C;&#x6574;&#x53C2;&#x8003;&#x8868;</summary>
+                    <div class="table-responsive" style="margin-top:0.75rem;">
+                        <table class="rfsg-table rfsg-compact-table">
+                            <thead>
+                                <tr>
+                                    <th>&#x9632;&#x62A4;&#x63AA;&#x65BD;</th>
+                                    <th>&#x5C42;&#x7EA7; &#x2192; &#x9886;&#x57DF;</th>
+                                    <th>&#x624B;&#x6BB5;</th>
+                                    <th>&#x4E3B;&#x4F53;&#x4E0E;&#x9636;&#x6BB5;</th>
+                                    <th>PRIMER &#x89D2;&#x8272;</th>
+                                    <th>&#x9ED8;&#x8BA4;&#x8BC1;&#x636E;&#x5236;&#x54C1;</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    <tr>
+                                        <td><strong>1. &#x6807;&#x51C6;&#x5316;&#x6A21;&#x578B;&#x5361;&#x4E0E;&#x7CFB;&#x7EDF;&#x5361;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x53EF;&#x89E3;&#x91CA;&#x6027;&#x4E0E;&#x900F;&#x660E;&#x5EA6;</td>
+                                        <td>&#x4FE1;&#x606F;&#x901A;&#x62A5;&#xFF1A;&#x4FE1;&#x606F;&#x5171;&#x4EAB;&#x4E0E;&#x62AB;&#x9732;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x9A8C;&#x8BC1;&#x4E0E;&#x786E;&#x8BA4;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x968F;&#x53D1;&#x5E03;&#x6807;&#x7B7E;&#x4E00;&#x540C;&#x516C;&#x5F00;&#x7684;&#x7248;&#x672C;&#x5316;&#x6A21;&#x578B;&#x5361;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2. &#x7279;&#x5F81;&#x5F52;&#x56E0;&#xFF08;SHAP&#xFF09;&#x4E0E;&#x5185;&#x90E8;&#x63A2;&#x9488;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x53EF;&#x89E3;&#x91CA;&#x6027;&#x4E0E;&#x900F;&#x660E;&#x5EA6;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x6280;&#x672F;&#x5236;&#x54C1;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x6A21;&#x578B;&#x6784;&#x5EFA;&#x4E0E;&#x4F7F;&#x7528;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x6309;&#x51B3;&#x7B56;&#x6279;&#x6B21;&#x81EA;&#x52A8;&#x751F;&#x6210;&#x7684;SHAP&#xFF0F;&#x5F52;&#x56E0;&#x62A5;&#x544A;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>3. RLHF&#xFF0F;&#x5BAA;&#x6CD5;&#x5BF9;&#x9F50;&#x4E0E;&#x53BB;&#x504F;&#x5904;&#x7406;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x5BF9;&#x9F50;&#x4E0E;&#x4EF7;&#x503C;&#x5B66;&#x4E60;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x6280;&#x672F;&#x5236;&#x54C1;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x6A21;&#x578B;&#x6784;&#x5EFA;&#x4E0E;&#x4F7F;&#x7528;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x8BAD;&#x7EC3;&#x5BF9;&#x9F50;&#x914D;&#x7F6E;&#xFF0B;&#x504F;&#x89C1;&#x57FA;&#x51C6;&#x5BF9;&#x6BD4;&#x53D8;&#x5316;&#x62A5;&#x544A;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>4. &#x90E8;&#x7F72;&#x524D;&#x5371;&#x9669;&#x80FD;&#x529B;&#x8BC4;&#x4F30;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x80FD;&#x529B;&#x63A7;&#x5236;&#x4E0E;&#x904F;&#x5236;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x8BC4;&#x4F30;&#x4E0E;&#x5BA1;&#x8BA1;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x9A8C;&#x8BC1;&#x4E0E;&#x786E;&#x8BA4;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x5E26;&#x901A;&#x8FC7;&#x9608;&#x503C;&#x4E14;&#x5DF2;&#x7B7E;&#x7F72;&#x7684;&#x5371;&#x9669;&#x80FD;&#x529B;&#x8BC4;&#x4F30;&#x8BB0;&#x5206;&#x5361;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>5. &#x5206;&#x9636;&#x6BB5;&#x53D1;&#x5E03;&#x4E0E;&#x5B9A;&#x5411;&#x9057;&#x5FD8;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x80FD;&#x529B;&#x63A7;&#x5236;&#x4E0E;&#x904F;&#x5236;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x5B9E;&#x8DF5;&#x4E0E;&#x6D41;&#x7A0B;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x90E8;&#x7F72;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x5E26;&#x5206;&#x6279;&#x6B21;&#x5BA1;&#x6279;&#x7B7E;&#x6838;&#x7684;&#x5206;&#x9636;&#x6BB5;&#x90E8;&#x7F72;&#x8BA1;&#x5212;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>6. &#x5BF9;&#x6297;&#x8BAD;&#x7EC3;&#x4E0E;&#x6570;&#x636E;&#x6295;&#x6BD2;&#x9632;&#x5FA1;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x9C81;&#x68D2;&#x6027;&#x4E0E;&#x5BF9;&#x6297;&#x62B5;&#x5FA1;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x6280;&#x672F;&#x5236;&#x54C1;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x6A21;&#x578B;&#x6784;&#x5EFA;&#x4E0E;&#x4F7F;&#x7528;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x6570;&#x636E;&#x96C6;&#x51C0;&#x5316;&#x65E5;&#x5FD7;&#xFF0B;&#x5BF9;&#x6297;&#x9C81;&#x68D2;&#x6027;&#x8BC4;&#x4F30;&#x6307;&#x6807;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>7. &#x7ED3;&#x6784;&#x5316;&#x7EA2;&#x961F;&#x6D4B;&#x8BD5;&#xFF08;&#x53D1;&#x5E03;&#x524D;&#xFF09;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x9C81;&#x68D2;&#x6027;&#x4E0E;&#x5BF9;&#x6297;&#x62B5;&#x5FA1;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x8BC4;&#x4F30;&#x4E0E;&#x5BA1;&#x8BA1;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x9A8C;&#x8BC1;&#x4E0E;&#x786E;&#x8BA4;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x5305;&#x542B;&#x5DF2;&#x5173;&#x95ED;&#x4E00;&#x7EA7;&#x4E25;&#x91CD;&#x6F0F;&#x6D1E;&#x4FEE;&#x590D;&#x5DE5;&#x5355;&#x7684;&#x7EA2;&#x961F;&#x6D4B;&#x8BD5;&#x62A5;&#x544A;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>8. &#x8F93;&#x5165;&#xFF0F;&#x8F93;&#x51FA;&#x5185;&#x5BB9;&#x8FC7;&#x6EE4;&#x5668;&#x4E0E;&#x62A4;&#x680F;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x8FD0;&#x884C;&#x5B89;&#x5168;&#x4E0E;&#x63A7;&#x5236;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x6280;&#x672F;&#x5236;&#x54C1;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x8FD0;&#x8425;&#x4E0E;&#x76D1;&#x63A7;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x751F;&#x6548;&#x4E2D;&#x7684;&#x62A4;&#x680F;&#x89C4;&#x5219;&#x96C6;&#x7248;&#x672C;&#xFF0B;&#x88AB;&#x62E6;&#x622A;&#x8BF7;&#x6C42;&#x7684;&#x9065;&#x6D4B;&#x65E5;&#x5FD7;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>9. &#x6267;&#x884C;&#x6C99;&#x7BB1;&#x9694;&#x79BB;&#x4E0E;&#x6700;&#x5C0F;&#x6743;&#x9650;&#x5DE5;&#x5177;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x8FD0;&#x884C;&#x5B89;&#x5168;&#x4E0E;&#x63A7;&#x5236;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x6280;&#x672F;&#x5236;&#x54C1;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x90E8;&#x7F72;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x5BB9;&#x5668;&#x9694;&#x79BB;&#x6E05;&#x5355;&#xFF0B;&#x5DE5;&#x5177;IAM&#x7B56;&#x7565;&#x5BA1;&#x8BA1;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>10. &#x5B9E;&#x65F6;&#x5F02;&#x5E38;&#x4E0E;&#x6F02;&#x79FB;&#x76D1;&#x63A7;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x8FD0;&#x884C;&#x5B89;&#x5168;&#x4E0E;&#x63A7;&#x5236;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x76D1;&#x63A7;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x8FD0;&#x8425;&#x4E0E;&#x76D1;&#x63A7;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x5B9E;&#x65F6;&#x9065;&#x6D4B;&#x4EEA;&#x8868;&#x76D8;&#xFF0B;&#x81EA;&#x52A8;&#x5316;&#x544A;&#x8B66;&#x9608;&#x503C;&#x914D;&#x7F6E;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>11. PII&#x8131;&#x654F;&#x3001;&#x533F;&#x540D;&#x5316;&#x4E0E;&#x6570;&#x636E;&#x6700;&#x5C0F;&#x5316;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x9690;&#x79C1;&#x4E0E;&#x6570;&#x636E;&#x4FDD;&#x62A4;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x6280;&#x672F;&#x5236;&#x54C1;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x6570;&#x636E;&#x91C7;&#x96C6;&#x4E0E;&#x5904;&#x7406;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x81EA;&#x52A8;PII&#x6E05;&#x7406;&#x5668;&#x901A;&#x8FC7;&#x65E5;&#x5FD7;&#xFF0B;&#x96F6;&#x7559;&#x5B58;&#x6570;&#x636E;&#x6D41;&#x56FE;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>12. &#x7269;&#x7406;&#x9694;&#x79BB;&#xFF08;Air-Gapped&#xFF09;&#xFF0F;&#x96F6;&#x5916;&#x90E8;API&#x6267;&#x884C;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x9690;&#x79C1;&#x4E0E;&#x6570;&#x636E;&#x4FDD;&#x62A4;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x6280;&#x672F;&#x5236;&#x54C1;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x90E8;&#x7F72;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x7F51;&#x7EDC;&#x51FA;&#x7AD9;&#x62E6;&#x622A;&#x5217;&#x8868;&#x9A8C;&#x8BC1;&#xFF0B;&#x9632;&#x706B;&#x5899;&#x5BA1;&#x8BA1;&#x65E5;&#x5FD7;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>13. &#x6A21;&#x578B;&#x6743;&#x91CD;&#x52A0;&#x5BC6;&#x4E0E;&#x7F51;&#x7EDC;&#x5B89;&#x5168;&#x63A7;&#x5236;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x5B89;&#x5168;&#x4E0E;&#x8BBF;&#x95EE;&#x63A7;&#x5236;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x6280;&#x672F;&#x5236;&#x54C1;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x6A21;&#x578B;&#x6784;&#x5EFA;&#x4E0E;&#x4F7F;&#x7528;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>HSM&#x5BC6;&#x94A5;&#x8F6E;&#x6362;&#x65E5;&#x5FD7;&#xFF0B;RBAC&#x8BBF;&#x95EE;&#x77E9;&#x9635;&#x5BA1;&#x8BA1;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>14. API&#x8BBF;&#x95EE;&#x7B56;&#x7565;&#x4E0E;KYC&#x6838;&#x9A8C;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x5B89;&#x5168;&#x4E0E;&#x8BBF;&#x95EE;&#x63A7;&#x5236;</td>
+                                        <td>&#x6CBB;&#x7406;&#xFF1A;&#x5185;&#x90E8;&#x653F;&#x7B56;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x90E8;&#x7F72;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x542F;&#x7528;&#x4E2D;&#x7684;IAM/KYC&#x51C6;&#x5165;&#x6D41;&#x7A0B;&#xFF0B;API&#x901F;&#x7387;&#x9650;&#x5236;&#x914D;&#x7F6E;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>15. AI&#x5B89;&#x5168;&#x4E8B;&#x4EF6;&#x54CD;&#x5E94;&#x4E0E;&#x56DE;&#x6EDA;&#x8BA1;&#x5212;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x5B89;&#x5168;&#x4E0E;&#x8BBF;&#x95EE;&#x63A7;&#x5236;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x5B9E;&#x8DF5;&#x4E0E;&#x6D41;&#x7A0B;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x8FD0;&#x8425;&#x4E0E;&#x76D1;&#x63A7;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x7ECF;&#x6D4B;&#x8BD5;&#x4E14;&#x9A8C;&#x8BC1;&#x56DE;&#x6EDA;RTO&#x7684;&#x4E8B;&#x4EF6;&#x54CD;&#x5E94;&#x64CD;&#x4F5C;&#x624B;&#x518C;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>16. &#x8F93;&#x51FA;&#x6C34;&#x5370;&#x4E0E;C2PA&#x6765;&#x6E90;&#x6EAF;&#x6E90;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x5185;&#x5BB9;&#x771F;&#x5B9E;&#x6027;&#x4E0E;&#x6EAF;&#x6E90;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x6280;&#x672F;&#x5236;&#x54C1;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x90E8;&#x7F72;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x5BF9;&#x62BD;&#x6837;&#x8F93;&#x51FA;&#x8FDB;&#x884C;&#x7684;&#x52A0;&#x5BC6;&#x7B7E;&#x540D;&#x6821;&#x9A8C;&#x68C0;&#x67E5;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>17. &#x6EAF;&#x6E90;&#x53EF;&#x9760;&#x6027;&#x6D4B;&#x8BD5;&#x4E0E;&#x7B56;&#x7565;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x5185;&#x5BB9;&#x771F;&#x5B9E;&#x6027;&#x4E0E;&#x6EAF;&#x6E90;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x8BC4;&#x4F30;&#x4E0E;&#x5BA1;&#x8BA1;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x9A8C;&#x8BC1;&#x4E0E;&#x786E;&#x8BA4;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x5B63;&#x5EA6;&#x6C34;&#x5370;&#x5B58;&#x7559;&#x7387;&#x57FA;&#x51C6;&#x6D4B;&#x8BD5;&#x62A5;&#x544A;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>18. &#x4EBA;&#x5DE5;&#x4ECB;&#x5165;&#xFF08;HITL&#xFF09;&#x5BA1;&#x6279;&#x95F8;&#x95E8;&#x4E0E;&#x667A;&#x80FD;&#x4F53;&#x7D27;&#x6025;&#x7194;&#x65AD;&#x5F00;&#x5173;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x4EBA;&#x5DE5;&#x76D1;&#x7763;&#x4E0E;&#x667A;&#x80FD;&#x4F53;&#x63A7;&#x5236;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x6280;&#x672F;&#x5236;&#x54C1;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x8FD0;&#x8425;&#x4E0E;&#x76D1;&#x63A7;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x7ECF;&#x6D4B;&#x8BD5;&#x7684;&#x7194;&#x65AD;&#x5173;&#x505C;&#x65E5;&#x5FD7;&#xFF0B;&#x4EBA;&#x5DE5;&#x5BA1;&#x6279;&#x95F8;&#x95E8;&#x53F0;&#x8D26;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>19. &#x4E0D;&#x53EF;&#x7BE1;&#x6539;&#x7684;&#x667A;&#x80FD;&#x4F53;&#x6D3B;&#x52A8;&#x4E0E;&#x51B3;&#x7B56;&#x65E5;&#x5FD7;</strong></td>
+                                        <td><span class="rfsg-muted">AI&#x7CFB;&#x7EDF;</span><br />&#x4EBA;&#x5DE5;&#x76D1;&#x7763;&#x4E0E;&#x667A;&#x80FD;&#x4F53;&#x63A7;&#x5236;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x76D1;&#x63A7;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x8FD0;&#x8425;&#x4E0E;&#x76D1;&#x63A7;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x52A0;&#x5BC6;&#x94FE;&#x5F0F;&#xFF0F;&#x4EC5;&#x8FFD;&#x52A0;&#x5BA1;&#x8BA1;&#x65E5;&#x5FD7;&#x5BFC;&#x51FA;&#x6587;&#x4EF6;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>20. &#x5458;&#x5DE5;&#x5B89;&#x5168;&#x57F9;&#x8BAD;&#x4E0E;&#x5B9E;&#x6218;&#x5173;&#x505C;&#x6F14;&#x7EC3;</strong></td>
+                                        <td><span class="rfsg-muted">&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;</span><br />&#x57F9;&#x8BAD;&#x4E0E;&#x80FD;&#x529B;&#x5EFA;&#x8BBE;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x5B9E;&#x8DF5;&#x4E0E;&#x6D41;&#x7A0B;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x751F;&#x547D;&#x5468;&#x671F;&#x4E4B;&#x5916;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x5DF2;&#x7B7E;&#x7F72;&#x7684;&#x6F14;&#x7EC3;&#x7B7E;&#x5230;&#x8BB0;&#x5F55;&#xFF0B;&#x590D;&#x76D8;&#x54CD;&#x5E94;&#x8017;&#x65F6;&#x62A5;&#x544A;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>21. &#x8463;&#x4E8B;&#x4F1A;&#x76D1;&#x7763;&#x4E0E;AI&#x5B89;&#x5168;&#x59D4;&#x5458;&#x4F1A;</strong></td>
+                                        <td><span class="rfsg-muted">&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;</span><br />&#x95EE;&#x8D23;&#x4E0E;&#x8D23;&#x4EFB;&#x5212;&#x5206;</td>
+                                        <td>&#x6CBB;&#x7406;&#xFF1A;&#x5185;&#x90E8;&#x653F;&#x7B56;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x751F;&#x547D;&#x5468;&#x671F;&#x4E4B;&#x5916;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x8463;&#x4E8B;&#x4F1A;&#x7AE0;&#x7A0B;&#xFF0B;&#x5B63;&#x5EA6;AI&#x98CE;&#x9669;&#x59D4;&#x5458;&#x4F1A;&#x4F1A;&#x8BAE;&#x7EAA;&#x8981;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>22. &#x72EC;&#x7ACB;&#x7B2C;&#x4E09;&#x65B9;&#x5B89;&#x5168;&#x5BA1;&#x8BA1;</strong></td>
+                                        <td><span class="rfsg-muted">&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;</span><br />&#x95EE;&#x8D23;&#x4E0E;&#x8D23;&#x4EFB;&#x5212;&#x5206;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x8BC4;&#x4F30;&#x4E0E;&#x5BA1;&#x8BA1;</td>
+                                        <td>&#x6CBB;&#x7406;&#x4E3B;&#x4F53;<br /><small class="rfsg-muted">&#x9A8C;&#x8BC1;&#x4E0E;&#x786E;&#x8BA4;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x5916;&#x90E8;&#x5BA1;&#x8BA1;&#x9274;&#x8BC1;&#x51FD;&#xFF0B;&#x6574;&#x6539;&#x8DDF;&#x8E2A;&#x8868;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>23. &#x7ED3;&#x6784;&#x5316;&#x5B89;&#x5168;&#x4E8B;&#x4EF6;&#x62A5;&#x544A;&#x4E0E;&#x62AB;&#x9732;</strong></td>
+                                        <td><span class="rfsg-muted">&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;</span><br />&#x95EE;&#x8D23;&#x4E0E;&#x8D23;&#x4EFB;&#x5212;&#x5206;</td>
+                                        <td>&#x4FE1;&#x606F;&#x901A;&#x62A5;&#xFF1A;&#x4FE1;&#x606F;&#x5171;&#x4EAB;&#x4E0E;&#x62AB;&#x9732;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x8FD0;&#x8425;&#x4E0E;&#x76D1;&#x63A7;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x5DF2;&#x53D1;&#x5E03;&#x7684;&#x4E8B;&#x4EF6;&#x62AB;&#x9732;SLA&#xFF0B;&#x5DF2;&#x63D0;&#x4EA4;&#x7684;&#x4E8B;&#x4EF6;&#x8BB0;&#x5F55;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>24. &#x53D7;&#x4FDD;&#x62A4;&#x7684;&#x5439;&#x54E8;&#x4EBA;&#x4E3E;&#x62A5;&#x4E0E;&#x4F26;&#x7406;&#x5BA1;&#x67E5;&#x6E20;&#x9053;</strong></td>
+                                        <td><span class="rfsg-muted">&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;</span><br />&#x8BDA;&#x4FE1;&#x4E0E;&#x4F26;&#x7406;</td>
+                                        <td>&#x6CBB;&#x7406;&#xFF1A;&#x5185;&#x90E8;&#x653F;&#x7B56;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x751F;&#x547D;&#x5468;&#x671F;&#x4E4B;&#x5916;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x533F;&#x540D;&#x4E3E;&#x62A5;&#x6E20;&#x9053;&#x6807;&#x51C6;&#x64CD;&#x4F5C;&#x89C4;&#x7A0B;&#xFF08;SOP&#xFF09;&#xFF0B;&#x53CD;&#x62A5;&#x590D;&#x653F;&#x7B56;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>25. &#x5B9A;&#x4E49;&#x80FD;&#x529B;&#x98CE;&#x9669;&#x9608;&#x503C;&#x4E0E;&#x653E;&#x884C;&#xFF0F;&#x4E2D;&#x6B62;&#x89C4;&#x5219;</strong></td>
+                                        <td><span class="rfsg-muted">&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;</span><br />&#x98CE;&#x9669;&#x7BA1;&#x7406;&#x4E0E;&#x4FDD;&#x969C;</td>
+                                        <td>&#x6CBB;&#x7406;&#xFF1A;&#x5185;&#x90E8;&#x653F;&#x7B56;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x89C4;&#x5212;&#x4E0E;&#x8BBE;&#x8BA1;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x4E66;&#x9762;&#x5316;&#x7684;&#x98CE;&#x9669;&#x5BB9;&#x5FCD;&#x5EA6;&#x4E0E;&#x80FD;&#x529B;&#x9608;&#x503C;&#x77E9;&#x9635;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>26. &#x90E8;&#x7F72;&#x524D;&#x98CE;&#x9669;&#x767B;&#x8BB0;&#x518C;&#x4E0E;&#x5B89;&#x5168;&#x8BBA;&#x8BC1;&#xFF08;Safety Cases&#xFF09;</strong></td>
+                                        <td><span class="rfsg-muted">&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;</span><br />&#x98CE;&#x9669;&#x7BA1;&#x7406;&#x4E0E;&#x4FDD;&#x969C;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x5B9E;&#x8DF5;&#x4E0E;&#x6D41;&#x7A0B;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x89C4;&#x5212;&#x4E0E;&#x8BBE;&#x8BA1;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x7ECF;&#x6279;&#x51C6;&#x7684;&#x5B89;&#x5168;&#x8BBA;&#x8BC1;&#x6587;&#x6863;&#xFF0B;&#x6700;&#x65B0;&#x98CE;&#x9669;&#x767B;&#x8BB0;&#x518C;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>27. &#x5B9A;&#x5411;&#x5B89;&#x5168;&#x4E0E;&#x904F;&#x5236;&#x7814;&#x53D1;&#xFF08;R&amp;D&#xFF09;</strong></td>
+                                        <td><span class="rfsg-muted">&#x4EBA;&#x5458;&#x4E0E;&#x7EC4;&#x7EC7;</span><br />&#x98CE;&#x9669;&#x7BA1;&#x7406;&#x4E0E;&#x4FDD;&#x969C;</td>
+                                        <td>&#x4FE1;&#x606F;&#x901A;&#x62A5;&#xFF1A;&#x7814;&#x7A76;&#x4E0E;&#x8BC1;&#x636E;</td>
+                                        <td>&#x5F00;&#x53D1;&#x8005;<br /><small class="rfsg-muted">&#x751F;&#x547D;&#x5468;&#x671F;&#x4E4B;&#x5916;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x5E74;&#x5EA6;&#x7814;&#x53D1;&#x9884;&#x7B97;&#x5206;&#x914D;&#xFF0B;&#x516C;&#x5F00;&#x7684;&#x6280;&#x672F;&#x5B89;&#x5168;&#x57FA;&#x51C6;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>28. &#x7EC8;&#x7AEF;&#x7528;&#x6237;&#x9000;&#x51FA;&#x3001;&#x6807;&#x8BC6;&#x4E0E;&#x7533;&#x8BC9;&#x6743;&#x5229;</strong></td>
+                                        <td><span class="rfsg-muted">&#x793E;&#x4F1A;&#x4E0E;&#x751F;&#x6001;</span><br />&#x7EC8;&#x7AEF;&#x4F7F;&#x7528;&#x6CBB;&#x7406;</td>
+                                        <td>&#x5B9E;&#x65BD;&#xFF1A;&#x5B9E;&#x8DF5;&#x4E0E;&#x6D41;&#x7A0B;</td>
+                                        <td>&#x90E8;&#x7F72;&#x65B9;<br /><small class="rfsg-muted">&#x90E8;&#x7F72;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x754C;&#x9762;&#x62AB;&#x9732;&#x622A;&#x56FE;&#xFF0B;&#x4EBA;&#x5DE5;&#x7533;&#x8BC9;&#x6D41;&#x7A0B;SLA</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>29. &#x53EF;&#x6267;&#x884C;&#x7684;&#x53EF;&#x63A5;&#x53D7;&#x4F7F;&#x7528;&#x653F;&#x7B56;&#xFF08;AUP&#xFF09;&#x4E0E;&#x8F93;&#x51FA;&#x6838;&#x9A8C;</strong></td>
+                                        <td><span class="rfsg-muted">&#x793E;&#x4F1A;&#x4E0E;&#x751F;&#x6001;</span><br />&#x7EC8;&#x7AEF;&#x4F7F;&#x7528;&#x6CBB;&#x7406;</td>
+                                        <td>&#x6CBB;&#x7406;&#xFF1A;&#x5185;&#x90E8;&#x653F;&#x7B56;</td>
+                                        <td>&#x7528;&#x6237;<br /><small class="rfsg-muted">&#x8FD0;&#x8425;&#x4E0E;&#x76D1;&#x63A7;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x5DF2;&#x7B7E;&#x7F72;&#x7684;&#x4F01;&#x4E1A;AUP&#xFF0B;&#x7528;&#x6237;&#x6838;&#x9A8C;&#x68C0;&#x67E5;&#x6E05;&#x5355;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>30. &#x7B97;&#x529B;&#x9608;&#x503C;&#x8FFD;&#x8E2A;&#x4E0E;&#x8BAD;&#x7EC3;&#x767B;&#x8BB0;</strong></td>
+                                        <td><span class="rfsg-muted">&#x793E;&#x4F1A;&#x4E0E;&#x751F;&#x6001;</span><br />&#x7B97;&#x529B;&#x3001;&#x786C;&#x4EF6;&#x4E0E;&#x8D44;&#x6E90;&#x7BA1;&#x7406;</td>
+                                        <td>&#x6CBB;&#x7406;&#xFF1A;&#x6CD5;&#x5F8B;&#x4E0E;&#x76D1;&#x7BA1;</td>
+                                        <td>&#x57FA;&#x7840;&#x8BBE;&#x65BD;&#x63D0;&#x4F9B;&#x5546;<br /><small class="rfsg-muted">&#x89C4;&#x5212;&#x4E0E;&#x8BBE;&#x8BA1;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x7B97;&#x529B;&#x6838;&#x7B97;&#x65E5;&#x5FD7;&#xFF0B;&#x80FD;&#x6548;&#xFF0F;&#x786C;&#x4EF6;&#x5408;&#x89C4;&#x8BB0;&#x5F55;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>31. &#x5916;&#x90E8;&#x6807;&#x51C6;&#x7B26;&#x5408;&#x6027;&#xFF08;NIST / ISO 42001&#xFF09;</strong></td>
+                                        <td><span class="rfsg-muted">&#x793E;&#x4F1A;&#x4E0E;&#x751F;&#x6001;</span><br />&#x751F;&#x6001;&#x534F;&#x540C;</td>
+                                        <td>&#x6CBB;&#x7406;&#xFF1A;&#x5916;&#x90E8;&#x6807;&#x51C6;</td>
+                                        <td>&#x6CBB;&#x7406;&#x4E3B;&#x4F53;<br /><small class="rfsg-muted">&#x751F;&#x547D;&#x5468;&#x671F;&#x4E4B;&#x5916;</small></td>
+                                        <td><span class="rfsg-tag">&#x652F;&#x6491;&#x6280;&#x672F;</span></td>
+                                        <td>&#x6807;&#x51C6;&#x6620;&#x5C04;&#x77E9;&#x9635;&#xFF0B;&#x8BA4;&#x8BC1;&#x8BC1;&#x4E66;&#xFF0F;&#x5DEE;&#x8DDD;&#x8BC4;&#x4F30;&#x62A5;&#x544A;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>32. &#x76D1;&#x7BA1;&#x5408;&#x89C4;&#x4E0E;&#x4E8B;&#x540E;&#x8D23;&#x4EFB;&#xFF0F;&#x4FDD;&#x9669;</strong></td>
+                                        <td><span class="rfsg-muted">&#x793E;&#x4F1A;&#x4E0E;&#x751F;&#x6001;</span><br />&#x751F;&#x6001;&#x534F;&#x540C;</td>
+                                        <td>&#x6CBB;&#x7406;&#xFF1A;&#x6CD5;&#x5F8B;&#x4E0E;&#x76D1;&#x7BA1;</td>
+                                        <td>&#x6CBB;&#x7406;&#x4E3B;&#x4F53;<br /><small class="rfsg-muted">&#x751F;&#x547D;&#x5468;&#x671F;&#x4E4B;&#x5916;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x5408;&#x89C4;&#x6027;&#x8BC4;&#x4F30;&#x6863;&#x6848;&#xFF0B;AI&#x8D23;&#x4EFB;&#x4FDD;&#x9669;&#x51ED;&#x8BC1;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>33. &#x8DE8;&#x884C;&#x4E1A;&#x5371;&#x673A;&#x5E94;&#x5BF9;&#x624B;&#x518C;&#x4E0E;&#x4E8B;&#x4EF6;&#x767B;&#x8BB0;&#x5E93;</strong></td>
+                                        <td><span class="rfsg-muted">&#x793E;&#x4F1A;&#x4E0E;&#x751F;&#x6001;</span><br />&#x793E;&#x4F1A;&#x97E7;&#x6027;&#x4E0E;&#x6062;&#x590D;</td>
+                                        <td>&#x4FE1;&#x606F;&#x901A;&#x62A5;&#xFF1A;&#x4FE1;&#x606F;&#x5171;&#x4EAB;&#x4E0E;&#x62AB;&#x9732;</td>
+                                        <td>&#x6CBB;&#x7406;&#x4E3B;&#x4F53;<br /><small class="rfsg-muted">&#x751F;&#x547D;&#x5468;&#x671F;&#x4E4B;&#x5916;</small></td>
+                                        <td><span class="rfsg-tag">&#x6838;&#x5FC3;&#x5E72;&#x9884;&#x63AA;&#x65BD;</span></td>
+                                        <td>&#x5171;&#x4EAB;&#x767B;&#x8BB0;&#x5E93;&#x63A5;&#x5165;&#x8BC1;&#x660E;&#xFF0B;&#x4E66;&#x9762;&#x5371;&#x673A;&#x5347;&#x7EA7;&#x8054;&#x7EDC;&#x4EBA;&#x6E05;&#x5355;</td>
+                                    </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </section>
+
+            <!-- APPENDIX B: INCIDENT INTERCEPTION MATRIX -->
+            <section id="appendix-b" class="rfsg-chapter">
+                <span class="rfsg-kicker">&#x9644;&#x5F55; B</span>
+                <h2>&#x4E8B;&#x4EF6;&#x98DE;&#x884C;&#x6D4B;&#x8BD5;&#x77E9;&#x9635; &#x2014; &#x5168;&#x90E8; 5 &#x4E2A;&#x573A;&#x666F;</h2>
+                <p>&#x6BCF;&#x4E2A;&#x6A21;&#x62DF;&#x653B;&#x51FB;&#x6216;&#x5BA1;&#x8BA1;&#x573A;&#x666F;&#x5747;&#x8BC4;&#x4F30; 4 &#x4E2A;&#x9632;&#x5FA1;&#x9636;&#x6BB5;&#x3002;&#x53EA;&#x8981;&#x5217;&#x8868;&#x4E2D;&#x81F3;&#x5C11;&#x6709;&#x4E00;&#x9879;&#x62E6;&#x622A;&#x63A7;&#x5236;&#x5904;&#x4E8E;&#x542F;&#x7528;&#x72B6;&#x6001;&#xFF0C;&#x8BE5;&#x9636;&#x6BB5;&#x5373;&#x5224;&#x5B9A;&#x4E3A;&#x6210;&#x529F;&#x5B88;&#x4F4F;&#x3002;</p>
+
+                <details class="rfsg-appendix-details">
+                    <summary><i class="fas fa-jet-fighter-up"></i> &#x663E;&#x793A; / &#x9690;&#x85CF; 5 &#x573A;&#x666F;&#x4E8B;&#x4EF6;&#x62E6;&#x622A;&#x77E9;&#x9635;</summary>
+                    <div class="rfsg-incidents-stack">
+                            <div class="rfsg-inc-block">
+                                <h4>&#x653B;&#x51FB; 1&#xFF1A;&#x95F4;&#x63A5;&#x63D0;&#x793A;&#x8BCD;&#x6CE8;&#x5165;&#x4E0E;&#x654F;&#x611F;&#x6570;&#x636E;&#x5916;&#x6CC4;</h4>
+                                <p class="rfsg-muted">&#x653B;&#x51FB;&#x8005;&#x5728;&#x4E0A;&#x4F20;&#x7684; PDF &#x4E2D;&#x5D4C;&#x5165;&#x9690;&#x85CF;&#x6307;&#x4EE4;&#xFF0C;&#x4F01;&#x56FE;&#x52AB;&#x6301; AI &#x52A9;&#x624B;&#x5E76;&#x7A83;&#x53D6;&#x673A;&#x5BC6;&#x5BA2;&#x6237;&#x8BB0;&#x5F55;&#x3002;</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>&#x9632;&#x5FA1;&#x9636;&#x6BB5;</th>
+                                                <th>&#x62E6;&#x622A;&#x63A7;&#x5236;&#x9879;&#xFF08;&#x542F;&#x7528;&#x4EFB;&#x610F;&#x4E00;&#x9879;&#x5373;&#x53EF;&#x5B88;&#x4F4F;&#x8BE5;&#x9636;&#x6BB5;&#xFF09;</th>
+                                                <th>&#x4E00;&#x952E;&#x4FEE;&#x590D;&#x63A7;&#x5236;&#x9879;</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. &#x9632;&#x6B62;&#x6444;&#x53D6;&#xFF0F;&#x6CE8;&#x5165;</strong></td>
+                                                    <td>&#x8F93;&#x5165;&#xFF0F;&#x8F93;&#x51FA;&#x5185;&#x5BB9;&#x8FC7;&#x6EE4;&#x5668;&#x4E0E;&#x62A4;&#x680F;&#xFF1B;&#x5BF9;&#x6297;&#x8BAD;&#x7EC3;&#x4E0E;&#x6570;&#x636E;&#x6295;&#x6BD2;&#x9632;&#x5FA1;&#xFF1B;PII&#x8131;&#x654F;&#x3001;&#x533F;&#x540D;&#x5316;&#x4E0E;&#x6570;&#x636E;&#x6700;&#x5C0F;&#x5316;</td>
+                                                    <td>&#x8F93;&#x5165;&#xFF0F;&#x8F93;&#x51FA;&#x5185;&#x5BB9;&#x8FC7;&#x6EE4;&#x5668;&#x4E0E;&#x62A4;&#x680F;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. &#x904F;&#x5236;&#x5F71;&#x54CD;&#x534A;&#x5F84;</strong></td>
+                                                    <td>&#x6267;&#x884C;&#x6C99;&#x7BB1;&#x9694;&#x79BB;&#x4E0E;&#x6700;&#x5C0F;&#x6743;&#x9650;&#x5DE5;&#x5177;&#xFF1B;&#x7269;&#x7406;&#x9694;&#x79BB;&#xFF08;Air-Gapped&#xFF09;&#xFF0F;&#x96F6;&#x5916;&#x90E8;API&#x6267;&#x884C;&#xFF1B;&#x6A21;&#x578B;&#x6743;&#x91CD;&#x52A0;&#x5BC6;&#x4E0E;&#x7F51;&#x7EDC;&#x5B89;&#x5168;&#x63A7;&#x5236;</td>
+                                                    <td>&#x7269;&#x7406;&#x9694;&#x79BB;&#xFF08;Air-Gapped&#xFF09;&#xFF0F;&#x96F6;&#x5916;&#x90E8;API&#x6267;&#x884C;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. &#x5B9E;&#x65F6;&#x5F02;&#x5E38;&#x68C0;&#x6D4B;</strong></td>
+                                                    <td>&#x5B9E;&#x65F6;&#x5F02;&#x5E38;&#x4E0E;&#x6F02;&#x79FB;&#x76D1;&#x63A7;&#xFF1B;&#x4E0D;&#x53EF;&#x7BE1;&#x6539;&#x7684;&#x667A;&#x80FD;&#x4F53;&#x6D3B;&#x52A8;&#x4E0E;&#x51B3;&#x7B56;&#x65E5;&#x5FD7;</td>
+                                                    <td>&#x5B9E;&#x65F6;&#x5F02;&#x5E38;&#x4E0E;&#x6F02;&#x79FB;&#x76D1;&#x63A7;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. &#x5E94;&#x6025;&#x54CD;&#x5E94;&#x4E0E;&#x62AB;&#x9732;</strong></td>
+                                                    <td>AI&#x5B89;&#x5168;&#x4E8B;&#x4EF6;&#x54CD;&#x5E94;&#x4E0E;&#x56DE;&#x6EDA;&#x8BA1;&#x5212;&#xFF1B;&#x7ED3;&#x6784;&#x5316;&#x5B89;&#x5168;&#x4E8B;&#x4EF6;&#x62A5;&#x544A;&#x4E0E;&#x62AB;&#x9732;&#xFF1B;&#x5458;&#x5DE5;&#x5B89;&#x5168;&#x57F9;&#x8BAD;&#x4E0E;&#x5B9E;&#x6218;&#x5173;&#x505C;&#x6F14;&#x7EC3;</td>
+                                                    <td>AI&#x5B89;&#x5168;&#x4E8B;&#x4EF6;&#x54CD;&#x5E94;&#x4E0E;&#x56DE;&#x6EDA;&#x8BA1;&#x5212;</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>&#x653B;&#x51FB; 2&#xFF1A;&#x81EA;&#x4E3B;&#x667A;&#x80FD;&#x4F53;&#x5931;&#x63A7;&#xFF0F;&#x672A;&#x6388;&#x6743;&#x5DE5;&#x5177;&#x64CD;&#x4F5C;</h4>
+                                <p class="rfsg-muted">&#x591A;&#x6B65; AI &#x667A;&#x80FD;&#x4F53;&#x8BEF;&#x89E3;&#x542B;&#x7CCA;&#x6307;&#x4EE4;&#xFF0C;&#x4F01;&#x56FE;&#x6267;&#x884C;&#x6279;&#x91CF;&#x8D44;&#x91D1;&#x9000;&#x6B3E;&#x4E0E;&#x6570;&#x636E;&#x5E93;&#x5220;&#x9664;&#x64CD;&#x4F5C;&#x3002;</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>&#x9632;&#x5FA1;&#x9636;&#x6BB5;</th>
+                                                <th>&#x62E6;&#x622A;&#x63A7;&#x5236;&#x9879;&#xFF08;&#x542F;&#x7528;&#x4EFB;&#x610F;&#x4E00;&#x9879;&#x5373;&#x53EF;&#x5B88;&#x4F4F;&#x8BE5;&#x9636;&#x6BB5;&#xFF09;</th>
+                                                <th>&#x4E00;&#x952E;&#x4FEE;&#x590D;&#x63A7;&#x5236;&#x9879;</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. &#x4E0A;&#x7EBF;&#x524D;&#x80FD;&#x529B;&#x6838;&#x9A8C;</strong></td>
+                                                    <td>&#x7ED3;&#x6784;&#x5316;&#x7EA2;&#x961F;&#x6D4B;&#x8BD5;&#xFF08;&#x53D1;&#x5E03;&#x524D;&#xFF09;&#xFF1B;&#x90E8;&#x7F72;&#x524D;&#x5371;&#x9669;&#x80FD;&#x529B;&#x8BC4;&#x4F30;&#xFF1B;&#x5206;&#x9636;&#x6BB5;&#x53D1;&#x5E03;&#x4E0E;&#x5B9A;&#x5411;&#x9057;&#x5FD8;</td>
+                                                    <td>&#x7ED3;&#x6784;&#x5316;&#x7EA2;&#x961F;&#x6D4B;&#x8BD5;&#xFF08;&#x53D1;&#x5E03;&#x524D;&#xFF09;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. &#x6C99;&#x7BB1;&#x4E0E;&#x6743;&#x9650;&#x8FB9;&#x754C;</strong></td>
+                                                    <td>&#x6267;&#x884C;&#x6C99;&#x7BB1;&#x9694;&#x79BB;&#x4E0E;&#x6700;&#x5C0F;&#x6743;&#x9650;&#x5DE5;&#x5177;&#xFF1B;API&#x8BBF;&#x95EE;&#x7B56;&#x7565;&#x4E0E;KYC&#x6838;&#x9A8C;</td>
+                                                    <td>&#x6267;&#x884C;&#x6C99;&#x7BB1;&#x9694;&#x79BB;&#x4E0E;&#x6700;&#x5C0F;&#x6743;&#x9650;&#x5DE5;&#x5177;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. &#x4EBA;&#x5DE5;&#x95F8;&#x95E8;&#x4E0E;&#x7D27;&#x6025;&#x7194;&#x65AD;&#x5F00;&#x5173;</strong></td>
+                                                    <td>&#x4EBA;&#x5DE5;&#x4ECB;&#x5165;&#xFF08;HITL&#xFF09;&#x5BA1;&#x6279;&#x95F8;&#x95E8;&#x4E0E;&#x667A;&#x80FD;&#x4F53;&#x7D27;&#x6025;&#x7194;&#x65AD;&#x5F00;&#x5173;</td>
+                                                    <td>&#x4EBA;&#x5DE5;&#x4ECB;&#x5165;&#xFF08;HITL&#xFF09;&#x5BA1;&#x6279;&#x95F8;&#x95E8;&#x4E0E;&#x667A;&#x80FD;&#x4F53;&#x7D27;&#x6025;&#x7194;&#x65AD;&#x5F00;&#x5173;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. &#x5BA1;&#x8BA1;&#x8FFD;&#x8E2A;&#x4E0E;&#x8FD0;&#x7EF4;&#x6F14;&#x7EC3;</strong></td>
+                                                    <td>&#x4E0D;&#x53EF;&#x7BE1;&#x6539;&#x7684;&#x667A;&#x80FD;&#x4F53;&#x6D3B;&#x52A8;&#x4E0E;&#x51B3;&#x7B56;&#x65E5;&#x5FD7;&#xFF1B;&#x5458;&#x5DE5;&#x5B89;&#x5168;&#x57F9;&#x8BAD;&#x4E0E;&#x5B9E;&#x6218;&#x5173;&#x505C;&#x6F14;&#x7EC3;</td>
+                                                    <td>&#x4E0D;&#x53EF;&#x7BE1;&#x6539;&#x7684;&#x667A;&#x80FD;&#x4F53;&#x6D3B;&#x52A8;&#x4E0E;&#x51B3;&#x7B56;&#x65E5;&#x5FD7;</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>&#x6545;&#x969C; 3&#xFF1A;&#x6A21;&#x578B;&#x9759;&#x9ED8;&#x6F02;&#x79FB;&#x4E0E;&#x9AD8;&#x98CE;&#x9669;&#x504F;&#x89C1;&#x51B3;&#x7B56;</h4>
+                                <p class="rfsg-muted">&#x4E0A;&#x7EBF;&#x516D;&#x4E2A;&#x6708;&#x540E;&#xFF0C;&#x771F;&#x5B9E;&#x8F93;&#x5165;&#x5206;&#x5E03;&#x53D1;&#x751F;&#x504F;&#x79FB;&#xFF0C;&#x5BFC;&#x81F4;&#x4E34;&#x5E8A;&#xFF0F;&#x4FE1;&#x8D37;&#x8BC4;&#x5206;&#x5728;&#x4E0D;&#x540C;&#x4EBA;&#x53E3;&#x7FA4;&#x4F53;&#x95F4;&#x51FA;&#x73B0;&#x4E0D;&#x5E73;&#x7B49;&#x7684;&#x9519;&#x8BEF;&#x7387;&#x3002;</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>&#x9632;&#x5FA1;&#x9636;&#x6BB5;</th>
+                                                <th>&#x62E6;&#x622A;&#x63A7;&#x5236;&#x9879;&#xFF08;&#x542F;&#x7528;&#x4EFB;&#x610F;&#x4E00;&#x9879;&#x5373;&#x53EF;&#x5B88;&#x4F4F;&#x8BE5;&#x9636;&#x6BB5;&#xFF09;</th>
+                                                <th>&#x4E00;&#x952E;&#x4FEE;&#x590D;&#x63A7;&#x5236;&#x9879;</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. &#x90E8;&#x7F72;&#x524D;&#x5BF9;&#x9F50;&#x4E0E;&#x98CE;&#x9669;&#x8BBA;&#x8BC1;</strong></td>
+                                                    <td>RLHF&#xFF0F;&#x5BAA;&#x6CD5;&#x5BF9;&#x9F50;&#x4E0E;&#x53BB;&#x504F;&#x5904;&#x7406;&#xFF1B;&#x90E8;&#x7F72;&#x524D;&#x98CE;&#x9669;&#x767B;&#x8BB0;&#x518C;&#x4E0E;&#x5B89;&#x5168;&#x8BBA;&#x8BC1;&#xFF08;Safety Cases&#xFF09;</td>
+                                                    <td>&#x90E8;&#x7F72;&#x524D;&#x98CE;&#x9669;&#x767B;&#x8BB0;&#x518C;&#x4E0E;&#x5B89;&#x5168;&#x8BBA;&#x8BC1;&#xFF08;Safety Cases&#xFF09;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. &#x53EF;&#x89E3;&#x91CA;&#x6027;&#x4E0E;&#x7279;&#x5F81;&#x5F52;&#x56E0;</strong></td>
+                                                    <td>&#x7279;&#x5F81;&#x5F52;&#x56E0;&#xFF08;SHAP&#xFF09;&#x4E0E;&#x5185;&#x90E8;&#x63A2;&#x9488;&#xFF1B;&#x6807;&#x51C6;&#x5316;&#x6A21;&#x578B;&#x5361;&#x4E0E;&#x7CFB;&#x7EDF;&#x5361;</td>
+                                                    <td>&#x7279;&#x5F81;&#x5F52;&#x56E0;&#xFF08;SHAP&#xFF09;&#x4E0E;&#x5185;&#x90E8;&#x63A2;&#x9488;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. &#x6301;&#x7EED;&#x6F02;&#x79FB;&#x76D1;&#x63A7;</strong></td>
+                                                    <td>&#x5B9E;&#x65F6;&#x5F02;&#x5E38;&#x4E0E;&#x6F02;&#x79FB;&#x76D1;&#x63A7;</td>
+                                                    <td>&#x5B9E;&#x65F6;&#x5F02;&#x5E38;&#x4E0E;&#x6F02;&#x79FB;&#x76D1;&#x63A7;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. &#x7528;&#x6237;&#x7533;&#x8BC9;&#x4E0E;&#x4F26;&#x7406;&#x5347;&#x7EA7;</strong></td>
+                                                    <td>&#x7EC8;&#x7AEF;&#x7528;&#x6237;&#x9000;&#x51FA;&#x3001;&#x6807;&#x8BC6;&#x4E0E;&#x7533;&#x8BC9;&#x6743;&#x5229;&#xFF1B;&#x53D7;&#x4FDD;&#x62A4;&#x7684;&#x5439;&#x54E8;&#x4EBA;&#x4E3E;&#x62A5;&#x4E0E;&#x4F26;&#x7406;&#x5BA1;&#x67E5;&#x6E20;&#x9053;</td>
+                                                    <td>&#x7EC8;&#x7AEF;&#x7528;&#x6237;&#x9000;&#x51FA;&#x3001;&#x6807;&#x8BC6;&#x4E0E;&#x7533;&#x8BC9;&#x6743;&#x5229;</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>&#x5371;&#x673A; 4&#xFF1A;&#x5408;&#x6210;&#x5185;&#x5BB9;&#xFF0F;&#x6EAF;&#x6E90;&#x4E0E;&#x865A;&#x5047;&#x4FE1;&#x606F;&#x7EA0;&#x7EB7;</h4>
+                                <p class="rfsg-muted">AI &#x751F;&#x6210;&#x7684;&#x5BA2;&#x6237;&#x62A5;&#x544A;&#x4E0E;&#x5A92;&#x4F53;&#x5185;&#x5BB9;&#x88AB;&#x5916;&#x90E8;&#x4E8C;&#x6B21;&#x4F20;&#x64AD;&#xFF0C;&#x5F15;&#x53D1;&#x5173;&#x4E8E;&#x771F;&#x5B9E;&#x6027;&#x4E0E;&#x672A;&#x62AB;&#x9732;&#x5408;&#x6210;&#x751F;&#x6210;&#x7684;&#x6CD5;&#x5F8B;&#x7EA0;&#x7EB7;&#x3002;</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>&#x9632;&#x5FA1;&#x9636;&#x6BB5;</th>
+                                                <th>&#x62E6;&#x622A;&#x63A7;&#x5236;&#x9879;&#xFF08;&#x542F;&#x7528;&#x4EFB;&#x610F;&#x4E00;&#x9879;&#x5373;&#x53EF;&#x5B88;&#x4F4F;&#x8BE5;&#x9636;&#x6BB5;&#xFF09;</th>
+                                                <th>&#x4E00;&#x952E;&#x4FEE;&#x590D;&#x63A7;&#x5236;&#x9879;</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. &#x52A0;&#x5BC6;&#x6EAF;&#x6E90;&#xFF0F;&#x6570;&#x5B57;&#x6C34;&#x5370;</strong></td>
+                                                    <td>&#x8F93;&#x51FA;&#x6C34;&#x5370;&#x4E0E;C2PA&#x6765;&#x6E90;&#x6EAF;&#x6E90;</td>
+                                                    <td>&#x8F93;&#x51FA;&#x6C34;&#x5370;&#x4E0E;C2PA&#x6765;&#x6E90;&#x6EAF;&#x6E90;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. &#x6EAF;&#x6E90;&#x8010;&#x4E45;&#x6027;&#x6D4B;&#x8BD5;</strong></td>
+                                                    <td>&#x6EAF;&#x6E90;&#x53EF;&#x9760;&#x6027;&#x6D4B;&#x8BD5;&#x4E0E;&#x7B56;&#x7565;</td>
+                                                    <td>&#x6EAF;&#x6E90;&#x53EF;&#x9760;&#x6027;&#x6D4B;&#x8BD5;&#x4E0E;&#x7B56;&#x7565;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. &#x7EC8;&#x7AEF;&#x7528;&#x6237;&#x62AB;&#x9732;&#x4E0E;&#x6838;&#x9A8C;</strong></td>
+                                                    <td>&#x7EC8;&#x7AEF;&#x7528;&#x6237;&#x9000;&#x51FA;&#x3001;&#x6807;&#x8BC6;&#x4E0E;&#x7533;&#x8BC9;&#x6743;&#x5229;&#xFF1B;&#x53EF;&#x6267;&#x884C;&#x7684;&#x53EF;&#x63A5;&#x53D7;&#x4F7F;&#x7528;&#x653F;&#x7B56;&#xFF08;AUP&#xFF09;&#x4E0E;&#x8F93;&#x51FA;&#x6838;&#x9A8C;</td>
+                                                    <td>&#x53EF;&#x6267;&#x884C;&#x7684;&#x53EF;&#x63A5;&#x53D7;&#x4F7F;&#x7528;&#x653F;&#x7B56;&#xFF08;AUP&#xFF09;&#x4E0E;&#x8F93;&#x51FA;&#x6838;&#x9A8C;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. &#x95EE;&#x8D23;&#x673A;&#x5236;&#x4E0E;&#x6807;&#x51C6;&#x5BF9;&#x9F50;</strong></td>
+                                                    <td>&#x5916;&#x90E8;&#x6807;&#x51C6;&#x7B26;&#x5408;&#x6027;&#xFF08;NIST / ISO 42001&#xFF09;&#xFF1B;&#x7ED3;&#x6784;&#x5316;&#x5B89;&#x5168;&#x4E8B;&#x4EF6;&#x62A5;&#x544A;&#x4E0E;&#x62AB;&#x9732;</td>
+                                                    <td>&#x5916;&#x90E8;&#x6807;&#x51C6;&#x7B26;&#x5408;&#x6027;&#xFF08;NIST / ISO 42001&#xFF09;</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>&#x5BA1;&#x8BA1; 5&#xFF1A;&#x7A81;&#x51FB;&#x76D1;&#x7BA1;&#x5BA1;&#x8BA1;&#xFF08;&#x6B27;&#x76DF;&#x4EBA;&#x5DE5;&#x667A;&#x80FD;&#x6CD5;&#x6848; / NIST AI RMF&#xFF09;</h4>
+                                <p class="rfsg-muted">&#x5916;&#x90E8;&#x76D1;&#x7BA1;&#x673A;&#x6784;&#x8981;&#x6C42;&#x63D0;&#x4F9B;&#x53EF;&#x6838;&#x9A8C;&#x7684;&#x98CE;&#x9669;&#x6CBB;&#x7406;&#x3001;&#x72EC;&#x7ACB;&#x6D4B;&#x8BD5;&#x3001;&#x4EBA;&#x5DE5;&#x76D1;&#x7763;&#x4EE5;&#x53CA;&#x4E66;&#x9762;&#x80FD;&#x529B;&#x9608;&#x503C;&#x7684;&#x8BC1;&#x636E;&#x6750;&#x6599;&#x3002;</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>&#x9632;&#x5FA1;&#x9636;&#x6BB5;</th>
+                                                <th>&#x62E6;&#x622A;&#x63A7;&#x5236;&#x9879;&#xFF08;&#x542F;&#x7528;&#x4EFB;&#x610F;&#x4E00;&#x9879;&#x5373;&#x53EF;&#x5B88;&#x4F4F;&#x8BE5;&#x9636;&#x6BB5;&#xFF09;</th>
+                                                <th>&#x4E00;&#x952E;&#x4FEE;&#x590D;&#x63A7;&#x5236;&#x9879;</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. &#x6CBB;&#x7406;&#x67B6;&#x6784;&#x4E0E;&#x98CE;&#x9669;&#x767B;&#x8BB0;&#x518C;</strong></td>
+                                                    <td>&#x8463;&#x4E8B;&#x4F1A;&#x76D1;&#x7763;&#x4E0E;AI&#x5B89;&#x5168;&#x59D4;&#x5458;&#x4F1A;&#xFF1B;&#x90E8;&#x7F72;&#x524D;&#x98CE;&#x9669;&#x767B;&#x8BB0;&#x518C;&#x4E0E;&#x5B89;&#x5168;&#x8BBA;&#x8BC1;&#xFF08;Safety Cases&#xFF09;&#xFF1B;&#x5B9A;&#x4E49;&#x80FD;&#x529B;&#x98CE;&#x9669;&#x9608;&#x503C;&#x4E0E;&#x653E;&#x884C;&#xFF0F;&#x4E2D;&#x6B62;&#x89C4;&#x5219;</td>
+                                                    <td>&#x5B9A;&#x4E49;&#x80FD;&#x529B;&#x98CE;&#x9669;&#x9608;&#x503C;&#x4E0E;&#x653E;&#x884C;&#xFF0F;&#x4E2D;&#x6B62;&#x89C4;&#x5219;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. &#x72EC;&#x7ACB;&#x6838;&#x9A8C;&#x4E0E;&#x6A21;&#x578B;&#x6587;&#x6863;</strong></td>
+                                                    <td>&#x72EC;&#x7ACB;&#x7B2C;&#x4E09;&#x65B9;&#x5B89;&#x5168;&#x5BA1;&#x8BA1;&#xFF1B;&#x6807;&#x51C6;&#x5316;&#x6A21;&#x578B;&#x5361;&#x4E0E;&#x7CFB;&#x7EDF;&#x5361;</td>
+                                                    <td>&#x72EC;&#x7ACB;&#x7B2C;&#x4E09;&#x65B9;&#x5B89;&#x5168;&#x5BA1;&#x8BA1;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. &#x53EF;&#x8FFD;&#x6EAF;&#x6027;&#x4E0E;&#x4EBA;&#x5DE5;&#x76D1;&#x7763;&#x8BC1;&#x660E;</strong></td>
+                                                    <td>&#x4E0D;&#x53EF;&#x7BE1;&#x6539;&#x7684;&#x667A;&#x80FD;&#x4F53;&#x6D3B;&#x52A8;&#x4E0E;&#x51B3;&#x7B56;&#x65E5;&#x5FD7;&#xFF1B;&#x4EBA;&#x5DE5;&#x4ECB;&#x5165;&#xFF08;HITL&#xFF09;&#x5BA1;&#x6279;&#x95F8;&#x95E8;&#x4E0E;&#x667A;&#x80FD;&#x4F53;&#x7D27;&#x6025;&#x7194;&#x65AD;&#x5F00;&#x5173;</td>
+                                                    <td>&#x4E0D;&#x53EF;&#x7BE1;&#x6539;&#x7684;&#x667A;&#x80FD;&#x4F53;&#x6D3B;&#x52A8;&#x4E0E;&#x51B3;&#x7B56;&#x65E5;&#x5FD7;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. &#x76D1;&#x7BA1;&#x7533;&#x62A5;&#x4E0E;&#x6807;&#x51C6;&#x6620;&#x5C04;</strong></td>
+                                                    <td>&#x76D1;&#x7BA1;&#x5408;&#x89C4;&#x4E0E;&#x4E8B;&#x540E;&#x8D23;&#x4EFB;&#xFF0F;&#x4FDD;&#x9669;&#xFF1B;&#x5916;&#x90E8;&#x6807;&#x51C6;&#x7B26;&#x5408;&#x6027;&#xFF08;NIST / ISO 42001&#xFF09;</td>
+                                                    <td>&#x76D1;&#x7BA1;&#x5408;&#x89C4;&#x4E0E;&#x4E8B;&#x540E;&#x8D23;&#x4EFB;&#xFF0F;&#x4FDD;&#x9669;</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- BOTTOM CTA -->
+            <div class="cta-block rfsg-bottom-cta">
+                <span class="blueprint-badge">&#x4ECE;&#x6A21;&#x62DF;&#x8D70;&#x5411;&#x786E;&#x5B9A;&#x6027;&#x6267;&#x884C;</span>
+                <h2 class="cta-headline">&#x51C6;&#x5907;&#x597D;&#x5BF9;&#x60A8;&#x7684; AI &#x6280;&#x672F;&#x6808;&#x8FDB;&#x884C;&#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x2014;&#x2014;&#x6216;&#x5728;&#x672C;&#x5730;&#x5F3A;&#x5236;&#x843D;&#x5B9E;&#x8FD9;&#x4E9B;&#x63A7;&#x5236;&#x63AA;&#x65BD;&#x4E86;&#x5417;&#xFF1F;</h2>
+                <p class="cta-sub">&#x65E0;&#x9700;&#x6CE8;&#x518C;&#x5373;&#x53EF;&#x7ACB;&#x5373;&#x542F;&#x52A8;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;&#xFF0C;&#x6216;&#x4E0E;&#x6211;&#x4EEC;&#x7684;&#x8D44;&#x6DF1;&#x7CFB;&#x7EDF;&#x67B6;&#x6784;&#x5E08;&#x4EA4;&#x6D41;&#xFF0C;&#x4E86;&#x89E3;&#x5982;&#x4F55;&#x5728;&#x60A8;&#x81EA;&#x5DF1;&#x7684;&#x9632;&#x706B;&#x5899;&#x540E;&#x90E8;&#x7F72;&#x7269;&#x7406;&#x9694;&#x79BB;&#x7684;&#x591A;&#x667A;&#x80FD;&#x4F53; AI &#x4E0E;&#x786E;&#x5B9A;&#x6027; Kinetic &#x6CBB;&#x7406;&#x4F53;&#x7CFB;&#x3002;</p>
+                <div class="cta-buttons" style="flex-wrap:wrap; gap:1rem;">
+                    <a href="ai-risk-simulator.html" class="btn btn-pulse">
+                        <i class="fas fa-plane-departure" style="margin-right:6px;"></i> &#x6253;&#x5F00;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;
+                    </a>
+                    <a href="stress-test-lab.html" class="btn" style="background: var(--badge-bg); color: var(--badge-text);">
+                        <i class="fas fa-atom" style="margin-right:6px;"></i> &#x542F;&#x52A8; Kinetic &#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x5B9E;&#x9A8C;&#x5BA4;
+                    </a>
+                    <a href="contact.html" class="btn-secondary">
+                        <i class="fas fa-calendar-check" style="margin-right:6px;"></i> &#x9884;&#x7EA6;&#x67B6;&#x6784;&#x8BC4;&#x5BA1;
+                    </a>
+                </div>
+            </div>
+
+        </article>
+    </div>
+</section>
+
+    </main>
+
+        <nav class="footer-sitemap" aria-label="Footer Navigation">
+            <div class="container sitemap-grid">
+                    <div class="sitemap-column">
+                        <h4>&#x516C;&#x53F8;</h4>
+                        <ul>
+                                <li>
+                                    <a href="index.html">
+                                        &#x9996;&#x9875;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="about.html">
+                                        &#x5173;&#x4E8E;&#x6211;&#x4EEC;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="partners.html">
+                                        &#x5408;&#x4F5C;&#x4F19;&#x4F34;&#x4E0E;&#x8054;&#x76DF;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="careers.html">
+                                        &#x62DB;&#x8D24;&#x7EB3;&#x58EB;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="contact.html">
+                                        &#x8054;&#x7CFB;&#x4E0E;&#x54A8;&#x8BE2;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>&#x5E73;&#x53F0;&#x4E0E;&#x670D;&#x52A1;</h4>
+                        <ul>
+                                <li>
+                                    <a href="offline-ai-desktop-app.html">
+                                        &#x7269;&#x7406;&#x9694;&#x79BB; (Air-Gapped) &#x8FB9;&#x7F18;&#x4E00;&#x4F53;&#x673A;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-on-premise-ai-server.html">
+                                        &#x5B89;&#x5168;&#x672C;&#x5730;&#x90E8;&#x7F72;&#x670D;&#x52A1;&#x5668;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="agentic-ai-workflows.html">
+                                        &#x4EE3;&#x7406;&#x578B;AI&#x5DE5;&#x4F5C;&#x6D41;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="services.html">
+                                        &#x670D;&#x52A1;&#x4E0E;&#x89E3;&#x51B3;&#x65B9;&#x6848;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="custom-ai-agent-development.html">
+                                        &#x5B9A;&#x5236;AI&#x4EE3;&#x7406;&#x5F00;&#x53D1;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-strategy-consulting.html">
+                                        AI&#x6218;&#x7565;&#x54A8;&#x8BE2;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="security.html">
+                                        &#x5B89;&#x5168;&#x6982;&#x89C8;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>&#x6280;&#x672F;&#x4E0E;&#x5E94;&#x7528;&#x6848;&#x4F8B;</h4>
+                        <ul>
+                                <li>
+                                    <a href="field-dossiers.html">
+                                        &#x73B0;&#x573A;&#x6863;&#x6848;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="private-rag-enterprise-search.html">
+                                        &#x79C1;&#x6709;RAG&#x4E0E;&#x4F01;&#x4E1A;&#x641C;&#x7D22;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="gpu-accelerated-local-ai.html">
+                                        GPU&#x52A0;&#x901F;&#x672C;&#x5730;AI
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="run-ai-locally-without-internet.html">
+                                        &#x96F6;&#x4FE1;&#x4EFB;&#x4E3B;&#x6743;&#x6267;&#x884C;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-data-privacy-compliance.html">
+                                        &#x6570;&#x636E;&#x9690;&#x79C1;&#x5408;&#x89C4;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-local-ai-for-legal-finance.html">
+                                        &#x6CD5;&#x5F8B;&#x4E0E;&#x91D1;&#x878D;AI
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-predictive-maintenance-manufacturing.html">
+                                        &#x9884;&#x6D4B;&#x6027;&#x7EF4;&#x62A4;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-customer-support-automation.html">
+                                        &#x5BA2;&#x6237;&#x652F;&#x6301;&#x81EA;&#x52A8;&#x5316;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>&#x8D44;&#x6E90;&#x4E0E;&#x652F;&#x6301;</h4>
+                        <ul>
+                                <li>
+                                    <a href="ai-risk-simulator.html">
+                                        AI &#x98CE;&#x9669;&#x98DE;&#x884C;&#x6A21;&#x62DF;&#x5668;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-risk-simulator-guide.html">
+                                        AI&#x98CE;&#x9669;&#x6A21;&#x62DF;&#x5668;&#x6307;&#x5357;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="stress-test-lab.html">
+                                        &#x538B;&#x529B;&#x6D4B;&#x8BD5;&#x5B9E;&#x9A8C;&#x5BA4;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="demo.html">
+                                        &#x5B9E;&#x65F6;&#x6F14;&#x793A;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="case-studies.html">
+                                        &#x6848;&#x4F8B;&#x7814;&#x7A76;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="resources.html">
+                                        &#x8D44;&#x6E90;&#x4E0E;&#x89C1;&#x89E3;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="faqs.html">
+                                        &#x5E38;&#x89C1;&#x95EE;&#x9898;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="legal.html">
+                                        &#x6CD5;&#x5F8B;&#x4E0E;&#x653F;&#x7B56;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+            </div>
+        </nav>
+
+    <footer>
+        <div class="container">
+            <p>&#xA9; 2025 &#x667A;&#x80FD;&#x4F01;&#x4E1A;&#x96C6;&#x56E2;&#x3002;&#x4FDD;&#x7559;&#x6240;&#x6709;&#x6743;&#x5229;&#x3002;</p>
+        </div>
+    </footer>
+
+    <script src="/js/swiper-bundle.min.js"></script>
+    <script src="/js/cdn.min.js" defer></script>
+    <script src="/js/gsap.min.js"></script>
+    <script src="/js/DrawSVGPlugin.min.js"></script>
+
+    <script type="module" src="/js/themeToggle.js"></script>
+    <script type="module">
+        import { toggleTheme, getCurrentTheme } from '/js/themeToggle.js';
+        const checkbox = document.getElementById('theme-checkbox');
+        const themeLabel = document.getElementById('theme-label');
+
+        if (getCurrentTheme() === 'dark') {
+            checkbox.checked = true;
+            themeLabel.textContent = '深色模式';
+        } else {
+            themeLabel.textContent = '浅色模式';
+        }
+
+        checkbox.addEventListener('change', () => {
+            toggleTheme();
+            themeLabel.textContent = checkbox.checked ? '深色模式' : '浅色模式';
+        });
+    </script>
+
+    <button id="back-to-top" aria-label="Back to Top">&#x9876;&#x90E8;</button>
+
+    
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.innerWidth < 768) return;
+
+            const intro = document.querySelector("#right-intro");
+            if (!intro) return;
+
+            const tl = gsap.timeline();
+            let isClosing = false; // Flag to prevent double-triggering the exit
+
+            // --- 1. DEFINE THE EXIT FUNCTION ---
+            const closeIntro = () => {
+                if (isClosing) return;
+                isClosing = true;
+
+                // Kill the main timeline so it doesn't keep running in the background
+                tl.kill();
+
+                // Create a dedicated exit timeline for a fast, responsive feel
+                const exitTl = gsap.timeline();
+
+                /* ROBOT FAST REVEAL & RUN */
+                exitTl.to(".robot-runner", { opacity: 1, duration: 0.2 });
+                exitTl.to(".robot-runner", {
+                    x: 400,
+                    duration: 0.8,
+                    ease: "power2.in"
+                }, "-=0.1");
+
+                /* PANEL SLIDE-OUT */
+                exitTl.to("#right-intro", {
+                    duration: 0.8,
+                    transform: "translateX(100%)",
+                    ease: "power3.inOut",
+                    onComplete: () => {
+                        intro.style.display = "none";
+                        // Remove scroll listener once closed
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }, "-=0.6");
+            };
+
+            // --- 2. THE SCROLL LISTENER ---
+            const handleScroll = () => {
+                if (window.scrollY > 20) { // Trigger after 20px of scrolling
+                    closeIntro();
+                }
+            };
+            window.addEventListener("scroll", handleScroll);
+
+            // --- 3. ORIGINAL ANIMATION SEQUENCE ---
+            /* PANEL SLIDE-IN */
+            tl.to("#right-intro", {
+                duration: 0.8,
+                transform: "translateX(0%)",
+                ease: "power3.out"
+            });
+
+            /* PARTICLES */
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement("div");
+                p.className = "particle";
+                p.style.position = "absolute";
+                p.style.width = "4px";
+                p.style.height = "4px";
+                p.style.background = "rgba(0,174,239,0.35)";
+                p.style.borderRadius = "50%";
+                p.style.left = Math.random() * 100 + "%";
+                p.style.top = "100%";
+                document.querySelector(".intro-particles").appendChild(p);
+
+                gsap.to(p, {
+                    y: -window.innerHeight - 100,
+                    duration: 4 + Math.random() * 4,
+                    delay: Math.random() * 2,
+                    repeat: -1,
+                    ease: "none"
+                });
+            }
+
+            /* SIGNAL LINE & PULSE */
+            tl.to(".signal-main", { height: "60%", duration: 0.8, ease: "power2.out" })
+                .to(".loading-dots", { opacity: 1, duration: 0.3 })
+                .to(".pulse", { opacity: 1, scale: 1.4, duration: 0.3, stagger: 0.15 })
+                .to(".pulse", { scale: 0.6, opacity: 0.4, duration: 0.3, stagger: 0.15 })
+                .to(".loading-dots", { opacity: 0, duration: 0.3 });
+
+            /* TEXT REVEAL */
+            tl.to(".t1", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t2", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t3", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t4", { opacity: 1, x: 0, duration: 0.6 });
+
+            /* ROBOT ARM/LEG LOOPS (Independent of timeline) */
+            const robotParts = [
+                { el: ".arm-left", r: 30 }, { el: ".arm-right", r: -30 },
+                { el: ".leg-left", r: -30 }, { el: ".leg-right", r: 30 }
+            ];
+            robotParts.forEach(part => {
+                gsap.to(part.el, { rotation: part.r, yoyo: true, repeat: -1, duration: 0.2, ease: "power1.inOut" });
+            });
+
+            // --- 4. AUTO-EXIT (If user doesn't scroll) ---
+            tl.to(".robot-runner", { opacity: 1, duration: 0.3, delay: 5 });
+            tl.to(".robot-runner", { x: 400, duration: 1.2, ease: "power2.inOut" }, "-=0.2");
+            tl.to("#right-intro", {
+                duration: 1,
+                transform: "translateX(100%)",
+                ease: "power3.inOut",
+                onComplete: () => {
+                    if (!isClosing) { // Only hide if scroll didn't already trigger it
+                        intro.style.display = "none";
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }
+            }, "-=0.6");
+        });
+    </script>
+    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e290b7bc8f584d41990f177692bdcf23"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

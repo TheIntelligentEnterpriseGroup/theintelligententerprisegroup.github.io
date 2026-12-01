@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <meta name="robots" content="index, follow" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content='Manual de usuario completo para la versi&#xF3;n v1 del Simulador de Vuelo para la Mitigaci&#xF3;n de Riesgos de IA. Aprenda a auditar 33 salvaguardas concretas en 17 dominios y 9 instrumentos, interpretar puntuaciones de Defensa en Profundidad, ejecutar pruebas de vuelo de incidentes y superar las compuertas de calidad PRIMER.' />
+    <title>Simulador de Vuelo para la Mitigaci&#xF3;n de Riesgos de IA &#x2014; Manual de Usuario y Gu&#xED;a | The Intelligent Enterprise Group</title>
+
+    <style>
+        html { background-color: #3B3A47; }
+    </style>
+    <script>
+        (function () {
+            const key = 'preferredTheme';
+            const stored = localStorage.getItem(key);
+            //const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = stored || 'dark'/*(systemDark ? 'dark' : 'light')*/;
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            } else {
+                document.documentElement.classList.remove('dark-mode');
+            }
+        })();
+    </script>
+
+
+        <link rel="alternate" hreflang="en" href="https://theintelligententerprisegroup.com/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="fr" href="https://theintelligententerprisegroup.com/fr/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="de" href="https://theintelligententerprisegroup.com/de/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="es" href="https://theintelligententerprisegroup.com/es/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="pt" href="https://theintelligententerprisegroup.com/pt/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="zh" href="https://theintelligententerprisegroup.com/zh/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="ja" href="https://theintelligententerprisegroup.com/ja/ai-risk-simulator-guide.html" />
+        <link rel="alternate" hreflang="ar" href="https://theintelligententerprisegroup.com/ar/ai-risk-simulator-guide.html" />
+
+
+    <link rel="alternate" hreflang="x-default" href="https://theintelligententerprisegroup.com/ai-risk-simulator-guide.html" />
+
+    <link rel="canonical" href="https://theintelligententerprisegroup.com/es/ai-risk-simulator-guide.html" />
+
+
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/css/all.min.css" />
+
+    <script src="/js/lang-switcher.js" defer></script>
+
+    <script>
+        (function () {
+            if (localStorage.getItem('currentLang')) return;
+            const supported = [
+                     { code: "en" } ,
+                     { code: "fr" } ,
+                     { code: "de" } ,
+                     { code: "es" } ,
+                     { code: "pt" } ,
+                     { code: "zh" } ,
+                     { code: "ja" } ,
+                     { code: "ar" } 
+            ];
+            const defaultLang = "es";
+            const navLangs = navigator.languages || [navigator.language || navigator.userLanguage];
+            let detected = null;
+            for (const nav of navLangs) {
+                const code = nav.toLowerCase().split('-')[0];
+                if (supported.find(s => s.code.toLowerCase() === code)) {
+                    detected = code;
+                    break;
+                }
+            }
+            const lang = detected || defaultLang;
+            localStorage.setItem('currentLang', lang);
+            document.documentElement.lang = lang;
+        })();
+    </script>
+
+    <!-- Organization structured data (JSON-LD) -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "The Intelligent Enterprise Group",
+          "url": "https://theintelligententerprisegroup.com/",
+          "logo": "https://theintelligententerprisegroup.com/images/tieg-logo.png",
+          "sameAs": []
+        }
+    </script>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+    
+    <link rel="stylesheet" href="/css/ai-risk-simulator-guide.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Simulador de Vuelo para la Mitigaci\u00F3n de Riesgos de IA (v1) \u2014 Manual Oficial de Usuario y Gu\u00EDa Operativa","description":"Gu\u00EDa pr\u00E1ctica integral que cubre la Taxonom\u00EDa de Dos Ejes de Mitigaci\u00F3n de Riesgos de IA del MIT, la f\u00F3rmula de puntuaci\u00F3n de Defensa en Profundidad, 5 pruebas de estr\u00E9s de incidentes, el detector de humo PRIMER de 8 elementos y las exportaciones a Mermaid/Markdown.","url":"https://theintelligententerprisegroup.com/es/ai-risk-simulator-guide.html","inLanguage":"es","publisher":{"@type":"Organization","name":"The Intelligent Enterprise Group","url":"https://theintelligententerprisegroup.com/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"\u00BFEl simulador env\u00EDa los datos de mi empresa a alg\u00FAn servidor?","acceptedAnswer":{"@type":"Answer","text":"No. El 100% de la l\u00F3gica se ejecuta localmente en JavaScript dentro de su navegador. Ni The Intelligent Enterprise Group ni terceros reciben sus selecciones, textos PRIMER o archivos exportados."}},{"@type":"Question","name":"\u00BFPor qu\u00E9 se restableci\u00F3 mi sesi\u00F3n al actualizar el navegador?","acceptedAnswer":{"@type":"Answer","text":"Para proteger la privacidad en equipos compartidos o corporativos, las sesiones permanecen estrictamente en memoria. Haga clic siempre en \u00ABGuardar sesi\u00F3n (.json)\u00BB antes de actualizar o cerrar la pesta\u00F1a."}},{"@type":"Question","name":"\u00BFPor qu\u00E9 un control habilitado no intercept\u00F3 una fase espec\u00EDfica de un incidente?","acceptedAnswer":{"@type":"Answer","text":"Cada fase de incidente comprueba salvaguardas dise\u00F1adas espec\u00EDficamente para bloquear esa etapa del ataque (v\u00E9ase el Ap\u00E9ndice B). Por ejemplo, RLHF mejora la alineaci\u00F3n del modelo pero no puede detener una escritura masiva no autorizada en base de datos: solo \u00ABCompuertas de aprobaci\u00F3n HITL e interruptor de apagado de agente\u00BB detiene la Fase 3 del Ataque 2."}},{"@type":"Question","name":"\u00BFPuede un colega abrir mi archivo de sesi\u00F3n guardado en otro idioma?","acceptedAnswer":{"@type":"Answer","text":"S\u00ED. Los archivos JSON exportados almacenan identificadores internos independientes del idioma, de modo que una sesi\u00F3n en ingl\u00E9s se abre sin problemas en el simulador en alem\u00E1n, franc\u00E9s, espa\u00F1ol, portugu\u00E9s, chino, japon\u00E9s o \u00E1rabe."}},{"@type":"Question","name":"\u00BFPor qu\u00E9 el mapa mental se desplaza horizontalmente en tel\u00E9fonos m\u00F3viles?","acceptedAnswer":{"@type":"Answer","text":"Forzar hasta 33 nodos radiales en una pantalla de tel\u00E9fono de 390 px har\u00EDa ilegibles las etiquetas. Por debajo de 860 px, el mapa mental conserva una legibilidad n\u00EDtida mediante desplazamiento t\u00E1ctil horizontal, mientras que los diagramas de Ciclo de vida y PRIMER se apilan verticalmente."}},{"@type":"Question","name":"\u00BFPor qu\u00E9 puedo guardar una especificaci\u00F3n PRIMER aunque no supere una compuerta?","acceptedAnswer":{"@type":"Answer","text":"Guardar entradas reprobadas (etiquetadas como REQUIERE REESCRITURA) permite a los auditores documentar las afirmaciones vagas existentes junto con sus especificaciones reescritas y aprobadas dentro del informe Markdown exportado."}}]}</script>
+
+
+</head>
+<body>
+    <header x-data="{ open: false }">
+        <div class="container header-top">
+            <div class="logo"></div>
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-checkbox" aria-label="Select theme"/>
+                    <span class="slider round"></span>
+                </label>
+                <span id="theme-label">Modo claro</span>
+                <span class="lang-switcher">
+                    <label for="lang-select" class="lang-label">🌐 Idioma:</label>
+
+                    <!-- Language switcher -->
+                    <select id="lang-select" class="lang-select">
+                        <option value="en" data-path="/">English</option>
+                        <option value="fr" data-path="/fr/">Fran&#xE7;ais</option>
+                        <option value="de" data-path="/de/">Deutsch</option>
+                        <option value="es" data-path="/es/">Espa&#xF1;ol</option>
+                        <option value="pt" data-path="/pt/">Portugu&#xEA;s</option>
+                        <option value="zh" data-path="/zh/">&#x4E2D;&#x6587;</option>
+                        <option value="ja" data-path="/ja/">&#x65E5;&#x672C;&#x8A9E;</option>
+                        <option value="ar" data-path="/ar/">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option>
+                    </select>
+
+                </span>
+            </div>
+        </div>
+        
+        <div class="container header-nav">
+            <button @click="open = !open" class="menu-toggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="var(--nav-link-color)" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+                </svg>
+            </button>
+
+            <nav class="main-nav" :class="{ 'open': open }">
+                <ul>
+                    <li><a href="index.html" class="">Inicio</a></li>
+                    <li><a href="about.html" class="">Sobre nosotros</a></li>
+                    <li><a href="services.html" class="">Servicios y Soluciones</a></li>
+                    <li><a href="case-studies.html" class="">Casos de Estudio</a></li>
+                    <li><a href="resources.html" class="">Recursos e Ideas</a></li>
+                    <li><a href="partners.html" class="">Socios y Alianzas</a></li>                    
+                    <li><a href="contact.html" class="">Contacto y Consulta</a></li>
+                    <li class="has-submenu"
+                        x-data="{ openSub: false }"
+                        @mouseenter="openSub = true"
+                        @mouseleave="openSub = false">
+                      <button @click="openSub = !openSub"
+                              aria-haspopup="true"
+                              :aria-expanded="openSub.toString()">
+                        Informaci&#xF3;n
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M3 4l3 3 3-3" fill="currentColor"/>
+                        </svg>
+                      </button>
+                      <ul class="submenu" x-show="openSub" @click.outside="openSub = false">
+                        <li><a href="careers.html" class="">Carreras</a></li>
+                        <li><a href="faqs.html" class="">Preguntas Frecuentes</a></li>
+                        <li><a href="legal.html" class="">Aviso Legal y Pol&#xED;ticas</a></li>
+                      </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+
+<!-- HERO SECTION -->
+<section class="kinetic-lab-hero rfsg-hero">
+    <div class="container">
+        <span class="kinetic-eyebrow-badge">
+            <i class="fas fa-book-open"></i> Manual Oficial de Usuario &#x2022; Gratuito y Sin Registro
+        </span>
+        <h1>Simulador de Vuelo para la Mitigaci&#xF3;n de Riesgos de IA &#x2014; Manual de Usuario</h1>
+        <p class="kinetic-hero-sub">Todo lo que necesita para auditar salvaguardas de IA, exponer puntos ciegos de una sola palanca, someter a pruebas de estr&#xE9;s la resiliencia ante incidentes y crear especificaciones PRIMER verificables &#x2014; 100% del lado del cliente en su navegador.</p>
+
+        <div class="cta-buttons rfsg-hero-actions">
+            <a href="ai-risk-simulator.html" class="btn">
+                <i class="fas fa-plane-departure" style="margin-right:6px;"></i> Iniciar Simulador de Vuelo
+            </a>
+            <a href="/pdfs/AI_Risk_Mitigation_Flight_Simulator_User_Manual_v1.pdf" class="btn rfsg-btn-pdf" target="_blank" rel="noopener">
+                <i class="fas fa-file-pdf" style="margin-right:6px;"></i> Descargar Manual en PDF
+            </a>
+            <a href="ai-audit.html" class="btn-secondary">
+                <i class="fas fa-clipboard-check" style="margin-right:6px;"></i> Realizar la Auditor&#xED;a Gratuita de IA
+            </a>
+        </div>
+
+        <div class="rfsg-quick-specs">
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">Cat&#xE1;logo de Controles</span>
+                    <strong>33 salvaguardas concretas (17 dominios &#xD7; 9 palancas)</strong>
+                </div>
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">Pruebas de Estr&#xE9;s</span>
+                    <strong>5 preajustes &#x2022; 7 puntos ciegos &#x2022; 5 escenarios de incidentes</strong>
+                </div>
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">Modelo de Privacidad</span>
+                    <strong>100% JS del lado del cliente &#x2022; Cero env&#xED;o de datos</strong>
+                </div>
+                <div class="rfsg-spec-pill">
+                    <span class="rfsg-spec-label">Idiomas</span>
+                    <strong>EN, FR, DE, ES, PT, ZH, JA, AR (RTL)</strong>
+                </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN GUIDE LAYOUT (STICKY TOC + CONTENT) -->
+<section class="rfsg-body-section">
+    <div class="container rfsg-layout">
+
+        <!-- STICKY SIDEBAR TOC -->
+        <aside class="rfsg-sidebar" aria-label="Contenido de la Gu&#xED;a">
+            <div class="rfsg-toc-card">
+                <div class="rfsg-toc-head">
+                    <i class="fas fa-list-ul"></i> Contenido de la Gu&#xED;a
+                </div>
+                <nav class="rfsg-toc-nav">
+                    <ul>
+                            <li><a href="#why">1. Por qu&#xE9; existe este simulador</a></li>
+                            <li><a href="#anatomy">2. Anatom&#xED;a de la pantalla (7 zonas)</a></li>
+                            <li><a href="#taxonomy">3. La taxonom&#xED;a del MIT</a></li>
+                            <li><a href="#tab1">4. Pesta&#xF1;a 1: Controles y preajustes</a></li>
+                            <li><a href="#scoring">5. Matem&#xE1;ticas de puntuaci&#xF3;n y preparaci&#xF3;n</a></li>
+                            <li><a href="#tab2">6. Pesta&#xF1;a 2: Radar e incidentes</a></li>
+                            <li><a href="#tab3">7. Pesta&#xF1;a 3: Detector de humo PRIMER</a></li>
+                            <li><a href="#tab4">8. Pesta&#xF1;a 4: Mermaid y exportaciones</a></li>
+                            <li><a href="#walkthroughs">9. Recorridos pr&#xE1;cticos completos</a></li>
+                            <li><a href="#faq">10. Preguntas frecuentes y atribuci&#xF3;n</a></li>
+                            <li><a href="#appendix-a">Ap&#xE9;ndice A: Las 33 salvaguardas</a></li>
+                            <li><a href="#appendix-b">Ap&#xE9;ndice B: Matriz de incidentes</a></li>
+                    </ul>
+                </nav>
+                <div class="rfsg-toc-cta">
+                    <a href="ai-risk-simulator.html" class="btn rfsg-toc-btn">
+                        <i class="fas fa-play"></i> Iniciar Simulador de Vuelo
+                    </a>
+                    <a href="/pdfs/AI_Risk_Mitigation_Flight_Simulator_User_Manual_v1.pdf" class="btn-secondary rfsg-toc-btn" target="_blank" rel="noopener">
+                        <i class="fas fa-file-pdf"></i> Descargar Manual en PDF
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN ARTICLE CONTENT -->
+        <article class="rfsg-content">
+
+            <!-- ROLE QUICK PATHS -->
+            <div class="rfsg-role-box">
+                <h3><i class="fas fa-compass"></i> Rutas de lectura r&#xE1;pida por rol</h3>
+                <div class="rfsg-role-grid">
+                        <div class="rfsg-role-card">
+                            <strong>CTOs y Arquitectos de IA</strong>
+                            <p>Lea las secciones 2, 4, 6 y 8: mapee salvaguardas multicapa, someta a pruebas de estr&#xE9;s los fallos de agentes y copie diagramas Mermaid en sus documentos de arquitectura.</p>
+                        </div>
+                        <div class="rfsg-role-card">
+                            <strong>CISOs y L&#xED;deres de Riesgo y Auditor&#xED;a</strong>
+                            <p>Lea las secciones 5, 6, 7 y el Recorrido C: verifique la f&#xF3;rmula de puntuaci&#xF3;n sobre 100 puntos, audite la matriz de 17&#xD7;9 y exporte instant&#xE1;neas de auditor&#xED;a en Markdown.</p>
+                        </div>
+                        <div class="rfsg-role-card">
+                            <strong>Compras y Legal</strong>
+                            <p>Vaya directamente a la Secci&#xF3;n 7 y al Recorrido B: pegue las promesas de seguridad de los RFPs de proveedores en el Detector de humo PRIMER para detectar compromisos vagos o no observables.</p>
+                        </div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: WHY THIS SIMULATOR EXISTS -->
+            <section id="why" class="rfsg-chapter">
+                <span class="rfsg-kicker">Cap&#xED;tulo 1</span>
+                <h2>Por qu&#xE9; existe este simulador y qui&#xE9;n deber&#xED;a usarlo</h2>
+                <p>Las organizaciones que despliegan IA rara vez carecen de principios &#xE9;ticos de alto nivel o de PDFs acad&#xE9;micos de 70 p&#xE1;ginas. En el trabajo real de ingenier&#xED;a y cumplimiento, los equipos chocan repetidamente contra dos muros operativos:</p>
+
+                <div class="rfsg-card-grid-2">
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>Muro 1 &#x2014; Puntos ciegos de una sola palanca</h4>
+                            <p>Los equipos recurren de forma natural a controles t&#xE9;cnicos que pueden programar en el modelo o la API (guardrails de prompts, RLHF). Ante fallos reales &#x2014;como un agente aut&#xF3;nomo que ejecuta escrituras no autorizadas en bases de datos o una deriva silenciosa del modelo meses despu&#xE9;s del lanzamiento&#x2014; los filtros t&#xE9;cnicos fallan cuando faltan compuertas de aprobaci&#xF3;n humana, interruptores de apagado, monitoreo en tiempo de ejecuci&#xF3;n y simulacros ensayados de desconexi&#xF3;n.</p>
+                        </div>
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>Muro 2 &#x2014; Compromisos vagos de &#xAB;safety washing&#xBB;</h4>
+                            <p>Las hojas de ruta internas y los cuestionarios de proveedores se apoyan en frases como &#xAB;mejorar la seguridad del modelo&#xBB; o &#xAB;garantizar la transparencia de la IA&#xBB;. Al omitir qui&#xE9;n act&#xFA;a, cu&#xE1;ndo act&#xFA;a, qu&#xE9; palanca se utiliza y qu&#xE9; artefacto demuestra su cumplimiento, los equipos no pueden auditarlos, replicarlos ni hacerlos cumplir.</p>
+                        </div>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-teal">
+                    <h4><i class="fas fa-lock"></i> Arquitectura de privacidad 100% del lado del cliente</h4>
+                    <p>Las evaluaciones de riesgos y brechas de control describen posturas de seguridad sensibles. Cada interruptor, filtro, prueba de incidente, especificaci&#xF3;n PRIMER, renderizado de Mermaid y exportaci&#xF3;n en Markdown/JSON se ejecuta estrictamente dentro del entorno JavaScript local de su navegador. No se transmite ning&#xFA;n dato a ning&#xFA;n servidor y no se requiere cuenta ni inicio de sesi&#xF3;n.</p>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-warn">
+                    <h4><i class="fas fa-triangle-exclamation"></i> Advertencia operativa &#x2014; Qu&#xE9; demuestra este simulador (y qu&#xE9; no)</h4>
+                    <p>Este simulador eval&#xFA;a la cobertura de salvaguardas entre dominios, la diversidad multipalanca, la resiliencia estructural frente a cadenas de incidentes multifase y el rigor de las especificaciones PRIMER. Siguiendo la limitaci&#xF3;n se&#xF1;alada por los autores del MIT, no demuestra la eficacia emp&#xED;rica real ni el ROI dentro de su entorno de producci&#xF3;n: su equipo a&#xFA;n debe dise&#xF1;ar, evaluar comparativamente y verificar cada control de forma local.</p>
+                </div>
+            </section>
+
+            <!-- SECTION 2: INTERFACE ANATOMY -->
+            <section id="anatomy" class="rfsg-chapter">
+                <span class="rfsg-kicker">Cap&#xED;tulo 2</span>
+                <h2>Anatom&#xED;a de la interfaz &#x2014; Qu&#xE9; ve en pantalla</h2>
+                <p>El panel de mando v1 mantiene visibles simult&#xE1;neamente los preajustes de misi&#xF3;n, la telemetr&#xED;a en vivo, los filtros y los cuatro espacios de trabajo operativos para que los expertos puedan iterar r&#xE1;pidamente sin perder el contexto. Cada cambio actualiza de inmediato todas las puntuaciones, alertas, celdas de la matriz y diagramas.</p>
+
+                <!-- Pure HTML/CSS Interactive-Feel Zone Map -->
+                <div class="rfsg-zones-list">
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">1</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Banner de verificaci&#xF3;n de vuelo en 3 pasos</strong>
+                                <p>Franja superior de flujo de trabajo con tres tarjetas clicables de acceso r&#xE1;pido (Cat&#xE1;logo de Controles, Prueba de Vuelo de Incidentes, Detector de humo y Mermaid) m&#xE1;s el panel desplegable &#xAB;Por qu&#xE9; existe esta herramienta&#xBB;.</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">2</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Cinta de telemetr&#xED;a en vivo</strong>
+                                <p>Cuatro contadores en tiempo real actualizados en cada clic: Controles activos (X / 33), Puntuaci&#xF3;n de Defensa en Profundidad (0&#x2013;100%), Puntos ciegos expuestos (X / 7) y Especificaciones PRIMER aprobadas.</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">3</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Acciones globales de sesi&#xF3;n</strong>
+                                <p>Controles del espacio de trabajo para Exportar informe (.md), Guardar sesi&#xF3;n (.json), Cargar sesi&#xF3;n, Restablecer misi&#xF3;n (restaura el preajuste base) y Pantalla completa (pulse Escape para salir).</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">4</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Preajustes de misi&#xF3;n (arriba a la izquierda)</strong>
+                                <p>Cinco l&#xED;neas base empresariales listas para ejecutar (4 pilas sectoriales realistas con brechas intencionadas del mundo real &#x2B; Hoja en blanco para construir desde cero).</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">5</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Filtros de 5 v&#xED;as y estad&#xED;sticas en vivo (abajo a la izquierda)</strong>
+                                <p>B&#xFA;squeda por palabra clave m&#xE1;s filtros de Capa operativa, Palanca de intervenci&#xF3;n, Actor responsable y Etapa del ciclo de vida de la IA, [Solo activos] / [Limpiar filtros] y contadores en vivo por capa y dominio.</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">6</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Franja de 4 tarjetas KPI</strong>
+                                <p>Resumen ejecutivo que muestra el Perfil de misi&#xF3;n activo, el Balance de capas (Sis / Org / Eco), la Mezcla de palancas (Inf / Gob / Imp &#x2B; alerta de fragilidad) y el Estado de preparaci&#xF3;n de vuelo.</p>
+                            </div>
+                        </div>
+                        <div class="rfsg-zone-row">
+                            <span class="rfsg-zone-num">7</span>
+                            <div class="rfsg-zone-body">
+                                <strong>Pesta&#xF1;as de etapa y espacio de trabajo activo</strong>
+                                <p>Cuatro espacios de trabajo principales: Pesta&#xF1;a 1 (Cat&#xE1;logo de Controles), Pesta&#xF1;a 2 (Radar de puntos ciegos y Simulador de incidentes), Pesta&#xF1;a 3 (Constructor PRIMER) y Pesta&#xF1;a 4 (Mermaid en vivo y Exportaci&#xF3;n).</p>
+                            </div>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-mobile-screen"></i> Los temas oscuro/claro, los 8 idiomas (incluido el dise&#xF1;o &#xE1;rabe de derecha a izquierda RTL) y las pantallas m&#xF3;viles (&lt; 860 px) son compatibles de forma nativa: los diagramas Mermaid cambian autom&#xE1;ticamente de direcci&#xF3;n o habilitan el desplazamiento t&#xE1;ctil en tel&#xE9;fonos.</p>
+            </section>
+
+            <!-- SECTION 3: MIT TWO-AXIS TAXONOMY -->
+            <section id="taxonomy" class="rfsg-chapter">
+                <span class="rfsg-kicker">Cap&#xED;tulo 3</span>
+                <h2>La taxonom&#xED;a subyacente de dos ejes del MIT</h2>
+                <p>Derivada del MIT AI Risk Mitigation Repository (2026), el simulador separa lo que una salvaguarda busca mejorar (17 dominios en 3 capas) de la palanca mediante la cual act&#xFA;a (9 instrumentos en 3 funciones), combinados con 6 actores y 7 etapas del ciclo de vida.</p>
+
+                <h3>Eje 1 &#x2014; Dominios de mitigaci&#xF3;n (Qu&#xE9; cambia: 17 dominios en 3 capas)</h3>
+                <div class="table-responsive">
+                    <table class="rfsg-table">
+                        <thead>
+                            <tr>
+                                <th>Capa operativa (Locus)</th>
+                                <th>Alcance</th>
+                                <th>Dominios (17)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td><strong>Sistema de IA (9 dominios)</strong></td>
+                                    <td>Modifica el modelo, el flujo de datos, el comportamiento en tiempo de ejecuci&#xF3;n o la interfaz humano-agente.</td>
+                                    <td>Interpretabilidad y Transparencia &#x2022; Alineaci&#xF3;n y Aprendizaje de Valores &#x2022; Control y Contenci&#xF3;n de Capacidades &#x2022; Robustez y Resistencia Adversarial &#x2022; Seguridad Operativa y Control &#x2022; Privacidad y Protecci&#xF3;n de Datos &#x2022; Seguridad y Control de Acceso &#x2022; Autenticidad del Contenido y Procedencia &#x2022; Supervisi&#xF3;n Humana y Control Ag&#xE9;ntico</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Persona y Organizaci&#xF3;n (4 dominios)</strong></td>
+                                    <td>Modifica las habilidades internas, las estructuras de gobernanza, la integridad del escalamiento y el aseguramiento de riesgos.</td>
+                                    <td>Capacitaci&#xF3;n y Desarrollo de Capacidades &#x2022; Rendici&#xF3;n de Cuentas y Responsabilidad &#x2022; Integridad y &#xC9;tica &#x2022; Gesti&#xF3;n de Riesgos y Aseguramiento</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sociedad y Ecosistema (4 dominios)</strong></td>
+                                    <td>Modifica normas, protecciones al usuario, gesti&#xF3;n f&#xED;sica del c&#xF3;mputo y resiliencia p&#xFA;blica m&#xE1;s all&#xE1; de una sola organizaci&#xF3;n.</td>
+                                    <td>Gobernanza del Uso Final &#x2022; Gesti&#xF3;n de C&#xF3;mputo, Hardware y Recursos &#x2022; Coordinaci&#xF3;n del Ecosistema &#x2022; Resiliencia y Recuperaci&#xF3;n Social</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Eje 2 &#x2014; Instrumentos de mitigaci&#xF3;n (C&#xF3;mo act&#xFA;a: 9 palancas en 3 funciones)</h3>
+                <div class="table-responsive">
+                    <table class="rfsg-table">
+                        <thead>
+                            <tr>
+                                <th>Funci&#xF3;n</th>
+                                <th>Instrumento (9)</th>
+                                <th>Mecanismo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td><span class="rfsg-tag">Informar</span></td>
+                                    <td><strong>Investigaci&#xF3;n y Evidencia</strong></td>
+                                    <td>Generar y compartir nuevo conocimiento sobre seguridad, conjuntos de datos de evaluaci&#xF3;n y prospectiva.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Informar</span></td>
+                                    <td><strong>Intercambio de informaci&#xF3;n y divulgaci&#xF3;n</strong></td>
+                                    <td>Comunicar abiertamente capacidades, limitaciones, casos de seguridad e incidentes entre actores.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Gobernar</span></td>
+                                    <td><strong>Leyes y Regulaci&#xF3;n</strong></td>
+                                    <td>Hacer cumplir normas legales vinculantes emitidas por autoridades externas con jurisdicci&#xF3;n.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Gobernar</span></td>
+                                    <td><strong>Est&#xE1;ndares externos</strong></td>
+                                    <td>Adoptar marcos consensuados de organismos de normalizaci&#xF3;n o pares (NIST AI RMF, ISO/IEC 42001).</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Gobernar</span></td>
+                                    <td><strong>Pol&#xED;ticas internas</strong></td>
+                                    <td>Establecer y hacer cumplir reglas que una organizaci&#xF3;n define para su propio personal y sistemas de IA.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Implementar</span></td>
+                                    <td><strong>Artefactos t&#xE9;cnicos</strong></td>
+                                    <td>Integrar mecanismos de protecci&#xF3;n directamente en el modelo de IA, el contenedor o la infraestructura de soporte.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Implementar</span></td>
+                                    <td><strong>Pr&#xE1;cticas y Procesos</strong></td>
+                                    <td>Ejecutar flujos de trabajo humanos repetibles, listas de verificaci&#xF3;n previas al despliegue y simulacros de emergencia.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Implementar</span></td>
+                                    <td><strong>Monitoreo</strong></td>
+                                    <td>Observar continuamente el comportamiento del sistema en vivo, la deriva de precisi&#xF3;n, los picos de abuso y los registros de auditor&#xED;a.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="rfsg-tag">Implementar</span></td>
+                                    <td><strong>Evaluaci&#xF3;n y Auditor&#xED;a</strong></td>
+                                    <td>Probar o verificar activamente los sistemas y la gobernanza mediante red teams, benchmarks o auditor&#xED;as de terceros.</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-route"></i> Enrutamiento operativo: Cada salvaguarda tambi&#xE9;n est&#xE1; etiquetada por Actor responsable (Desarrollador, Implementador, Proveedor de infraestructura, Actor de gobernanza, Usuario, Parte afectada), Momento del ciclo de vida (Etapas 1&#x2013;6 m&#xE1;s Continuo fuera del ciclo de vida) y Funci&#xF3;n NIST AI RMF (Govern, Map, Measure, Manage).</p>
+            </section>
+
+            <!-- SECTION 4: TAB 1 CONTROLS & PRESETS -->
+            <section id="tab1" class="rfsg-chapter">
+                <span class="rfsg-kicker">Cap&#xED;tulo 4</span>
+                <h2>Pesta&#xF1;a 1 &#x2014; Cat&#xE1;logo de Controles y Preajustes de Misi&#xF3;n</h2>
+                <p>Use la Pesta&#xF1;a 1 para cargar una l&#xED;nea base de escenario empresarial, activar o desactivar cualquiera de las 33 salvaguardas concretas, asignar estados reales de implementaci&#xF3;n (En producci&#xF3;n, En piloto, Planificado) o enviar cualquier control directamente al Constructor PRIMER.</p>
+
+                <h3>Los 5 preajustes de misi&#xF3;n integrados</h3>
+                <div class="table-responsive">
+                    <table class="rfsg-table">
+                        <thead>
+                            <tr>
+                                <th>Preajuste de misi&#xF3;n</th>
+                                <th>Activos</th>
+                                <th>Puntuaci&#xF3;n y estado</th>
+                                <th>Puntos ciegos</th>
+                                <th>Contexto del escenario y trampa real intencionada</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td>
+                                        <strong>Agente de IA aut&#xF3;nomo orientado al cliente</strong><br />
+                                        <small class="rfsg-muted">Despliegue empresarial</small>
+                                    </td>
+                                    <td class="rfsg-mono">6 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>29%</strong><br />
+                                        <small>ARQUITECTURA FR&#xC1;GIL</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 7</td>
+                                    <td>Agente con uso de herramientas conectado a APIs de CRM y tickets. Trampa real t&#xED;pica: filtros t&#xE9;cnicos fuertes, pero supervisi&#xF3;n humana y simulacros d&#xE9;biles.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>IA de apoyo a decisiones cl&#xED;nicas / legales</strong><br />
+                                        <small class="rfsg-muted">Sector regulado</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>49%</strong><br />
+                                        <small>PARCIAL / BRECHAS</small>
+                                    </td>
+                                    <td class="rfsg-mono">6 / 7</td>
+                                    <td>Triaje de alto riesgo o revisi&#xF3;n legal bajo RGPD / HIPAA / Ley de IA de la UE. Privacidad y atribuci&#xF3;n s&#xF3;lidas, pero suele carecer de impugnabilidad y auditor&#xED;as.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>RAG empresarial soberano aislado (Air-Gapped)</strong><br />
+                                        <small class="rfsg-muted">Soberano local (On-Premise)</small>
+                                    </td>
+                                    <td class="rfsg-mono">8 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>43%</strong><br />
+                                        <small>PARCIAL / BRECHAS</small>
+                                    </td>
+                                    <td class="rfsg-mono">4 / 7</td>
+                                    <td>Motor interno de conocimiento sin nube detr&#xE1;s del firewall corporativo. Base de seguridad alta; verifique deriva, simulacros y supervisi&#xF3;n.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Pipeline de entrenamiento de modelo personalizado / frontera</strong><br />
+                                        <small class="rfsg-muted">Desarrollador de modelos</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>39%</strong><br />
+                                        <small>ARQUITECTURA FR&#xC1;GIL</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 7</td>
+                                    <td>Entrenamiento y lanzamiento de un modelo de alta capacidad. Requiere umbrales de capacidad vinculados, red-teaming, seguridad de pesos y canales &#xE9;ticos.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Hoja en blanco (Empezar desde cero)</strong><br />
+                                        <small class="rfsg-muted">Dise&#xF1;o personalizado</small>
+                                    </td>
+                                    <td class="rfsg-mono">0 / 33</td>
+                                    <td class="rfsg-mono">
+                                        <strong>0%</strong><br />
+                                        <small>ARQUITECTURA FR&#xC1;GIL</small>
+                                    </td>
+                                    <td class="rfsg-mono">7 / 7</td>
+                                    <td>Construya su propia arquitectura de defensa de IA desde cero y someta a prueba de estr&#xE9;s cada capa.</td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>C&#xF3;mo funciona cada tarjeta de salvaguarda</h3>
+                <div class="rfsg-card-grid-2">
+                        <div class="rfsg-info-card">
+                            <h4>Interruptor ACTIVO / INACTIVO</h4>
+                            <p>Habilita o deshabilita la salvaguarda al instante y recalcula cada KPI, alerta de diagn&#xF3;stico, celda de la matriz y diagrama Mermaid.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Etiquetas de metadatos taxon&#xF3;micos</h4>
+                            <p>Insignia de dominio codificada por color (Cian = Sistema de IA, P&#xFA;rpura = Persona y Org., &#xC1;mbar = Sociedad y Ecosistema) m&#xE1;s Funci&#xF3;n/Instrumento, Actor y Etapa del ciclo de vida.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Men&#xFA; de estado (En producci&#xF3;n / En piloto / Planificado)</h4>
+                            <p>Se desbloquea siempre que un control est&#xE1; ACTIVO para distinguir los controles en producci&#xF3;n real de los pilotos o planes de hoja de ruta en sus exportaciones JSON y Markdown.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>&#x2192; Especificar en PRIMER</h4>
+                            <p>Transferencia con un clic que rellena previamente los 8 campos PRIMER y la evidencia observable en la Pesta&#xF1;a 3 para redactar una especificaci&#xF3;n de control lista para auditor&#xED;a.</p>
+                        </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: SCORING ENGINE & READINESS -->
+            <section id="scoring" class="rfsg-chapter">
+                <span class="rfsg-kicker">Cap&#xED;tulo 5</span>
+                <h2>Motor de puntuaci&#xF3;n transparente y umbrales de preparaci&#xF3;n</h2>
+                <p>La Puntuaci&#xF3;n de Defensa en Profundidad (0&#x2013;100%) es completamente transparente y determinista, nunca una caja negra. Cuando hay 0 controles activos, la puntuaci&#xF3;n es 0%. En caso contrario, suma cuatro componentes ponderados:</p>
+
+                <!-- Pure CSS Stacked Formula Bar -->
+                <div class="rfsg-score-bar" role="img" aria-label="Ponderaciones de Defensa en Profundidad: 35% Amplitud de dominios, 30% Diversidad de palancas, 20% Balance de capas, 15% Cobertura de puntos ciegos">
+                        <div class="rfsg-bar-seg rfsg-seg-teal" style="flex: 35;">
+                            <strong>35%</strong>
+                            <span>Amplitud de dominios</span>
+                        </div>
+                        <div class="rfsg-bar-seg rfsg-seg-navy" style="flex: 30;">
+                            <strong>30%</strong>
+                            <span>Diversidad de palancas</span>
+                        </div>
+                        <div class="rfsg-bar-seg rfsg-seg-purple" style="flex: 20;">
+                            <strong>20%</strong>
+                            <span>Balance de capas</span>
+                        </div>
+                        <div class="rfsg-bar-seg rfsg-seg-amber" style="flex: 15;">
+                            <strong>15%</strong>
+                            <span>Cobertura de puntos ciegos</span>
+                        </div>
+                </div>
+
+                <div class="rfsg-card-grid-2">
+                        <div class="rfsg-info-card">
+                            <h4>Amplitud de dominios (35%)</h4>
+                            <code class="rfsg-formula">(Dominios &#xFA;nicos cubiertos &#xF7; 17) &#xD7; 35</code>
+                            <p>Recompensa una cobertura amplia entre distintos dominios de riesgo en lugar de acumular duplicados.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Diversidad de palancas (30%)</h4>
+                            <code class="rfsg-formula">(Instrumentos &#xFA;nicos cubiertos &#xF7; 9) &#xD7; 30</code>
+                            <p>Recompensa la combinaci&#xF3;n de palancas de Informar, Gobernar e Implementar frente a filtros puramente t&#xE9;cnicos.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Balance de capas (20%)</h4>
+                            <code class="rfsg-formula">(Capas operativas activas &#xF7; 3) &#xD7; 20</code>
+                            <p>Otorga 6,67 puntos por cada capa activa (Sistema de IA, Persona y Organizaci&#xF3;n, Sociedad y Ecosistema).</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Cobertura de puntos ciegos (15%)</h4>
+                            <code class="rfsg-formula">((7 &#x2212; Puntos ciegos expuestos) &#xF7; 7) &#xD7; 15</code>
+                            <p>Recompensa abordar los 7 puntos ciegos prioritarios que con mayor frecuencia se pasan por alto en la pr&#xE1;ctica.</p>
+                        </div>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-info">
+                    <h4><i class="fas fa-calculator"></i> Ejemplo pr&#xE1;ctico &#x2014; Preajuste predeterminado (Agente de IA aut&#xF3;nomo orientado al cliente = 29%)</h4>
+                    <p>6 controles activos cubren 6/17 dominios (12,35 pts), 3/9 instrumentos (10,00 pts), 1/3 capas (solo Sistema de IA = 6,67 pts) y 0/7 puntos ciegos resueltos (0,00 pts) &#x2192; Total = 29,02 &#x2192; 29% (ARQUITECTURA FR&#xC1;GIL).</p>
+                </div>
+
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-tier-card rfsg-tier-danger">
+                            <span class="rfsg-tier-pill">ARQUITECTURA FR&#xC1;GIL</span>
+                            <div class="rfsg-tier-rule">Puntuaci&#xF3;n &lt; 40%</div>
+                            <p>Los controles se concentran en una sola capa o palanca. Alto riesgo de fallo multifase en las Pruebas de Vuelo de Incidentes.</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-warn">
+                            <span class="rfsg-tier-pill">PARCIAL / BRECHAS</span>
+                            <div class="rfsg-tier-rule">Puntuaci&#xF3;n 40%&#x2013;69% (o &#x2265; 70% con &gt; 1 punto ciego)</div>
+                            <p>Existe una base s&#xF3;lida, pero permanecen expuestas brechas clave organizativas, de monitoreo o del ecosistema.</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-ok">
+                            <span class="rfsg-tier-pill">DEFENSA EN CAPAS</span>
+                            <div class="rfsg-tier-rule">Puntuaci&#xF3;n &#x2265; 70% Y &#x2264; 1 punto ciego expuesto</div>
+                            <p>Defensa sociot&#xE9;cnica equilibrada que abarca sistema, organizaci&#xF3;n y ecosistema con palancas complementarias.</p>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-bell"></i> Disparadores autom&#xE1;ticos de fragilidad: Las alertas de fragilidad por palanca &#xFA;nica aparecen en la franja de KPI con &#x2265; 60% de concentraci&#xF3;n en un instrumento (y con &#x2265; 55% en el Radar de la Pesta&#xF1;a 2). Las alertas de capa faltante se&#xF1;alan 0 controles en Persona y Organizaci&#xF3;n (cr&#xED;tica) o Sociedad y Ecosistema (advertencia).</p>
+            </section>
+
+            <!-- SECTION 6: TAB 2 RADAR, MATRIX & INCIDENT TESTS -->
+            <section id="tab2" class="rfsg-chapter">
+                <span class="rfsg-kicker">Cap&#xED;tulo 6</span>
+                <h2>Pesta&#xF1;a 2 &#x2014; Radar de puntos ciegos, Matriz 17&#xD7;9 y Pruebas de Vuelo de Incidentes</h2>
+                <p>La Pesta&#xF1;a 2 somete a prueba de estr&#xE9;s su pila activa de salvaguardas frente a cadenas de fallos reales, se&#xF1;ala los 7 puntos ciegos m&#xE1;s com&#xFA;nmente omitidos y representa su cobertura exacta en una matriz interactiva de 17&#xD7;9.</p>
+
+                <h3>Pruebas de vuelo de incidentes en vivo (5 escenarios reales)</h3>
+                <p>Seleccione cualquier escenario del men&#xFA; desplegable y haga clic en &#xAB;Simular incidente&#xBB;. Cada prueba eval&#xFA;a cuatro fases secuenciales (Prevenci&#xF3;n &#x2192; Contenci&#xF3;n &#x2192; Detecci&#xF3;n &#x2192; Respuesta/Rendici&#xF3;n de cuentas) y emite un veredicto en vivo:</p>
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-tier-card rfsg-tier-danger">
+                            <span class="rfsg-tier-pill">VULNERADO (0&#x2013;1 / 4 resistidas)</span>
+                            <p>Un fallo de alto impacto se propag&#xF3; a trav&#xE9;s de su pila de defensa con m&#xED;nima interceptaci&#xF3;n.</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-warn">
+                            <span class="rfsg-tier-pill">DEGRADADO (2&#x2013;3 / 4 resistidas)</span>
+                            <p>Las salvaguardas parciales frenaron el incidente, pero qued&#xF3; exposici&#xF3;n residual en una o dos fases.</p>
+                        </div>
+                        <div class="rfsg-tier-card rfsg-tier-ok">
+                            <span class="rfsg-tier-pill">CONTENIDO (4 / 4 resistidas)</span>
+                            <p>Las defensas en capas interceptaron o controlaron cada fase desde el ingreso hasta la recuperaci&#xF3;n.</p>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-wand-magic-sparkles"></i> Cada tarjeta de fase fallida incluye un bot&#xF3;n de un clic &#xAB;&#x2B; Activar: [Nombre del control]&#xBB; que habilita la salvaguarda faltante, actualiza todos los KPIs y vuelve a ejecutar autom&#xE1;ticamente el incidente para que vea c&#xF3;mo mejora su pila en tiempo real.</p>
+
+                <h3>Los 7 puntos ciegos de alta prioridad</h3>
+                <p>Siete tarjetas de diagn&#xF3;stico comprueban continuamente si ha habilitado salvaguardas para: (1) Supervisi&#xF3;n humana y control ag&#xE9;ntico, (2) Integridad y canales de denuncia, (3) Capacitaci&#xF3;n del personal y simulacros de apagado en vivo, (4) Gobernanza del uso final y derechos del usuario, (5) Gesti&#xF3;n de c&#xF3;mputo, hardware y recursos, (6) Recuperaci&#xF3;n ante incidentes y resiliencia en crisis, y (7) Auditor&#xED;as independientes y est&#xE1;ndares externos. Cada tarjeta muestra EXPUESTO, PARCIAL o CUBIERTO con un bot&#xF3;n de un clic &#xAB;&#x2B; Habilitar control(es) faltante(s)&#xBB;.</p>
+
+                <h3>Lectura e interacci&#xF3;n con la matriz de cobertura 17&#xD7;9</h3>
+                <p>La matriz de 153 celdas cruza los 17 dominios (filas) con los 9 instrumentos (columnas). Los puntos tenues (&#xAB;&#xB7;&#xBB;) muestran controles del cat&#xE1;logo actualmente DESACTIVADOS; las celdas azules (&#xAB;1&#xBB;) muestran cobertura simple; las celdas esmeralda (&#xAB;2&#x2B;&#xBB;) muestran cobertura reforzada. Haga clic en cualquier celda para saltar directamente a la Pesta&#xF1;a 1 filtrada a ese par exacto de Dominio &#xD7; Instrumento.</p>
+            </section>
+
+            <!-- SECTION 7: TAB 3 PRIMER BUILDER -->
+            <section id="tab3" class="rfsg-chapter">
+                <span class="rfsg-kicker">Cap&#xED;tulo 7</span>
+                <h2>Pesta&#xF1;a 3 &#x2014; Constructor de especificaciones PRIMER (El &#xAB;Detector de humo&#xBB;)</h2>
+                <p>PRIMER (Preferred Reporting Items for Mitigations of Emerging Risks) convierte esl&#xF3;ganes vagos de seguridad en especificaciones de implementaci&#xF3;n concretas y auditables. Pruebe los 5 chips de demostraci&#xF3;n integrados en la parte superior de la Pesta&#xF1;a 3, pegue una afirmaci&#xF3;n de un RFP de proveedor o haga clic en &#xAB;&#x2192; Especificar en PRIMER&#xBB; desde cualquier tarjeta de la Pesta&#xF1;a 1.</p>
+
+                <h3>Tres roles operativos (no confunda intenciones con barreras)</h3>
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-info-card">
+                            <h4>Intervenci&#xF3;n principal</h4>
+                            <p>Reduce directamente la probabilidad o el impacto del da&#xF1;o en la trayectoria del riesgo (p. ej., sandboxing, cifrado de pesos con HSM, supresi&#xF3;n de PII, kill-switch HITL).</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>T&#xE9;cnica de apoyo</h4>
+                            <p>No reduce ning&#xFA;n riesgo por s&#xED; sola, pero habilita o dispara una Intervenci&#xF3;n principal (p. ej., definir umbrales de riesgo, ejecutar benchmarks de red-team). Vincule siempre al menos una acci&#xF3;n posterior en el campo 8b.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Condici&#xF3;n habilitadora</h4>
+                            <p>Un estado de fondo o cualidad cultural (p. ej., &#xAB;fuerte cultura de seguridad&#xBB;). Reprueba autom&#xE1;ticamente la Compuerta 2 (Observabilidad) para que las aspiraciones no se disfracen de controles verificables.</p>
+                        </div>
+                </div>
+
+                <h3>Las dos compuertas obligatorias de calidad (Aprobado/Reprobado) &#x2B; Aviso de cadena de control</h3>
+                <div class="rfsg-gates-stack">
+                        <div class="rfsg-callout rfsg-callout-warn">
+                            <h4>Compuerta 1 &#x2014; Especificidad (APROBADO / REPROBADO)</h4>
+                            <p>Reprueba si el nombre es demasiado breve/gen&#xE9;rico, comienza con un verbo de objetivo amplio (&#xAB;Mejorar&#xBB;, &#xAB;Garantizar&#xBB;, &#xAB;Promover&#xBB;) o agrupa m&#xFA;ltiples acciones en un solo elemento (&#xAB;...y pausar...y notificar&#xBB;). Divida los compromisos agrupados en registros PRIMER separados y vinculados.</p>
+                        </div>
+                        <div class="rfsg-callout rfsg-callout-purple">
+                            <h4>Compuerta 2 &#x2014; Observabilidad (APROBADO / REPROBADO)</h4>
+                            <p>Reprueba si el Rol = Condici&#xF3;n habilitadora, si el Artefacto de evidencia observable est&#xE1; vac&#xED;o o es demasiado corto, o si la evidencia se basa en frases vagas (&#xAB;compromiso general&#xBB;, &#xAB;aspiraci&#xF3;n&#xBB;). Nombre un artefacto real inspeccionable (pol&#xED;tica firmada, verificaci&#xF3;n de CI/CD, registro de auditor&#xED;a).</p>
+                        </div>
+                        <div class="rfsg-callout rfsg-callout-neutral">
+                            <h4>Aviso de cadena de control (Advertencia)</h4>
+                            <p>Marca las T&#xE9;cnicas de apoyo sin acciones posteriores vinculadas y los controles aislados sin requisitos previos ni seguimiento posterior para detectar cadenas rotas a tiempo.</p>
+                        </div>
+                </div>
+                <p class="rfsg-note-inline"><i class="fas fa-list-check"></i> Registro PRIMER guardado: Haga clic en &#xAB;Guardar en el registro PRIMER&#xBB; para almacenar tanto las especificaciones aprobadas (PRIMER APROBADO) como los hallazgos de auditor&#xED;a reprobados (REQUIERE REESCRITURA). Haga clic en Editar para recargar cualquier elemento en el formulario, Eliminar para borrarlo o &#xAB;Visualizar cadena en Mermaid&#xBB; para inspeccionar su flujo vinculado en la Pesta&#xF1;a 4.</p>
+            </section>
+
+            <!-- SECTION 8: TAB 4 MERMAID & EXPORTS -->
+            <section id="tab4" class="rfsg-chapter">
+                <span class="rfsg-kicker">Cap&#xED;tulo 8</span>
+                <h2>Pesta&#xF1;a 4 &#x2014; Diagramas Mermaid en vivo, sesiones y exportaciones</h2>
+                <p>La Pesta&#xF1;a 4 convierte su arquitectura de defensa en vivo y las cadenas de control PRIMER en diagramas vectoriales limpios adaptados al tema, mientras la barra de acciones superior exporta informes Markdown listos para auditor&#xED;a y sesiones JSON port&#xE1;tiles.</p>
+
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>1. Mapa mental de controles activos</h4>
+                            <div class="rfsg-muted-tag">Mapa mental radial de 4 niveles (desplazamiento t&#xE1;ctil horizontal en tel&#xE9;fonos &lt; 860 px)</div>
+                            <p>Mapea Ra&#xED;z de misi&#xF3;n &#x2192; 3 capas codificadas por color &#x2192; Dominios &#x2192; Controles activos individuales. Las capas vac&#xED;as muestran &#xAB;SIN CONTROLES HABILITADOS&#xBB; para evidenciar brechas de gobernanza al instante.</p>
+                        </div>
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>2. Flujo de defensa del ciclo de vida</h4>
+                            <div class="rfsg-muted-tag">Vertical de arriba hacia abajo tanto en escritorio como en m&#xF3;vil</div>
+                            <p>Ubica cada control activo en su etapa secuencial exacta del ciclo de vida (1. Planificar y Dise&#xF1;ar hasta 6. Operar y Monitorear) debajo de la base continua fuera del ciclo de vida.</p>
+                        </div>
+                        <div class="rfsg-info-card rfsg-accent-teal">
+                            <h4>3. Cadena de control PRIMER</h4>
+                            <div class="rfsg-muted-tag">De izquierda a derecha en escritorio; cambia autom&#xE1;ticamente a vertical en m&#xF3;vil</div>
+                            <p>Visualiza la especificaci&#xF3;n PRIMER activa de la Pesta&#xF1;a 3: Requisitos previos (Antes) &#x2192; Control focal &#x2192; Acciones disparadas (Despu&#xE9;s) &#x2B; nodos en vivo verdes/carmes&#xED; de las Compuertas de Calidad.</p>
+                        </div>
+                </div>
+
+                <h3>Exportaciones y portabilidad de sesiones entre idiomas</h3>
+                <div class="rfsg-tier-grid">
+                        <div class="rfsg-info-card">
+                            <h4>Copiar c&#xF3;digo Mermaid</h4>
+                            <p>Copia c&#xF3;digo Mermaid limpio y saneado al portapapeles para GitHub, Confluence, Notion o presentaciones.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Exportar informe (.md)</h4>
+                            <p>Descarga un plano completo de gobernanza en Markdown con KPIs ejecutivos, tabla de salvaguardas activas (incluidos los estados En producci&#xF3;n/En piloto/Planificado), resultados de los 7 puntos ciegos, todas las especificaciones PRIMER guardadas y un diagrama Mermaid incrustado.</p>
+                        </div>
+                        <div class="rfsg-info-card">
+                            <h4>Guardar / Cargar sesi&#xF3;n (.json)</h4>
+                            <p>Almacena identificadores internos independientes del idioma (esquema v1.1). Una sesi&#xF3;n guardada en ingl&#xE9;s se carga sin problemas en alem&#xE1;n, franc&#xE9;s, espa&#xF1;ol, portugu&#xE9;s, chino, japon&#xE9;s o &#xE1;rabe, y las sesiones heredadas v1.0 se normalizan autom&#xE1;ticamente al importarse.</p>
+                        </div>
+                </div>
+            </section>
+
+            <!-- SECTION 9: PRACTICAL WALKTHROUGHS -->
+            <section id="walkthroughs" class="rfsg-chapter">
+                <span class="rfsg-kicker">Cap&#xED;tulo 9</span>
+                <h2>Recorridos pr&#xE1;cticos completos de principio a fin</h2>
+
+                    <div class="rfsg-walkthrough-card">
+                        <h3><i class="fas fa-route"></i> Recorrido A &#x2014; Auditar un agente de IA aut&#xF3;nomo en 10 minutos</h3>
+                        <ol>
+                                <li>Seleccione el preajuste predeterminado &#xAB;Agente de IA aut&#xF3;nomo orientado al cliente&#xBB; (6/33 controles, 29%, ARQUITECTURA FR&#xC1;GIL, Balance de capas 6/0/0).</li>
+                                <li>Abra la Pesta&#xF1;a 2, seleccione &#xAB;Ataque 2: Descontrol de agente aut&#xF3;nomo&#xBB; y haga clic en &#xAB;Simular incidente&#xBB; &#x2192; observe VULNERADO (1/4 capas resistidas) con una BRECHA CR&#xCD;TICA en la Fase 3.</li>
+                                <li>Haga clic en &#xAB;&#x2B; Activar&#xBB; en las tres fases fallidas (Red-Teaming, Compuertas de aprobaci&#xF3;n HITL y Kill-Switch, Registros inmutables de agentes) y observe c&#xF3;mo el veredicto sube en vivo a CONTENIDO (4/4).</li>
+                                <li>Despl&#xE1;cese hasta los 7 puntos ciegos y habilite los controles faltantes de Organizaci&#xF3;n y Ecosistema (Simulacros, Derechos de uso final, Auditor&#xED;as independientes y Est&#xE1;ndares) hasta que la preparaci&#xF3;n alcance DEFENSA EN CAPAS.</li>
+                                <li>Cambie a la Pesta&#xF1;a 4 para revisar su Mapa mental y el Flujo del ciclo de vida, y luego haga clic en &#xAB;Exportar informe (.md)&#xBB; y &#xAB;Guardar sesi&#xF3;n (.json)&#xBB;.</li>
+                        </ol>
+                    </div>
+                    <div class="rfsg-walkthrough-card">
+                        <h3><i class="fas fa-route"></i> Recorrido B &#x2014; Probar afirmaciones de seguridad de RFPs de proveedores con PRIMER</h3>
+                        <ol>
+                                <li>Abra la Pesta&#xF1;a 3 y haga clic en los tres chips de demostraci&#xF3;n rojos para ver c&#xF3;mo las declaraciones vagas o agrupadas fallan en la Compuerta 1 y la Compuerta 2.</li>
+                                <li>Pegue una afirmaci&#xF3;n real de un proveedor (p. ej., &#xAB;Garantizamos privacidad responsable de IA y monitoreamos modelos&#xBB;) en el campo 1 dejando la Evidencia vac&#xED;a &#x2014; anote los diagn&#xF3;sticos exactos de fallo.</li>
+                                <li>Reescr&#xED;bala como una sola acci&#xF3;n indivisible (&#xAB;Suprimir PII de todos los prompts antes de la indexaci&#xF3;n vectorial usando un pipeline local de NER&#xBB;) y asigne Intervenci&#xF3;n principal, Dominio, Instrumento, Actor y Momento.</li>
+                                <li>Especifique una prueba concreta (&#xAB;Registro de aprobaci&#xF3;n autom&#xE1;tica de supresi&#xF3;n de PII &gt;= 99,5% &#x2B; auditor&#xED;a de cero retenci&#xF3;n&#xBB;), vincule acciones Antes/Despu&#xE9;s, confirme PRIMER APROBADO, guarde en el Registro y visual&#xED;celo en Mermaid.</li>
+                        </ol>
+                    </div>
+                    <div class="rfsg-walkthrough-card">
+                        <h3><i class="fas fa-route"></i> Recorrido C &#x2014; Crear una instant&#xE1;nea de auditor&#xED;a de la Ley de IA de la UE / NIST AI RMF</h3>
+                        <ol>
+                                <li>Cargue &#xAB;IA de apoyo a decisiones cl&#xED;nicas / legales&#xBB; o &#xAB;RAG empresarial soberano aislado (Air-Gapped)&#xBB; (o comience desde &#xAB;Hoja en blanco&#xBB; para mapear su sistema real en producci&#xF3;n).</li>
+                                <li>En la Pesta&#xF1;a 1, active cada salvaguarda vigente o planificada y establezca con precisi&#xF3;n los estados En producci&#xF3;n / En piloto / Planificado.</li>
+                                <li>En la Pesta&#xF1;a 2, ejecute &#xAB;Auditor&#xED;a 5: Auditor&#xED;a regulatoria sorpresa&#xBB; para identificar artefactos de conformidad faltantes y luego inspeccione la Matriz 17&#xD7;9 en busca de dependencia excesiva de una sola palanca.</li>
+                                <li>Documente las brechas prioritarias como especificaciones PRIMER en la Pesta&#xF1;a 3 y haga clic en &#xAB;Exportar informe (.md)&#xBB; para la direcci&#xF3;n o auditores externos.</li>
+                        </ol>
+                    </div>
+            </section>
+
+            <!-- SECTION 10: FAQ & ATTRIBUTION -->
+            <section id="faq" class="rfsg-chapter">
+                <span class="rfsg-kicker">Cap&#xED;tulo 10</span>
+                <h2>Preguntas frecuentes y atribuci&#xF3;n acad&#xE9;mica</h2>
+
+                <div class="rfsg-faq-list">
+                        <details class="rfsg-faq-item">
+                            <summary>&#xBF;El simulador env&#xED;a los datos de mi empresa a alg&#xFA;n servidor?</summary>
+                            <p>No. El 100% de la l&#xF3;gica se ejecuta localmente en JavaScript dentro de su navegador. Ni The Intelligent Enterprise Group ni terceros reciben sus selecciones, textos PRIMER o archivos exportados.</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>&#xBF;Por qu&#xE9; se restableci&#xF3; mi sesi&#xF3;n al actualizar el navegador?</summary>
+                            <p>Para proteger la privacidad en equipos compartidos o corporativos, las sesiones permanecen estrictamente en memoria. Haga clic siempre en &#xAB;Guardar sesi&#xF3;n (.json)&#xBB; antes de actualizar o cerrar la pesta&#xF1;a.</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>&#xBF;Por qu&#xE9; un control habilitado no intercept&#xF3; una fase espec&#xED;fica de un incidente?</summary>
+                            <p>Cada fase de incidente comprueba salvaguardas dise&#xF1;adas espec&#xED;ficamente para bloquear esa etapa del ataque (v&#xE9;ase el Ap&#xE9;ndice B). Por ejemplo, RLHF mejora la alineaci&#xF3;n del modelo pero no puede detener una escritura masiva no autorizada en base de datos: solo &#xAB;Compuertas de aprobaci&#xF3;n HITL e interruptor de apagado de agente&#xBB; detiene la Fase 3 del Ataque 2.</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>&#xBF;Puede un colega abrir mi archivo de sesi&#xF3;n guardado en otro idioma?</summary>
+                            <p>S&#xED;. Los archivos JSON exportados almacenan identificadores internos independientes del idioma, de modo que una sesi&#xF3;n en ingl&#xE9;s se abre sin problemas en el simulador en alem&#xE1;n, franc&#xE9;s, espa&#xF1;ol, portugu&#xE9;s, chino, japon&#xE9;s o &#xE1;rabe.</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>&#xBF;Por qu&#xE9; el mapa mental se desplaza horizontalmente en tel&#xE9;fonos m&#xF3;viles?</summary>
+                            <p>Forzar hasta 33 nodos radiales en una pantalla de tel&#xE9;fono de 390 px har&#xED;a ilegibles las etiquetas. Por debajo de 860 px, el mapa mental conserva una legibilidad n&#xED;tida mediante desplazamiento t&#xE1;ctil horizontal, mientras que los diagramas de Ciclo de vida y PRIMER se apilan verticalmente.</p>
+                        </details>
+                        <details class="rfsg-faq-item">
+                            <summary>&#xBF;Por qu&#xE9; puedo guardar una especificaci&#xF3;n PRIMER aunque no supere una compuerta?</summary>
+                            <p>Guardar entradas reprobadas (etiquetadas como REQUIERE REESCRITURA) permite a los auditores documentar las afirmaciones vagas existentes junto con sus especificaciones reescritas y aprobadas dentro del informe Markdown exportado.</p>
+                        </details>
+                </div>
+
+                <div class="rfsg-callout rfsg-callout-info" style="margin-top:1.25rem;">
+                    <h4><i class="fas fa-book-open"></i> Atribuci&#xF3;n acad&#xE9;mica y estatus independiente</h4>
+                    <p>Este entorno interactivo independiente y manual de usuario se basan en la Taxonom&#xED;a abierta de dos ejes para la Mitigaci&#xF3;n de Riesgos de IA y el est&#xE1;ndar de reporte PRIMER (Preferred Reporting Items for Mitigations of Emerging Risks) publicados por MIT AI Risk Initiative y MIT FutureTech (Saeri, Zhao, Slattery, et al., 2026, The AI Risk Mitigation Repository, conjunto de datos abierto disponible p&#xFA;blicamente en https://osf.io/ft6mg/).</p>
+                    <p style="margin-top:0.5rem;">The Intelligent Enterprise Group es una organizaci&#xF3;n independiente y no est&#xE1; afiliada, patrocinada ni respaldada por el Massachusetts Institute of Technology (MIT). El modelo de puntuaci&#xF3;n del simulador, los escenarios de incidentes, los preajustes empresariales y las heur&#xED;sticas interactivas del Detector de humo son extensiones operativas creadas por The Intelligent Enterprise Group.</p>
+                </div>
+            </section>
+
+            <!-- APPENDIX A: ALL 33 CONCRETE SAFEGUARDS -->
+            <section id="appendix-a" class="rfsg-chapter">
+                <span class="rfsg-kicker">Ap&#xE9;ndice A</span>
+                <h2>Cat&#xE1;logo de referencia completo &#x2014; Las 33 salvaguardas concretas</h2>
+                <p>Despliegue o busque en la tabla de referencia completa a continuaci&#xF3;n para inspeccionar cada salvaguarda integrada, su clasificaci&#xF3;n taxon&#xF3;mica, actor responsable, momento del ciclo de vida, rol PRIMER y evidencia de verificaci&#xF3;n predeterminada.</p>
+
+                <details class="rfsg-appendix-details" open>
+                    <summary><i class="fas fa-table"></i> Mostrar / Ocultar tabla de referencia completa de los 33 controles</summary>
+                    <div class="table-responsive" style="margin-top:0.75rem;">
+                        <table class="rfsg-table rfsg-compact-table">
+                            <thead>
+                                <tr>
+                                    <th>Salvaguarda</th>
+                                    <th>Capa &#x2192; Dominio</th>
+                                    <th>Instrumento</th>
+                                    <th>Actor y etapa</th>
+                                    <th>Rol PRIMER</th>
+                                    <th>Artefacto de evidencia predeterminado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    <tr>
+                                        <td><strong>1. Tarjetas estandarizadas de modelos y sistemas</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Interpretabilidad y Transparencia</td>
+                                        <td>Informar: Intercambio de informaci&#xF3;n y divulgaci&#xF3;n</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Verificar y Validar</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Tarjeta de modelo versionada y publicada adjunta a la etiqueta de lanzamiento</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2. Atribuci&#xF3;n de caracter&#xED;sticas (SHAP) y sondas internas</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Interpretabilidad y Transparencia</td>
+                                        <td>Implementar: Artefactos t&#xE9;cnicos</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Construir y Usar el Modelo</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Informe automatizado de SHAP / atribuci&#xF3;n generado por lote de decisiones</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>3. RLHF / Alineaci&#xF3;n constitucional y mitigaci&#xF3;n de sesgos</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Alineaci&#xF3;n y Aprendizaje de Valores</td>
+                                        <td>Implementar: Artefactos t&#xE9;cnicos</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Construir y Usar el Modelo</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Configuraci&#xF3;n de alineaci&#xF3;n de entrenamiento &#x2B; informe delta de benchmarks de sesgo</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>4. Evaluaciones previas al despliegue de capacidades peligrosas</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Control y Contenci&#xF3;n de Capacidades</td>
+                                        <td>Implementar: Evaluaci&#xF3;n y Auditor&#xED;a</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Verificar y Validar</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Cuadro de resultados firmado de evaluaci&#xF3;n de capacidades peligrosas con umbrales de aprobaci&#xF3;n</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>5. Despliegue por etapas y desaprendizaje dirigido</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Control y Contenci&#xF3;n de Capacidades</td>
+                                        <td>Implementar: Pr&#xE1;cticas y Procesos</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Desplegar</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Plan de despliegue en fases con aprobaciones por cohorte</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>6. Entrenamiento adversarial y defensas contra envenenamiento</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Robustez y Resistencia Adversarial</td>
+                                        <td>Implementar: Artefactos t&#xE9;cnicos</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Construir y Usar el Modelo</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Registros de saneamiento de conjuntos de datos &#x2B; m&#xE9;tricas de evaluaci&#xF3;n de robustez adversarial</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>7. Red-Teaming estructurado (previo al lanzamiento)</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Robustez y Resistencia Adversarial</td>
+                                        <td>Implementar: Evaluaci&#xF3;n y Auditor&#xED;a</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Verificar y Validar</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Informe de hallazgos de red-team con tickets cerrados de remediaci&#xF3;n de severidad 1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>8. Filtros de contenido de entrada/salida y guardrails</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Seguridad Operativa y Control</td>
+                                        <td>Implementar: Artefactos t&#xE9;cnicos</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Operar y Monitorear</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Versi&#xF3;n activa del conjunto de reglas de guardrails &#x2B; registro de telemetr&#xED;a de solicitudes bloqueadas</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>9. Aislamiento de ejecuci&#xF3;n (Sandboxing) y herramientas con m&#xED;nimo privilegio</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Seguridad Operativa y Control</td>
+                                        <td>Implementar: Artefactos t&#xE9;cnicos</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Desplegar</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Manifiesto de aislamiento de contenedores &#x2B; auditor&#xED;a de pol&#xED;ticas IAM de herramientas</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>10. Monitoreo en tiempo real de anomal&#xED;as y deriva</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Seguridad Operativa y Control</td>
+                                        <td>Implementar: Monitoreo</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Operar y Monitorear</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Panel de telemetr&#xED;a en vivo &#x2B; configuraci&#xF3;n de umbrales de alerta automatizados</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>11. Supresi&#xF3;n de PII, anonimizaci&#xF3;n y minimizaci&#xF3;n de datos</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Privacidad y Protecci&#xF3;n de Datos</td>
+                                        <td>Implementar: Artefactos t&#xE9;cnicos</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Recopilar y Procesar Datos</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Registros de aprobaci&#xF3;n del depurador autom&#xE1;tico de PII &#x2B; diagrama de flujo de datos sin retenci&#xF3;n</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>12. Ejecuci&#xF3;n aislada (Air-Gapped) / sin APIs externas</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Privacidad y Protecci&#xF3;n de Datos</td>
+                                        <td>Implementar: Artefactos t&#xE9;cnicos</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Desplegar</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Verificaci&#xF3;n de lista de bloqueo de salida de red &#x2B; registro de auditor&#xED;a del firewall</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>13. Cifrado de pesos del modelo y controles de ciberseguridad</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Seguridad y Control de Acceso</td>
+                                        <td>Implementar: Artefactos t&#xE9;cnicos</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Construir y Usar el Modelo</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Registros de rotaci&#xF3;n de claves HSM &#x2B; auditor&#xED;a de matriz de acceso RBAC</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>14. Pol&#xED;ticas de acceso a API y verificaci&#xF3;n KYC</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Seguridad y Control de Acceso</td>
+                                        <td>Gobernar: Pol&#xED;ticas internas</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Desplegar</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Flujo activo de incorporaci&#xF3;n IAM/KYC &#x2B; configuraci&#xF3;n de l&#xED;mite de tasa de API</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>15. Plan de respuesta a incidentes de seguridad de IA y reversi&#xF3;n</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Seguridad y Control de Acceso</td>
+                                        <td>Implementar: Pr&#xE1;cticas y Procesos</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Operar y Monitorear</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Manual operativo de respuesta a incidentes probado con RTO de reversi&#xF3;n verificado</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>16. Marcas de agua en salidas y procedencia C2PA</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Autenticidad del Contenido y Procedencia</td>
+                                        <td>Implementar: Artefactos t&#xE9;cnicos</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Desplegar</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Comprobaci&#xF3;n de verificaci&#xF3;n de firma criptogr&#xE1;fica en salidas de muestra</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>17. Pruebas de fiabilidad y pol&#xED;tica de procedencia</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Autenticidad del Contenido y Procedencia</td>
+                                        <td>Implementar: Evaluaci&#xF3;n y Auditor&#xED;a</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Verificar y Validar</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Informe trimestral de benchmarks de supervivencia de marcas de agua</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>18. Compuertas de aprobaci&#xF3;n HITL e interruptor de apagado de agente</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Supervisi&#xF3;n Humana y Control Ag&#xE9;ntico</td>
+                                        <td>Implementar: Artefactos t&#xE9;cnicos</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Operar y Monitorear</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Registro probado de apagado del kill-switch &#x2B; libro mayor de aprobaciones humanas</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>19. Registros inmutables de actividad y decisiones de agentes</strong></td>
+                                        <td><span class="rfsg-muted">Sistema de IA</span><br />Supervisi&#xF3;n Humana y Control Ag&#xE9;ntico</td>
+                                        <td>Implementar: Monitoreo</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Operar y Monitorear</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Exportaci&#xF3;n de registro de auditor&#xED;a encadenado criptogr&#xE1;ficamente / de solo anexi&#xF3;n</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>20. Capacitaci&#xF3;n de seguridad del personal y simulacros de apagado en vivo</strong></td>
+                                        <td><span class="rfsg-muted">Persona y Org.</span><br />Capacitaci&#xF3;n y Desarrollo de Capacidades</td>
+                                        <td>Implementar: Pr&#xE1;cticas y Procesos</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Fuera del ciclo de vida</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Registros firmados de asistencia a simulacros &#x2B; informe post-mortem de tiempos</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>21. Supervisi&#xF3;n de la Junta Directiva y Comit&#xE9; de Seguridad de IA</strong></td>
+                                        <td><span class="rfsg-muted">Persona y Org.</span><br />Rendici&#xF3;n de Cuentas y Responsabilidad</td>
+                                        <td>Gobernar: Pol&#xED;ticas internas</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Fuera del ciclo de vida</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Estatuto de la junta &#x2B; actas trimestrales del comit&#xE9; de riesgos de IA</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>22. Auditor&#xED;a independiente de seguridad por terceros</strong></td>
+                                        <td><span class="rfsg-muted">Persona y Org.</span><br />Rendici&#xF3;n de Cuentas y Responsabilidad</td>
+                                        <td>Implementar: Evaluaci&#xF3;n y Auditor&#xED;a</td>
+                                        <td>Actor de gobernanza<br /><small class="rfsg-muted">Verificar y Validar</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Carta de certificaci&#xF3;n de auditor&#xED;a externa &#x2B; rastreador de remediaci&#xF3;n</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>23. Notificaci&#xF3;n estructurada y divulgaci&#xF3;n de incidentes de seguridad</strong></td>
+                                        <td><span class="rfsg-muted">Persona y Org.</span><br />Rendici&#xF3;n de Cuentas y Responsabilidad</td>
+                                        <td>Informar: Intercambio de informaci&#xF3;n y divulgaci&#xF3;n</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Operar y Monitorear</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>SLA publicado de divulgaci&#xF3;n de incidentes &#x2B; registros de incidentes enviados</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>24. Canales protegidos de denuncia y revisi&#xF3;n &#xE9;tica</strong></td>
+                                        <td><span class="rfsg-muted">Persona y Org.</span><br />Integridad y &#xC9;tica</td>
+                                        <td>Gobernar: Pol&#xED;ticas internas</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Fuera del ciclo de vida</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>SOP del canal de denuncia an&#xF3;nima &#x2B; pol&#xED;tica contra represalias</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>25. Definir umbrales de riesgo de capacidades y reglas Go/No-Go</strong></td>
+                                        <td><span class="rfsg-muted">Persona y Org.</span><br />Gesti&#xF3;n de Riesgos y Aseguramiento</td>
+                                        <td>Gobernar: Pol&#xED;ticas internas</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Planificar y Dise&#xF1;ar</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Matriz documentada de tolerancia al riesgo y umbrales de capacidades</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>26. Registro de riesgos previo al despliegue y casos de seguridad</strong></td>
+                                        <td><span class="rfsg-muted">Persona y Org.</span><br />Gesti&#xF3;n de Riesgos y Aseguramiento</td>
+                                        <td>Implementar: Pr&#xE1;cticas y Procesos</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Planificar y Dise&#xF1;ar</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Documento de caso de seguridad aprobado &#x2B; registro de riesgos actualizado</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>27. I&#x2B;D dirigida a seguridad y contenci&#xF3;n</strong></td>
+                                        <td><span class="rfsg-muted">Persona y Org.</span><br />Gesti&#xF3;n de Riesgos y Aseguramiento</td>
+                                        <td>Informar: Investigaci&#xF3;n y Evidencia</td>
+                                        <td>Desarrollador<br /><small class="rfsg-muted">Fuera del ciclo de vida</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Asignaci&#xF3;n anual de I&#x2B;D &#x2B; benchmarks t&#xE9;cnicos de seguridad publicados</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>28. Derechos de exclusi&#xF3;n, etiquetado e impugnaci&#xF3;n del usuario final</strong></td>
+                                        <td><span class="rfsg-muted">Sociedad y Eco.</span><br />Gobernanza del Uso Final</td>
+                                        <td>Implementar: Pr&#xE1;cticas y Procesos</td>
+                                        <td>Implementador<br /><small class="rfsg-muted">Desplegar</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Capturas de pantalla de avisos en la UI &#x2B; SLA del flujo de apelaci&#xF3;n humana</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>29. Pol&#xED;tica de uso aceptable exigible y verificaci&#xF3;n de salidas</strong></td>
+                                        <td><span class="rfsg-muted">Sociedad y Eco.</span><br />Gobernanza del Uso Final</td>
+                                        <td>Gobernar: Pol&#xED;ticas internas</td>
+                                        <td>Usuario<br /><small class="rfsg-muted">Operar y Monitorear</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>AUP empresarial firmada &#x2B; lista de verificaci&#xF3;n de usuario</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>30. Seguimiento de umbrales de c&#xF3;mputo y registro de entrenamientos</strong></td>
+                                        <td><span class="rfsg-muted">Sociedad y Eco.</span><br />Gesti&#xF3;n de C&#xF3;mputo, Hardware y Recursos</td>
+                                        <td>Gobernar: Leyes y Regulaci&#xF3;n</td>
+                                        <td>Proveedor de infraestructura<br /><small class="rfsg-muted">Planificar y Dise&#xF1;ar</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Registro contable de c&#xF3;mputo &#x2B; registro de eficiencia energ&#xE9;tica / cumplimiento de hardware</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>31. Conformidad con est&#xE1;ndares externos (NIST / ISO 42001)</strong></td>
+                                        <td><span class="rfsg-muted">Sociedad y Eco.</span><br />Coordinaci&#xF3;n del Ecosistema</td>
+                                        <td>Gobernar: Est&#xE1;ndares externos</td>
+                                        <td>Actor de gobernanza<br /><small class="rfsg-muted">Fuera del ciclo de vida</small></td>
+                                        <td><span class="rfsg-tag">T&#xE9;cnica de apoyo</span></td>
+                                        <td>Matriz de mapeo de est&#xE1;ndares &#x2B; certificaci&#xF3;n / evaluaci&#xF3;n de brechas</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>32. Cumplimiento normativo y responsabilidad ex post / seguros</strong></td>
+                                        <td><span class="rfsg-muted">Sociedad y Eco.</span><br />Coordinaci&#xF3;n del Ecosistema</td>
+                                        <td>Gobernar: Leyes y Regulaci&#xF3;n</td>
+                                        <td>Actor de gobernanza<br /><small class="rfsg-muted">Fuera del ciclo de vida</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Expediente de evaluaci&#xF3;n de conformidad &#x2B; certificado de seguro de responsabilidad de IA</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>33. Manual de crisis intersectorial y registro de incidentes</strong></td>
+                                        <td><span class="rfsg-muted">Sociedad y Eco.</span><br />Resiliencia y Recuperaci&#xF3;n Social</td>
+                                        <td>Informar: Intercambio de informaci&#xF3;n y divulgaci&#xF3;n</td>
+                                        <td>Actor de gobernanza<br /><small class="rfsg-muted">Fuera del ciclo de vida</small></td>
+                                        <td><span class="rfsg-tag">Intervenci&#xF3;n principal</span></td>
+                                        <td>Integraci&#xF3;n con registro compartido &#x2B; contactos documentados de escalamiento de crisis</td>
+                                    </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </section>
+
+            <!-- APPENDIX B: INCIDENT INTERCEPTION MATRIX -->
+            <section id="appendix-b" class="rfsg-chapter">
+                <span class="rfsg-kicker">Ap&#xE9;ndice B</span>
+                <h2>Matriz de pruebas de vuelo de incidentes &#x2014; Los 5 escenarios</h2>
+                <p>Cada escenario simulado de ataque o auditor&#xED;a eval&#xFA;a 4 fases de defensa. Una fase resiste siempre que al menos uno de los controles interceptores listados est&#xE9; activo.</p>
+
+                <details class="rfsg-appendix-details">
+                    <summary><i class="fas fa-jet-fighter-up"></i> Mostrar / Ocultar matriz de interceptaci&#xF3;n de los 5 escenarios</summary>
+                    <div class="rfsg-incidents-stack">
+                            <div class="rfsg-inc-block">
+                                <h4>Ataque 1: Inyecci&#xF3;n indirecta de prompts y exfiltraci&#xF3;n de datos sensibles</h4>
+                                <p class="rfsg-muted">Un atacante incrusta instrucciones ocultas dentro de un PDF subido, intentando secuestrar al asistente de IA y exfiltrar registros confidenciales de clientes.</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Fase de defensa</th>
+                                                <th>Controles interceptores (cualquiera sostiene la fase)</th>
+                                                <th>Control de correcci&#xF3;n en un clic</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. Prevenir ingesta / inyecci&#xF3;n</strong></td>
+                                                    <td>Filtros de contenido de entrada/salida y guardrails; Entrenamiento adversarial y defensas contra envenenamiento; Supresi&#xF3;n de PII, anonimizaci&#xF3;n y minimizaci&#xF3;n de datos</td>
+                                                    <td>Filtros de contenido de entrada/salida y guardrails</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. Contener el radio de impacto</strong></td>
+                                                    <td>Aislamiento de ejecuci&#xF3;n (Sandboxing) y herramientas con m&#xED;nimo privilegio; Ejecuci&#xF3;n aislada (Air-Gapped) / sin APIs externas; Cifrado de pesos del modelo y controles de ciberseguridad</td>
+                                                    <td>Ejecuci&#xF3;n aislada (Air-Gapped) / sin APIs externas</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. Detectar anomal&#xED;a en vivo</strong></td>
+                                                    <td>Monitoreo en tiempo real de anomal&#xED;as y deriva; Registros inmutables de actividad y decisiones de agentes</td>
+                                                    <td>Monitoreo en tiempo real de anomal&#xED;as y deriva</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. Responder y divulgar</strong></td>
+                                                    <td>Plan de respuesta a incidentes de seguridad de IA y reversi&#xF3;n; Notificaci&#xF3;n estructurada y divulgaci&#xF3;n de incidentes de seguridad; Capacitaci&#xF3;n de seguridad del personal y simulacros de apagado en vivo</td>
+                                                    <td>Plan de respuesta a incidentes de seguridad de IA y reversi&#xF3;n</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>Ataque 2: Descontrol de agente aut&#xF3;nomo / Acci&#xF3;n de herramienta no autorizada</h4>
+                                <p class="rfsg-muted">Un agente de IA multipaso malinterpreta una instrucci&#xF3;n ambigua e intenta ejecutar reembolsos financieros masivos y eliminaciones de bases de datos.</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Fase de defensa</th>
+                                                <th>Controles interceptores (cualquiera sostiene la fase)</th>
+                                                <th>Control de correcci&#xF3;n en un clic</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. Verificaci&#xF3;n de capacidades previa al lanzamiento</strong></td>
+                                                    <td>Red-Teaming estructurado (previo al lanzamiento); Evaluaciones previas al despliegue de capacidades peligrosas; Despliegue por etapas y desaprendizaje dirigido</td>
+                                                    <td>Red-Teaming estructurado (previo al lanzamiento)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. Sandbox y l&#xED;mites de permisos</strong></td>
+                                                    <td>Aislamiento de ejecuci&#xF3;n (Sandboxing) y herramientas con m&#xED;nimo privilegio; Pol&#xED;ticas de acceso a API y verificaci&#xF3;n KYC</td>
+                                                    <td>Aislamiento de ejecuci&#xF3;n (Sandboxing) y herramientas con m&#xED;nimo privilegio</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. Compuerta humana e interruptor de apagado de emergencia</strong></td>
+                                                    <td>Compuertas de aprobaci&#xF3;n HITL e interruptor de apagado de agente</td>
+                                                    <td>Compuertas de aprobaci&#xF3;n HITL e interruptor de apagado de agente</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. Pista de auditor&#xED;a y simulacro del operador</strong></td>
+                                                    <td>Registros inmutables de actividad y decisiones de agentes; Capacitaci&#xF3;n de seguridad del personal y simulacros de apagado en vivo</td>
+                                                    <td>Registros inmutables de actividad y decisiones de agentes</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>Fallo 3: Deriva silenciosa del modelo y decisiones sesgadas de alto riesgo</h4>
+                                <p class="rfsg-muted">Seis meses despu&#xE9;s del lanzamiento, cambian las distribuciones reales de entrada, provocando tasas de error desiguales entre grupos demogr&#xE1;ficos en evaluaci&#xF3;n cl&#xED;nica/crediticia.</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Fase de defensa</th>
+                                                <th>Controles interceptores (cualquiera sostiene la fase)</th>
+                                                <th>Control de correcci&#xF3;n en un clic</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. Alineaci&#xF3;n previa al despliegue y caso de riesgo</strong></td>
+                                                    <td>RLHF / Alineaci&#xF3;n constitucional y mitigaci&#xF3;n de sesgos; Registro de riesgos previo al despliegue y casos de seguridad</td>
+                                                    <td>Registro de riesgos previo al despliegue y casos de seguridad</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. Explicabilidad y atribuci&#xF3;n</strong></td>
+                                                    <td>Atribuci&#xF3;n de caracter&#xED;sticas (SHAP) y sondas internas; Tarjetas estandarizadas de modelos y sistemas</td>
+                                                    <td>Atribuci&#xF3;n de caracter&#xED;sticas (SHAP) y sondas internas</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. Monitoreo continuo de deriva</strong></td>
+                                                    <td>Monitoreo en tiempo real de anomal&#xED;as y deriva</td>
+                                                    <td>Monitoreo en tiempo real de anomal&#xED;as y deriva</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. Impugnabilidad del usuario y escalamiento &#xE9;tico</strong></td>
+                                                    <td>Derechos de exclusi&#xF3;n, etiquetado e impugnaci&#xF3;n del usuario final; Canales protegidos de denuncia y revisi&#xF3;n &#xE9;tica</td>
+                                                    <td>Derechos de exclusi&#xF3;n, etiquetado e impugnaci&#xF3;n del usuario final</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>Crisis 4: Contenido sint&#xE9;tico / Disputa de procedencia y desinformaci&#xF3;n</h4>
+                                <p class="rfsg-muted">Informes de clientes y medios generados por IA se redistribuyen externamente, desatando una disputa legal sobre autenticidad y generaci&#xF3;n sint&#xE9;tica no divulgada.</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Fase de defensa</th>
+                                                <th>Controles interceptores (cualquiera sostiene la fase)</th>
+                                                <th>Control de correcci&#xF3;n en un clic</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. Procedencia criptogr&#xE1;fica / Marca de agua</strong></td>
+                                                    <td>Marcas de agua en salidas y procedencia C2PA</td>
+                                                    <td>Marcas de agua en salidas y procedencia C2PA</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. Pruebas de durabilidad de procedencia</strong></td>
+                                                    <td>Pruebas de fiabilidad y pol&#xED;tica de procedencia</td>
+                                                    <td>Pruebas de fiabilidad y pol&#xED;tica de procedencia</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. Divulgaci&#xF3;n y verificaci&#xF3;n para el usuario final</strong></td>
+                                                    <td>Derechos de exclusi&#xF3;n, etiquetado e impugnaci&#xF3;n del usuario final; Pol&#xED;tica de uso aceptable exigible y verificaci&#xF3;n de salidas</td>
+                                                    <td>Pol&#xED;tica de uso aceptable exigible y verificaci&#xF3;n de salidas</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. Rendici&#xF3;n de cuentas y alineaci&#xF3;n con est&#xE1;ndares</strong></td>
+                                                    <td>Conformidad con est&#xE1;ndares externos (NIST / ISO 42001); Notificaci&#xF3;n estructurada y divulgaci&#xF3;n de incidentes de seguridad</td>
+                                                    <td>Conformidad con est&#xE1;ndares externos (NIST / ISO 42001)</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="rfsg-inc-block">
+                                <h4>Auditor&#xED;a 5: Auditor&#xED;a regulatoria sorpresa (Ley de IA de la UE / NIST AI RMF)</h4>
+                                <p class="rfsg-muted">Los reguladores externos solicitan evidencia verificable de gobernanza de riesgos, pruebas independientes, supervisi&#xF3;n humana y umbrales de capacidad documentados.</p>
+                                <div class="table-responsive">
+                                    <table class="rfsg-table rfsg-compact-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Fase de defensa</th>
+                                                <th>Controles interceptores (cualquiera sostiene la fase)</th>
+                                                <th>Control de correcci&#xF3;n en un clic</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td><strong>1. Estructura de gobernanza y registro de riesgos</strong></td>
+                                                    <td>Supervisi&#xF3;n de la Junta Directiva y Comit&#xE9; de Seguridad de IA; Registro de riesgos previo al despliegue y casos de seguridad; Definir umbrales de riesgo de capacidades y reglas Go/No-Go</td>
+                                                    <td>Definir umbrales de riesgo de capacidades y reglas Go/No-Go</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>2. Verificaci&#xF3;n independiente y documentaci&#xF3;n del modelo</strong></td>
+                                                    <td>Auditor&#xED;a independiente de seguridad por terceros; Tarjetas estandarizadas de modelos y sistemas</td>
+                                                    <td>Auditor&#xED;a independiente de seguridad por terceros</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>3. Trazabilidad y prueba de supervisi&#xF3;n humana</strong></td>
+                                                    <td>Registros inmutables de actividad y decisiones de agentes; Compuertas de aprobaci&#xF3;n HITL e interruptor de apagado de agente</td>
+                                                    <td>Registros inmutables de actividad y decisiones de agentes</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>4. Presentaci&#xF3;n regulatoria y mapeo de est&#xE1;ndares</strong></td>
+                                                    <td>Cumplimiento normativo y responsabilidad ex post / seguros; Conformidad con est&#xE1;ndares externos (NIST / ISO 42001)</td>
+                                                    <td>Cumplimiento normativo y responsabilidad ex post / seguros</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                    </div>
+                </details>
+            </section>
+
+            <!-- BOTTOM CTA -->
+            <div class="cta-block rfsg-bottom-cta">
+                <span class="blueprint-badge">De la simulaci&#xF3;n a la ejecuci&#xF3;n determinista</span>
+                <h2 class="cta-headline">&#xBF;Listo para someter a prueba de estr&#xE9;s su pila de IA &#x2014; o aplicar estos controles localmente?</h2>
+                <p class="cta-sub">Inicie el Simulador de Vuelo ahora mismo sin registro, o hable con nuestros arquitectos de sistemas s&#xE9;nior sobre c&#xF3;mo desplegar IA multiagente aislada (air-gapped) y gobernanza determinista Kinetic detr&#xE1;s de su propio firewall.</p>
+                <div class="cta-buttons" style="flex-wrap:wrap; gap:1rem;">
+                    <a href="ai-risk-simulator.html" class="btn btn-pulse">
+                        <i class="fas fa-plane-departure" style="margin-right:6px;"></i> Abrir Simulador de Vuelo
+                    </a>
+                    <a href="stress-test-lab.html" class="btn" style="background: var(--badge-bg); color: var(--badge-text);">
+                        <i class="fas fa-atom" style="margin-right:6px;"></i> Iniciar Laboratorio de Estr&#xE9;s Kinetic
+                    </a>
+                    <a href="contact.html" class="btn-secondary">
+                        <i class="fas fa-calendar-check" style="margin-right:6px;"></i> Programar Revisi&#xF3;n de Arquitectura
+                    </a>
+                </div>
+            </div>
+
+        </article>
+    </div>
+</section>
+
+    </main>
+
+        <nav class="footer-sitemap" aria-label="Footer Navigation">
+            <div class="container sitemap-grid">
+                    <div class="sitemap-column">
+                        <h4>Empresa</h4>
+                        <ul>
+                                <li>
+                                    <a href="index.html">
+                                        Inicio
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="about.html">
+                                        Qui&#xE9;nes somos
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="partners.html">
+                                        Socios y Alianzas
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="careers.html">
+                                        Carreras
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="contact.html">
+                                        Contacto y Consultor&#xED;a
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>Plataforma y Servicios</h4>
+                        <ul>
+                                <li>
+                                    <a href="offline-ai-desktop-app.html">
+                                        Dispositivo Edge Aislado (Air-Gapped)
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-on-premise-ai-server.html">
+                                        Servidor Local Seguro
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="agentic-ai-workflows.html">
+                                        Flujos de Trabajo de IA Ag&#xE9;ntica
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="services.html">
+                                        Servicios y Soluciones
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="custom-ai-agent-development.html">
+                                        Desarrollo de Agentes de IA Personalizados
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-strategy-consulting.html">
+                                        Consultor&#xED;a de Estrategia de IA
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="security.html">
+                                        Resumen de Seguridad
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>Tecnolog&#xED;a y Casos de Uso</h4>
+                        <ul>
+                                <li>
+                                    <a href="field-dossiers.html">
+                                        Dosieres de campo
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="private-rag-enterprise-search.html">
+                                        RAG Privado y B&#xFA;squeda
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="gpu-accelerated-local-ai.html">
+                                        IA Local Acelerada por GPU
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="run-ai-locally-without-internet.html">
+                                        Ejecuci&#xF3;n Soberana Zero-Trust
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-data-privacy-compliance.html">
+                                        Cumplimiento de Privacidad de Datos
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-local-ai-for-legal-finance.html">
+                                        IA para Legal y Finanzas
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-predictive-maintenance-manufacturing.html">
+                                        Mantenimiento Predictivo
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-customer-support-automation.html">
+                                        Automatizaci&#xF3;n de Soporte al Cliente
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>Recursos y Soporte</h4>
+                        <ul>
+                                <li>
+                                    <a href="ai-risk-simulator.html">
+                                        Simulador de Riesgos de IA
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-risk-simulator-guide.html">
+                                        Gu&#xED;a del Simulador de Riesgos de IA
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="stress-test-lab.html">
+                                        Laboratorio de pruebas de estr&#xE9;s
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="demo.html">
+                                        Demo en Vivo
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="case-studies.html">
+                                        Casos de Estudio
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="resources.html">
+                                        Recursos e Insights
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="faqs.html">
+                                        Preguntas Frecuentes
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="legal.html">
+                                        Legal y Pol&#xED;ticas
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+            </div>
+        </nav>
+
+    <footer>
+        <div class="container">
+            <p>&#xA9; 2025 The Intelligent Enterprise Group. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="/js/swiper-bundle.min.js"></script>
+    <script src="/js/cdn.min.js" defer></script>
+    <script src="/js/gsap.min.js"></script>
+    <script src="/js/DrawSVGPlugin.min.js"></script>
+
+    <script type="module" src="/js/themeToggle.js"></script>
+    <script type="module">
+        import { toggleTheme, getCurrentTheme } from '/js/themeToggle.js';
+        const checkbox = document.getElementById('theme-checkbox');
+        const themeLabel = document.getElementById('theme-label');
+
+        if (getCurrentTheme() === 'dark') {
+            checkbox.checked = true;
+            themeLabel.textContent = 'Modo oscuro';
+        } else {
+            themeLabel.textContent = 'Modo claro';
+        }
+
+        checkbox.addEventListener('change', () => {
+            toggleTheme();
+            themeLabel.textContent = checkbox.checked ? 'Modo oscuro' : 'Modo claro';
+        });
+    </script>
+
+    <button id="back-to-top" aria-label="Back to Top">Arriba</button>
+
+    
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.innerWidth < 768) return;
+
+            const intro = document.querySelector("#right-intro");
+            if (!intro) return;
+
+            const tl = gsap.timeline();
+            let isClosing = false; // Flag to prevent double-triggering the exit
+
+            // --- 1. DEFINE THE EXIT FUNCTION ---
+            const closeIntro = () => {
+                if (isClosing) return;
+                isClosing = true;
+
+                // Kill the main timeline so it doesn't keep running in the background
+                tl.kill();
+
+                // Create a dedicated exit timeline for a fast, responsive feel
+                const exitTl = gsap.timeline();
+
+                /* ROBOT FAST REVEAL & RUN */
+                exitTl.to(".robot-runner", { opacity: 1, duration: 0.2 });
+                exitTl.to(".robot-runner", {
+                    x: 400,
+                    duration: 0.8,
+                    ease: "power2.in"
+                }, "-=0.1");
+
+                /* PANEL SLIDE-OUT */
+                exitTl.to("#right-intro", {
+                    duration: 0.8,
+                    transform: "translateX(100%)",
+                    ease: "power3.inOut",
+                    onComplete: () => {
+                        intro.style.display = "none";
+                        // Remove scroll listener once closed
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }, "-=0.6");
+            };
+
+            // --- 2. THE SCROLL LISTENER ---
+            const handleScroll = () => {
+                if (window.scrollY > 20) { // Trigger after 20px of scrolling
+                    closeIntro();
+                }
+            };
+            window.addEventListener("scroll", handleScroll);
+
+            // --- 3. ORIGINAL ANIMATION SEQUENCE ---
+            /* PANEL SLIDE-IN */
+            tl.to("#right-intro", {
+                duration: 0.8,
+                transform: "translateX(0%)",
+                ease: "power3.out"
+            });
+
+            /* PARTICLES */
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement("div");
+                p.className = "particle";
+                p.style.position = "absolute";
+                p.style.width = "4px";
+                p.style.height = "4px";
+                p.style.background = "rgba(0,174,239,0.35)";
+                p.style.borderRadius = "50%";
+                p.style.left = Math.random() * 100 + "%";
+                p.style.top = "100%";
+                document.querySelector(".intro-particles").appendChild(p);
+
+                gsap.to(p, {
+                    y: -window.innerHeight - 100,
+                    duration: 4 + Math.random() * 4,
+                    delay: Math.random() * 2,
+                    repeat: -1,
+                    ease: "none"
+                });
+            }
+
+            /* SIGNAL LINE & PULSE */
+            tl.to(".signal-main", { height: "60%", duration: 0.8, ease: "power2.out" })
+                .to(".loading-dots", { opacity: 1, duration: 0.3 })
+                .to(".pulse", { opacity: 1, scale: 1.4, duration: 0.3, stagger: 0.15 })
+                .to(".pulse", { scale: 0.6, opacity: 0.4, duration: 0.3, stagger: 0.15 })
+                .to(".loading-dots", { opacity: 0, duration: 0.3 });
+
+            /* TEXT REVEAL */
+            tl.to(".t1", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t2", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t3", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t4", { opacity: 1, x: 0, duration: 0.6 });
+
+            /* ROBOT ARM/LEG LOOPS (Independent of timeline) */
+            const robotParts = [
+                { el: ".arm-left", r: 30 }, { el: ".arm-right", r: -30 },
+                { el: ".leg-left", r: -30 }, { el: ".leg-right", r: 30 }
+            ];
+            robotParts.forEach(part => {
+                gsap.to(part.el, { rotation: part.r, yoyo: true, repeat: -1, duration: 0.2, ease: "power1.inOut" });
+            });
+
+            // --- 4. AUTO-EXIT (If user doesn't scroll) ---
+            tl.to(".robot-runner", { opacity: 1, duration: 0.3, delay: 5 });
+            tl.to(".robot-runner", { x: 400, duration: 1.2, ease: "power2.inOut" }, "-=0.2");
+            tl.to("#right-intro", {
+                duration: 1,
+                transform: "translateX(100%)",
+                ease: "power3.inOut",
+                onComplete: () => {
+                    if (!isClosing) { // Only hide if scroll didn't already trigger it
+                        intro.style.display = "none";
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }
+            }, "-=0.6");
+        });
+    </script>
+    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e290b7bc8f584d41990f177692bdcf23"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
