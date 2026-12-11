@@ -1,0 +1,334 @@
+{
+  "metaVersion": "Versión:",
+  "metaBaseline": "Referencia de precios:",
+  "metaArch": "Arquitectura:",
+  "metaArchVal": "100 % Local HTML / JS / JSON",
+  "metaAudience": "Público:",
+  "metaAudienceVal": "Directivos, TI y Responsables de Procesos",
+  "toc": [
+    "Propósito y Filosofía de los Cuatro Pilares",
+    "Guía de Inicio Rápido (Pestañas 1 a 6)",
+    "Entorno Global y Ajustes de la Barra Superior",
+    "Parámetros de Departamentos y Procesos Explicados",
+    "Los 5 Modelos de Despliegue y Facturación de IA",
+    "Cómo Leer Resultados, Gráficos y Señales de Decisión",
+    "Finanzas Claras: Flujo de Caja a 3 Años y Curva J",
+    "Comparar Dos Escenarios Lado a Lado (Pestaña 3: A vs. B)",
+    "Guardar, Cargar Escenarios y Actualizar Precios",
+    "Fórmulas de Referencia y Personalización Técnica",
+    "Fuentes de Datos Verificadas y Referencias Académicas"
+  ],
+  "s1_h": "1. Propósito y Filosofía de los Cuatro Pilares",
+  "s1_p": "La mayoría de las calculadoras de IA en línea solo multiplican volúmenes de tokens por tarifas públicas de API — generando cifras diminutas (céntimos por consulta) que ocultan el coste real de la IA dentro de una empresa. El <strong>Simulador de Coste Real de la IA</strong> está diseñado para conversaciones honestas basadas en evidencia: modela procesos empresariales completos en varios departamentos y los compara con su <strong>Base 100 % Humana</strong> en cuatro pilares:",
+  "s1_cards": [
+    [
+      "1. Coste Total de Propiedad Financiero (TCO)",
+      "Suma las facturas de proveedores IA o hardware, el <strong>tiempo de revisión humana (HITL)</strong> y el <strong>mantenimiento/gobernanza TI mensual</strong>. También expone el desperdicio de licencias sin uso («shelfware») y separa las facturas reales de los ahorros teóricos de tiempo."
+    ],
+    [
+      "2. Huella Energética y de Carbono",
+      "Estima la electricidad mensual (kWh) y las emisiones (kg CO₂e) usando la intensidad de carbono de su red local y estudios científicos revisados — siempre como un <strong>rango transparente Bajo–Medio–Alto</strong> en lugar de falsa precisión."
+    ],
+    [
+      "3. Control y Soberanía de Datos",
+      "Puntúa el control organizativo de 0 a 100 según dónde viajan los datos (API Cloud, SaaS o su propio servidor On-Premise), su sensibilidad y si aplican las reglas de Alto Riesgo del EU AI Act."
+    ],
+    [
+      "4. Impacto Humano y Carga de Trabajo",
+      "Mide las horas netas liberadas (en Equivalentes a Tiempo Completo o FTE), las horas dedicadas a verificar resultados de IA y advierte contra la <strong>fatiga de «aprobación mecánica»</strong> o las <strong>brechas de supervisión</strong> en decisiones sensibles."
+    ]
+  ],
+  "s2_h": "2. Guía de Inicio Rápido (Pestañas 1 a 6)",
+  "s2_steps": [
+    "<strong>Defina su Contexto Empresarial (Barra Superior):</strong> Elija idioma (<code>EN / NL / FR / DE / ES / PT-BR / ZH-CN / JA / AR</code>), divisa (<code>EUR €</code> o <code>USD $</code>), región eléctrica/carbono (predeterminado: Bélgica) y la clase de servidor GPU On-Premise para autoalojamiento local.",
+    "<strong>Pestaña 1 — Cartera Empresarial:</strong> Use los <strong>Perfiles Rápidos de Empresa</strong> (<em>Gran Empresa</em> [predeterminado], <em>Mediana Empresa</em>, <em>Pequeña / PYME</em>, <em>Equipo Pequeño (10–20)</em> o <em>Limpiar (0)</em> para empezar desde cero), o active/desactive departamentos individuales y haga clic en <strong>+ Añadir Proceso</strong>. Despliegue cualquier tarjeta para ajustar cifras operativas habituales (tickets, contratos, empleados, tiempo de revisión, coste por hora).",
+    "<strong>Pestaña 2 — Flujo de Caja a 3 Años:</strong> Añada costes iniciales de integración, limpieza de datos y formación, fije los meses de rampa de adopción y el porcentaje de tiempo liberado que realmente se traduce en valor financiero.",
+    "<strong>Pestaña 3 — Comparar A vs. B:</strong> Haga clic en <strong>Comparar Actual vs. 100 % Local</strong> para contrastar Nube vs. On-Premise al instante, fije su cartera como A para ajustar B en vivo o suba dos archivos <code>.json</code> para ver el informe de diferencia neta y las curvas superpuestas a 3 años.",
+    "<strong>Pestaña 4 — Metodología y Fuentes:</strong> Inspeccione cada fórmula, tipo de cambio, supuesto energético y enlace directo a las tarifas de proveedores.",
+    "<strong>Pestañas 5 y 6 — Informe Imprimible y Manual de Usuario:</strong> Personalice título y notas e imprima el Informe Ejecutivo o este Manual en PDF A4 en su idioma elegido."
+  ],
+  "s3_h": "3. Entorno Global y Ajustes de la Barra Superior",
+  "s3_cols": [
+    "Control / Ajuste",
+    "Qué Significa",
+    "Cómo Configurarlo"
+  ],
+  "s3_rows": [
+    [
+      "Selector de Idioma (EN / NL / FR / DE / ES / PT-BR / ZH-CN / JA / AR)",
+      "Detecta automáticamente el idioma del navegador en la primera visita (o mediante <code>?lang=en|nl|fr|de|es|pt-br|zh-cn|ja|ar</code>) y cambia textos, gráficos, informes, manuales y separadores numéricos desde archivos JSON en <code>wwwroot/i18n/</code>.",
+      "Cambie en cualquier momento arriba a la derecha; su elección se guarda localmente."
+    ],
+    [
+      "Selector EUR € / USD $",
+      "Convierte cada cifra financiera dinámicamente usando el tipo de cambio de <code>pricing.json</code> (actualmente 1 USD = €{fx}).",
+      "Use EUR para comités europeos y USD para cotejar facturas de proveedores estadounidenses."
+    ],
+    [
+      "Región de Red Eléctrica y Carbono",
+      "Establece tanto la tarifa eléctrica comercial (€/kWh para servidores locales) como la intensidad de carbono (gCO₂e/kWh).",
+      "Elija la región donde operan sus servidores o nube (Bélgica 145, Francia 55, UE-27 210, Alemania 320, EE. UU. 380 o PPA 100 % Renovable)."
+    ],
+    [
+      "Clase de Hardware On-Premise",
+      "Selecciona el servidor GPU compartido por todos los departamentos configurados en <em>On-Premise</em>: Equipo Pequeño (DGX Spark / Mac Studio 128GB, 7,5k €), Servidor PYME (2× RTX PRO 6000 96GB, 44k €), Servidor Mediano (4× L40S, 105k €) o Clúster Empresarial (8× H200, 365k €).",
+      "Ajuste el servidor a su tamaño de empresa. El motor solo añade nodos extra si la demanda combinada supera la capacidad de un servidor."
+    ],
+    [
+      "Incluir Pila de Plataforma Cloud",
+      "Añade la infraestructura cloud gestionada necesaria alrededor de flujos Cloud API, Créditos e Híbridos: base vectorial RAG y embeddings, OCR documental, alojamiento/Private Link y Guardrails/Observabilidad. Estrictamente <strong>0 € para On-Premise</strong> (bases/OCR locales).",
+      "Déjelo ACTIVADO (predeterminado) para un TCO realista nube vs. local; desactívelo temporalmente para aislar facturas brutas de tokens."
+    ],
+    [
+      "Mostrar Cálculo de Tokens y Costes",
+      "Muestra un desglose técnico dentro de cada tarjeta abierta (ejecuciones/mes, llamadas LLM, millones de tokens, gasto IA, HITL y ahorro neto).",
+      "Manténgalo DESACTIVADO para presentaciones ejecutivas limpias; actívelo cuando TI o Finanzas quieran auditar las fórmulas."
+    ],
+    [
+      "Modo Claro / Modo Oscuro",
+      "Alterna entre vista diurna y oscura de bajo brillo. La impresión a PDF siempre fuerza automáticamente páginas blancas de alto contraste.",
+      "Elija el modo más cómodo para su pantalla o proyector."
+    ]
+  ],
+  "s4_h": "4. Parámetros de Departamentos y Procesos Explicados",
+  "s4_p": "Cada tarjeta departamental solicita cifras operativas cotidianas que los responsables de equipo ya conocen. El simulador las traduce internamente a llamadas de agentes LLM, volúmenes de tokens, paquetes de créditos o carga de servidor GPU.",
+  "s4_cols": [
+    "Entrada Departamental",
+    "Qué Controla",
+    "Guía Recomendada"
+  ],
+  "s4_rows": [
+    [
+      "Casilla de Departamento",
+      "Activa o desactiva este departamento en todos los totales, gráficos, proyecciones de caja y comparativas.",
+      "Active únicamente los departamentos incluidos en su piloto o plan de despliegue."
+    ],
+    [
+      "Volumen Mensual",
+      "Número de casos tramitados al mes (tickets, contratos, facturas, RFPs, candidaturas) o empleados con licencia.",
+      "Use promedios mensuales reales de su CRM, ERP o plantilla."
+    ],
+    [
+      "Complejidad de Tareas y Documentos",
+      "Define cuánto debe trabajar la IA: desde un prompt rápido único hasta un enjambre autónomo de subagentes con bucles críticos y tokens de razonamiento.",
+      "<em>Simple</em> = triaje/respuestas cortas; <em>Estándar</em> = RAG y consultas; <em>Complejo</em> = contratos/RFPs largos; <em>Enjambre Autónomo</em> = investigación multiagente."
+    ],
+    [
+      "Licencias y Adopción Activa (%)",
+      "Visible en planes Por Usuario e Híbridos. Modela cuántas licencias paga frente al porcentaje de empleados que las usan cada semana.",
+      "Los despliegues masivos suelen arrancar en un 35 %–55 % de uso activo. Las licencias ociosas se marcan automáticamente como «shelfware»."
+    ],
+    [
+      "Resultados Revisados por Humanos (%)",
+      "Porcentaje de borradores de IA que un empleado debe revisar o aprobar antes de emitirlos.",
+      "Mantenga el 100 % en Legal, RR. HH. y RFPs comerciales; 20 %–40 % en triaje de Soporte o excepciones de Facturas."
+    ],
+    [
+      "Tiempo de Revisión y Tiempo Manual",
+      "Minutos para verificar un borrador de IA frente a los minutos que toma hoy la tarea <em>sin IA</em>.",
+      "Sea realista con la revisión: comprobar un resumen contractual complejo aún requiere 20–30 minutos."
+    ],
+    [
+      "Coste Laboral Total (€/h)",
+      "Coste completo para la empresa por hora (salario + cotizaciones sociales + gastos generales).",
+      "Referencias europeas: Soporte 38–48 €/h, Finanzas/RR. HH. 55–65 €/h, TI 80–95 €/h, Legal 100–140 €/h."
+    ],
+    [
+      "Sensibilidad de los Datos",
+      "Clasifica la confidencialidad de <em>Baja</em> a <em>Crítica (Alto Riesgo EU AI Act)</em>. Ajusta la puntuación de Control de Datos y dispara alertas de cumplimiento.",
+      "Use <em>Crítica</em> en selección/evaluación de RR. HH., decisiones de crédito o datos sanitarios/personales regulados."
+    ],
+    [
+      "Integración y Operaciones TI Mensuales (€)",
+      "Coste mensual continuo para mantener conectores, actualizar prompts/agentes, vigilar la precisión y realizar auditorías de seguridad.",
+      "Nunca lo deje en 0 € en producción. Rango típico: 400–1.500 €/mes por flujo automatizado."
+    ]
+  ],
+  "s4_sub_h": "Cómo se Traduce la Complejidad en Bucles de Agentes y Tokens",
+  "s4_sub_p": "Los sistemas agénticos complejos lanzan varios subagentes, reintentan llamadas fallidas a herramientas, arrastran un contexto creciente en cada turno y emiten tokens ocultos de razonamiento («thinking»). Estos perfiles calibrados (editables en <code>processes.json</code>) modelan ese multiplicador automáticamente:",
+  "s4_ccols": [
+    "Perfil de Complejidad",
+    "Pasos (Agentes)",
+    "Reintentos",
+    "Llamadas LLM / Ejec.",
+    "Contexto / Thinking",
+    "Tokens Est. / Ejec.",
+    "Créditos"
+  ],
+  "s5_h": "5. Los 5 Modelos de Despliegue y Facturación de IA",
+  "s5_p": "Las organizaciones compran IA de cinco formas distintas y puede combinarlas libremente entre departamentos:",
+  "s5_steps": [
+    "<strong>API Cloud por Uso (Tokens):</strong> Paga a Google, Anthropic u OpenAI estrictamente por tokens procesados — modelando lecturas de caché ({cache} %), <strong>recargos de escritura en caché (10 % @ 1,25×)</strong>, <strong>umbrales de contexto largo</strong> (p. ej., 5× sobre 100K en Haiku 5.5), +{eu} % de residencia UE, más la <strong>Pila de Plataforma Cloud</strong> gestionada (BD vectorial RAG, OCR, hosting, guardrails).",
+    "<strong>Licencias Empresariales por Usuario (Per-Seat SaaS):</strong> Cuota mensual fija por empleado (Microsoft 365 Copilot, Google Workspace Gemini, ChatGPT Business, Claude Team) con <strong>cuotas incluidas por usuario activo (2,0M–4,0M/mes)</strong> y <strong>facturación automática de excedentes</strong> si el uso supera el límite — manteniendo la alerta de licencias ociosas («shelfware»).",
+    "<strong>Créditos de Agente Medidos (Microsoft Copilot Studio):</strong> Paquetes mensuales prepagados (200 $ por 25.000 créditos). Cada ejecución consume 4, 12, 32 o 75 créditos según la complejidad.",
+    "<strong>Híbrido Licencia + Uso API (p. ej., Claude Enterprise):</strong> Cobra una cuota fija mensual de acceso por asiento <em>más</em> facturación medida de tokens por uso real.",
+    "<strong>Clúster IA Local Autoalojado (Su Propio Servidor):</strong> Ejecuta modelos de pesos abiertos (Llama, Qwen, Mistral vía vLLM) en su servidor GPU. <strong>Cero tarifas externas de tokens o licencias</strong> y máxima soberanía de datos (96–98/100). A cambio paga un suelo operativo mensual fijo: amortización a 4 años, garantía escalonada 3 %–12 % ({maint} % activa), alojamiento/refrigeración, electricidad local (PUE {pue}) y tiempo parcial de administración MLOps. ¡Varios departamentos locales comparten automáticamente el mismo servidor!"
+  ],
+  "s6_h": "6. Cómo Leer Resultados, Gráficos y Señales de Decisión",
+  "s6_1_h": "6.1 Las Cuatro Tarjetas KPI del Panel (Pestaña 1)",
+  "s6_1_items": [
+    "<strong>1. TCO Financiero:</strong> Suma mensual de <em>Tarifas IA + Revisión Humana + TI Ops</em>. Verde indica que la IA reduce el coste total frente al proceso manual; rojo indica sobrecoste actual.",
+    "<strong>2. Energía y Carbono:</strong> Punto medio mensual de kWh y kg CO₂e, más el rango científico Bajo–Alto y hogares belgas equivalentes (~290 kWh/hogar/mes).",
+    "<strong>3. Control de Datos (0–100):</strong> <strong>85–100</strong> = Alta Soberanía (Local On-Premise); <strong>70–84</strong> = Nube Empresarial Gestionada; <strong>&lt;70</strong> = Requiere Revisión de Gobernanza.",
+    "<strong>4. Impacto Humano (FTE Liberados):</strong> Convierte las horas netas ahorradas al mes en Equivalentes a Tiempo Completo ({fteHrs} horas laborales/FTE/año)."
+  ],
+  "s6_2_h": "6.2 Interpretar Gráficos y Señales en la Pestaña 1",
+  "s6_2_items": [
+    "<strong>Coste Mensual Real vs. Base Humana:</strong> Expone visualmente el «iceberg de costes ocultos» — observe con qué frecuencia la Revisión Humana (verde azulado) + TI Ops (ámbar) superan las tarifas brutas de IA (azul).",
+    "<strong>Impacto por Departamento:</strong> La barra apilada de cada área se compara con una <strong>línea vertical discontinua</strong> (su coste manual actual). Detenerse a la izquierda = ahorro neto (verde <strong>Ahorra €...</strong>); sobrepasarla = sobrecoste (rojo <strong>+€... más</strong>).",
+    "<strong>Señales de Decisión Ejecutiva:</strong> Advierten automáticamente sobre <em>Costes Ocultos</em> (≥65 % coste no-IA), <em>Licencias Infrautilizadas (Shelfware)</em>, <em>Dimensionamiento On-Premise</em>, <em>Departamentos con ROI Negativo</em> y <em>Fatiga de Revisión / Brechas de Supervisión</em>."
+  ],
+  "s7_h": "7. Finanzas Claras: Flujo de Caja a 3 Años y Curva J (Pestaña 2)",
+  "s7_p": "No necesita formación financiera para usar la Pestaña 2. Responde a la pregunta práctica que hace todo consejo de administración: <strong>«¿Cuánto dinero real pagamos en 3 años y cuánto tarda la inversión en amortizarse?»</strong>",
+  "s7_cards": [
+    [
+      "Desembolso Real vs. Ahorros de Tiempo «en el Papel»",
+      "El <strong>Desembolso Directo (Out-of-Pocket)</strong> es dinero real que sale de la cuenta bancaria para pagar facturas: consultores, formación, servidores GPU, APIs cloud, licencias Copilot y TI Ops.<br><br>El <strong>Tiempo Ahorrado</strong> son horas liberadas del personal. Si alguien ahorra 20 minutos al día, ¡su nómina no baja sola! Ese tiempo solo se convierte en efectivo cuando evita nuevas contrataciones, recorta horas extra/agencias o genera ingresos adicionales."
+    ],
+    [
+      "El Deslizador «Realización en Efectivo (%)»",
+      "Como casi nunca el 100 % de los minutos liberados se convierte en efectivo inmediato, la Pestaña 2 incluye un <strong>deslizador de realización (predeterminado: 30 %)</strong>.<br><br><strong>0 %</strong> = Visión estricta de facturas.<br><strong>25 %–40 %</strong> = Estándar realista de dirección financiera (CFO).<br><strong>100 %</strong> = Valor teórico completo (p. ej., sustituir facturación de agencias externas)."
+    ],
+    [
+      "¿Qué es la «Curva J» y el Plazo de Retorno?",
+      "Casi todo proyecto de IA pierde caja los primeros meses: se paga configuración y formación en el Mes 0 y durante la <strong>Rampa de Adopción</strong> (p. ej., Meses 1–6) los equipos aprenden mientras las licencias fijas y TI ya facturan al 100 %. La línea acumulada desciende primero y luego remonta como una <strong>J</strong>. El <strong>Plazo de Retorno (Payback)</strong> es el mes exacto en que vuelve a superar los 0 €."
+    ],
+    [
+      "CapEx vs. OpEx (Comprar vs. Alquilar)",
+      "<strong>OpEx (Gasto Operativo)</strong> equivale a alquilar: baja entrada inicial y facturas mensuales continuas (APIs Cloud, licencias Copilot).<br><br><strong>CapEx (Inversión de Capital)</strong> equivale a comprar su servidor: desembolso inicial mayor (p. ej., 7.500 € o 44.000 €) seguido de costes mensuales mucho menores. Active la casilla CapEx Mes 0 en la Pestaña 2 para ver ese pago en el Día 1 (la amortización mensual se elimina automáticamente para no duplicar costes)."
+    ]
+  ],
+  "s8_h": "8. Comparar Dos Escenarios Lado a Lado (Pestaña 3: A vs. B)",
+  "s8_p": "La Pestaña 3 permite comparar con total transparencia dos planes organizativos — por ejemplo, <em>Escenario A: Su Mix Cloud Actual</em> frente a <em>Escenario B: Servidor 100 % Local Autoalojado</em>. Cada supuesto permanece visible y auditable:",
+  "s8_items": [
+    "<strong>1 Clic Actual vs. 100 % Local:</strong> Haga clic en <strong>Comparar Actual vs. 100 % Local</strong> para congelar su configuración activa como A y compararla automáticamente con ejecutar los mismos departamentos en su servidor GPU local (incluyendo CapEx en Mes 0).",
+    "<strong>Modo «Qué Pasaría Si» en Vivo:</strong> Haga clic en <strong>Fijar Actual como A (B en Vivo)</strong> y ajuste parámetros en las Pestañas 1 y 2 para ver la diferencia actualizarse al instante.",
+    "<strong>Modo Dos Archivos:</strong> Haga clic en <strong>Subir JSON</strong> en A y B para comparar dos escenarios exportados de un taller y pulse <strong>Imprimir Comparativa / PDF</strong>."
+  ],
+  "s8_sub_h": "Entender las Dos Vistas del Gráfico Comparativo",
+  "s8_cards": [
+    [
+      "Vista 1: Desembolso Directo (Predeterminada y Recomendada)",
+      "Grafica <strong>solo las facturas reales pagadas</strong> en 36 meses (setup + formación + hardware + IA y TI Ops mensuales) — excluyendo ahorros blandos de tiempo para que salarios idénticos no oculten la diferencia entre Nube y Local. <strong>Línea más baja = más barato.</strong> Señala el <strong>Mes de Cruce</strong> exacto."
+    ],
+    [
+      "Vista 2: Valor Neto (incl. Ahorro Laboral Realizado)",
+      "Grafica el retorno financiero neto acumulado en 36 meses incluyendo los ahorros laborales realizados (deslizador Pestaña 2). <strong>Línea más alta = mayor valor creado.</strong> Útil cuando dos planes automatizan un número distinto de departamentos."
+    ]
+  ],
+  "s9_h": "9. Guardar, Cargar Escenarios y Actualizar Precios",
+  "s9_cards": [
+    [
+      "Exportar y Cargar Escenario",
+      "Haga clic en <strong>Exportar Escenario</strong> en la barra superior para guardar un archivo <code>.json</code> completo con título, notas, divisa, región eléctrica, hardware, departamentos, flujo de caja y tarifas personalizadas. Use <strong>Cargar Escenario</strong> para restaurarlo en un clic."
+    ],
+    [
+      "Actualizar Precios en Vivo y Autopruebas",
+      "Haga clic en <strong>Tarifas y Ajustes JSON</strong> para editar tipos de cambio, electricidad, tarifas de tokens, licencias o CapEx en vivo. Descargue <code>pricing.json</code> y colóquelo en <code>wwwroot/data/</code> para hacerlo permanente. Pulse <strong>Ejecutar Autopruebas</strong> (o abra <code>?test=1</code>) para verificar las 59 pruebas automáticas."
+    ]
+  ],
+  "s10_h": "10. Fórmulas de Referencia y Personalización Técnica",
+  "s10_note": "<strong>Personalizar Marca e Idiomas:</strong> Edite variables de color en <code>wwwroot/css/styles.css</code>, referencias y marca en <code>wwwroot/data/pricing.json</code> o añada/edite traducciones en <code>wwwroot/i18n/{lang}.json</code> y <code>manual-{lang}.json</code>.",
+  "s11_h": "11. Fuentes de Datos Verificadas y Referencias Académicas (Ene 2027)",
+  "s11_p": "Cada tarifa predeterminada, estimación de hardware, factor de emisión y rango energético se respalda en tarifas públicas de proveedores, agencias estadísticas europeas o investigación científica revisada, etiquetados por certeza: <strong>Tarifa Oficial</strong>, <strong>Dato Oficial</strong> o <strong>Rango Científico / Est. Mercado</strong>.",
+  "s11_1_h": "11.1 Modelos IA en la Nube y Licencias Empresariales",
+  "s11_2_h": "11.2 Hardware On-Premise, Electricidad, Carbono e Investigación Energética",
+  "s11_cols1": [
+    "Proveedor",
+    "Valores de Referencia en pricing.json",
+    "Certeza",
+    "Referencia Primaria (Verificada 10 dic 2026)"
+  ],
+  "s11_cols2": [
+    "Dominio",
+    "Valores de Referencia en el Simulador",
+    "Certeza",
+    "Referencia Primaria"
+  ],
+  "s11_3_h": "11.3 Matices Académicos: ¿Cuándo Supera Realmente lo Local a la Nube?",
+  "s11_caveat_h": "Consideraciones Clave para el Debate Ejecutivo y Académico",
+  "s11_caveat_p": "Un servidor local puede ahorrar entre 150.000 € y 250.000 €+ en 3 años frente al uso intensivo de IA en la nube en varios departamentos — <strong>siempre que considere tres compromisos reales:</strong><br><br><strong>1. Experiencia en Suites Ofimáticas (UX):</strong> Gran parte del ahorro proviene de reemplazar suscripciones como Microsoft 365 Copilot (30 $/usuario/mes). Un modelo local de pesos abiertos funciona en un portal web interno (p. ej., Open WebUI) y no integrado nativamente en Word, Excel, Outlook y Teams.<br><strong>2. Brecha en Razonamiento de Frontera:</strong> Los modelos abiertos (Llama, Qwen, Mistral en 192 GB VRAM) igualan a los comerciales en el 80 %–90 % de triaje, RAG y redacción, pero los modelos propietarios de frontera aún pueden superarles en el 10 % más exigente de análisis legal o estratégico.<br><strong>3. Alta Disponibilidad (Redundancia):</strong> Un único servidor GPU es un punto único de fallo. Los entornos críticos 24/7 suelen adquirir <strong>dos nodos redundantes</strong> (duplicando el CapEx), retrasando el mes de cruce unos 6–10 meses. Por ello muchas empresas eligen una <strong>estrategia Híbrida</strong>: servidores locales para alto volumen y datos sensibles (RR. HH./Legal) + APIs cloud medidas para picos de razonamiento complejo.",
+  "footer": "Simulador de Coste Real de la IA v3.2.4 · Diseñado para decisiones de IA transparentes y basadas en evidencia. Todos los cálculos se ejecutan 100 % en local en su navegador sin transmisión externa de datos.",
+  "cert_vendor": "Tarifa Oficial",
+  "cert_market": "Est. Mercado",
+  "cert_official": "Dato Oficial",
+  "cert_academic": "Oficial / Académico",
+  "cert_research": "Rango Científico",
+  "cert_fx": "Tipo de Mercado",
+  "s10_formulas": [
+    "1. Base Humana (€/mes) = (EjecucionesMes × MinutosManuales / 60) × CosteHoraEur",
+    "2. Labor de Revisión HITL (€/mes) = (EjecucionesMes × %Revisión × MinutosRevisión / 60) × CosteHoraEur",
+    "3. API Cloud (€/mes) = ((EntradaSinCachéM×Ent + EscrituraCachéM×Ent×{cwMult} + LecturaCachéM×Caché + SalidaM×Sal) × CtxLargo × UE) × Cambio",
+    "4. SaaS por Usuario (€/mes) = ((Licencias × Tarifa) + Max(0, TokensM − LicenciasActivas×LímiteM) × TarifaExceso) × Cambio",
+    "5. Pila de Plataforma Cloud (Solo Nube, 0 € Local) = BD Vectorial RAG/Embeddings + OCR Documental + Hosting/PrivateLink + Guardrails/Auditoría",
+    "6. Clúster On-Premise (€/mes) = Nodos × (CapEx/48 + CapEx×Mant%/12 + Colo) + (kW_Med × 730h × PUE_Nivel × €/kWh) + FTE_MLOps",
+    "7. Desembolso Mensual Real = LLM/Licencias/Clúster + Pila de Plataforma Cloud + TI Ops (más Mes-0 Setup + Formación + CapEx GPU opcional)",
+    "8. Valor Neto Realizado/mes = ((Base Humana − Labor HITL) × Rampa% × Realización%) − Desembolso Mensual Real",
+    "9. Huella de Carbono (kg CO₂e/mes) = Total_kWh × IntensidadRed_g_por_kWh / 1.000"
+  ],
+  "s11_rows1": [
+    [
+      "Google Gemini y Workspace",
+      "Gemini 3.5 Flash-Lite ($0,30/$2,50), 3.8 Flash ($1,50/$7,50 tarifa estándar 1 ene 2027; intro dic 2026 fue $0,75/$3,75), Gemini 4 Argon ($4/$20, +10 % endpoint UE); Workspace Business Standard ($14/usr.); Gemini Enterprise Standard ($30/usr.).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "Anthropic Claude",
+      "Haiku 5.5 ($0,10/$0,50 ≤100K ctx), Sonnet 5.5 ($2/$10), Opus 5.5 ($4/$20), Fable 5.2 ($8/$40); Claude Team Standard ($20/usr.); Claude Enterprise ($20/usr. + uso API).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "OpenAI API y ChatGPT",
+      "GPT-6 Luna ($0,10/$0,50), GPT-6.1 Terra ($1/$5), GPT-6.2 Sol ($2/$10), GPT-6.2 Astra ($8/$40); ChatGPT Business Standard ($20/usr. anual, $25 mensual).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "Microsoft Copilot",
+      "Microsoft 365 Copilot Enterprise ($30/usr./mes), Copilot Business ($21/usr./mes), Copilot Studio ($200/mes por 25.000 créditos Copilot).",
+      "cert_vendor",
+      "badge-good"
+    ]
+  ],
+  "s11_rows2": [
+    [
+      "CapEx y Potencia Servidor GPU",
+      "Equipo Pequeño (DGX Spark / Mac Studio 128GB = 7.500 €); Servidor PYME (2× NVIDIA RTX PRO 6000 96GB = 44.000 € sin IVA); Mediana (4× L40S = 105.000 €); Empresarial (8× H200 SXM = 365.000 €).",
+      "cert_market",
+      "badge-warn"
+    ],
+    [
+      "Electricidad Empresarial UE",
+      "Tarifas comerciales del simulador: Bélgica 0,24 €/kWh, media UE-27 0,22 €/kWh, Alemania 0,26 €/kWh, Francia 0,18 €/kWh (basadas en Eurostat no residencial nrg_pc_205 incl. peajes de red).",
+      "cert_official",
+      "badge-info"
+    ],
+    [
+      "Intensidad de Carbono de Red",
+      "Bélgica media 145 gCO₂e/kWh (Francia 55, UE-27 210, Alemania 320, EE. UU. 380).",
+      "cert_academic",
+      "badge-info"
+    ],
+    [
+      "Energía de Inferencia IA",
+      "Bandas Bajo–Medio–Alto basadas en Google Cloud (0,24 Wh), Epoch AI / OpenAI (~0,30–0,34 Wh), Jegham et al. (0,42–2,9 Wh) y benchmarks ML.ENERGY H100/B200.",
+      "cert_research",
+      "badge-warn"
+    ],
+    [
+      "Pila de Plataforma Cloud IA",
+      "BD Vectorial RAG gestionada (180–750 €/mes + 0,10 €/1M ent.), OCR documental (10–85 €/1k ejec.), Hosting y Private Link (75–450 €/mes), Guardrails y Auditoría (30–360 €/mes + 0,12 €/1M tok). 0 € en On-Premise.",
+      "cert_market",
+      "badge-warn"
+    ],
+    [
+      "Tipo de Cambio USD / EUR",
+      "1 USD = €{fx} (editable en Tarifas y Ajustes JSON).",
+      "cert_fx",
+      "badge-info",
+      "BCE / Tipo al contado (10 dic 2026)"
+    ]
+  ]
+}

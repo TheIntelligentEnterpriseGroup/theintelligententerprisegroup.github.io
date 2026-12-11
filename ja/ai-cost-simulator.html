@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+    <meta name="robots" content="index, follow" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content='&#x8CA1;&#x52D9;&#x30B3;&#x30B9;&#x30C8;&#x30FB;&#x96FB;&#x529B;&#x3068;&#x70AD;&#x7D20;&#x30FB;&#x30C7;&#x30FC;&#x30BF;&#x4E3B;&#x6A29;&#x30FB;&#x4EBA;&#x7684;&#x5F71;&#x97FF;&#x306E;4&#x8EF8;&#x3067;&#x30A8;&#x30F3;&#x30BF;&#x30FC;&#x30D7;&#x30E9;&#x30A4;&#x30BA;AI&#x306E;&#x7DCF;&#x6240;&#x6709;&#x30B3;&#x30B9;&#x30C8; (TCO) &#x3092;&#x8A55;&#x4FA1;&#x3057;&#x3001;&#x30AF;&#x30E9;&#x30A6;&#x30C9;API&#x30FB;&#x30B7;&#x30FC;&#x30C8;&#x8AB2;&#x91D1;SaaS&#x30FB;&#x30AA;&#x30F3;&#x30D7;&#x30EC;&#x30DF;&#x30B9;GPU&#x3092;3&#x5E74;&#x30AD;&#x30E3;&#x30C3;&#x30B7;&#x30E5;&#x30D5;&#x30ED;&#x30FC;&#x3067;&#x6BD4;&#x8F03;&#x3057;&#x307E;&#x3059;&#x3002;' />
+    <title>AI &#x771F;&#x306E;&#x30B3;&#x30B9;&#x30C8;&#x30B7;&#x30DF;&#x30E5;&#x30EC;&#x30FC;&#x30BF;&#x30FC; | The Intelligent Enterprise Group</title>
+
+    <style>
+        html { background-color: #3B3A47; }
+    </style>
+    <script>
+        (function () {
+            const key = 'preferredTheme';
+            const stored = localStorage.getItem(key);
+            //const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = stored || 'dark'/*(systemDark ? 'dark' : 'light')*/;
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            } else {
+                document.documentElement.classList.remove('dark-mode');
+            }
+        })();
+    </script>
+
+
+        <link rel="alternate" hreflang="en" href="https://theintelligententerprisegroup.com/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="fr" href="https://theintelligententerprisegroup.com/fr/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="de" href="https://theintelligententerprisegroup.com/de/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="es" href="https://theintelligententerprisegroup.com/es/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="pt" href="https://theintelligententerprisegroup.com/pt/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="zh" href="https://theintelligententerprisegroup.com/zh/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="ja" href="https://theintelligententerprisegroup.com/ja/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="ar" href="https://theintelligententerprisegroup.com/ar/ai-cost-simulator.html" />
+
+
+    <link rel="alternate" hreflang="x-default" href="https://theintelligententerprisegroup.com/ai-cost-simulator.html" />
+
+    <link rel="canonical" href="https://theintelligententerprisegroup.com/ja/ai-cost-simulator.html" />
+
+
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/css/all.min.css" />
+
+    <script src="/js/lang-switcher.js" defer></script>
+
+    <script>
+        (function () {
+            if (localStorage.getItem('currentLang')) return;
+            const supported = [
+                     { code: "en" } ,
+                     { code: "fr" } ,
+                     { code: "de" } ,
+                     { code: "es" } ,
+                     { code: "pt" } ,
+                     { code: "zh" } ,
+                     { code: "ja" } ,
+                     { code: "ar" } 
+            ];
+            const defaultLang = "ja";
+            const navLangs = navigator.languages || [navigator.language || navigator.userLanguage];
+            let detected = null;
+            for (const nav of navLangs) {
+                const code = nav.toLowerCase().split('-')[0];
+                if (supported.find(s => s.code.toLowerCase() === code)) {
+                    detected = code;
+                    break;
+                }
+            }
+            const lang = detected || defaultLang;
+            localStorage.setItem('currentLang', lang);
+            document.documentElement.lang = lang;
+        })();
+    </script>
+
+    <!-- Organization structured data (JSON-LD) -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "The Intelligent Enterprise Group",
+          "url": "https://theintelligententerprisegroup.com/",
+          "logo": "https://theintelligententerprisegroup.com/images/tieg-logo.png",
+          "sameAs": []
+        }
+    </script>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+    
+
+</head>
+<body>
+    <header x-data="{ open: false }">
+        <div class="container header-top">
+            <div class="logo"></div>
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-checkbox" aria-label="Select theme"/>
+                    <span class="slider round"></span>
+                </label>
+                <span id="theme-label">ライトモード</span>
+                <span class="lang-switcher">
+                    <label for="lang-select" class="lang-label">🌐 言語:</label>
+
+                    <!-- Language switcher -->
+                    <select id="lang-select" class="lang-select">
+                        <option value="en" data-path="/">English</option>
+                        <option value="fr" data-path="/fr/">Fran&#xE7;ais</option>
+                        <option value="de" data-path="/de/">Deutsch</option>
+                        <option value="es" data-path="/es/">Espa&#xF1;ol</option>
+                        <option value="pt" data-path="/pt/">Portugu&#xEA;s</option>
+                        <option value="zh" data-path="/zh/">&#x4E2D;&#x6587;</option>
+                        <option value="ja" data-path="/ja/">&#x65E5;&#x672C;&#x8A9E;</option>
+                        <option value="ar" data-path="/ar/">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option>
+                    </select>
+
+                </span>
+            </div>
+        </div>
+        
+        <div class="container header-nav">
+            <button @click="open = !open" class="menu-toggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="var(--nav-link-color)" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+                </svg>
+            </button>
+
+            <nav class="main-nav" :class="{ 'open': open }">
+                <ul>
+                    <li><a href="index.html" class="">&#x30DB;&#x30FC;&#x30E0;</a></li>
+                    <li><a href="about.html" class="">&#x79C1;&#x305F;&#x3061;&#x306B;&#x3064;&#x3044;&#x3066;</a></li>
+                    <li><a href="services.html" class="">&#x30B5;&#x30FC;&#x30D3;&#x30B9;&#x3068;&#x30BD;&#x30EA;&#x30E5;&#x30FC;&#x30B7;&#x30E7;&#x30F3;</a></li>
+                    <li><a href="case-studies.html" class="">&#x4E8B;&#x4F8B;&#x7814;&#x7A76;</a></li>
+                    <li><a href="resources.html" class="">&#x30EA;&#x30BD;&#x30FC;&#x30B9;&#x3068;&#x30A4;&#x30F3;&#x30B5;&#x30A4;&#x30C8;</a></li>
+                    <li><a href="partners.html" class="">&#x30D1;&#x30FC;&#x30C8;&#x30CA;&#x30FC;&#x3068;&#x30A2;&#x30E9;&#x30A4;&#x30A2;&#x30F3;&#x30B9;</a></li>                    
+                    <li><a href="contact.html" class="">&#x304A;&#x554F;&#x3044;&#x5408;&#x308F;&#x305B;&#x30FB;&#x76F8;&#x8AC7;</a></li>
+                    <li class="has-submenu"
+                        x-data="{ openSub: false }"
+                        @mouseenter="openSub = true"
+                        @mouseleave="openSub = false">
+                      <button @click="openSub = !openSub"
+                              aria-haspopup="true"
+                              :aria-expanded="openSub.toString()">
+                        &#x60C5;&#x5831;
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M3 4l3 3 3-3" fill="currentColor"/>
+                        </svg>
+                      </button>
+                      <ul class="submenu" x-show="openSub" @click.outside="openSub = false">
+                        <li><a href="careers.html" class="">&#x63A1;&#x7528;&#x60C5;&#x5831;</a></li>
+                        <li><a href="faqs.html" class="">&#x3088;&#x304F;&#x3042;&#x308B;&#x8CEA;&#x554F;</a></li>
+                        <li><a href="legal.html" class="">&#x6CD5;&#x52D9;&#x3068;&#x30DD;&#x30EA;&#x30B7;&#x30FC;</a></li>
+                      </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+<style>
+    .tco-embed-section {
+        padding: 1.25rem 1rem 3.5rem 1rem;
+    }
+    .tco-embed-shell {
+        max-width: 1520px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .tco-embed-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        background: var(--card-bg);
+        border: 1px solid var(--card-bg2);
+        border-radius: 10px;
+        padding: 0.65rem 1rem;
+    }
+    .tco-embed-note {
+        font-size: 0.85rem;
+        color: var(--text-color);
+        opacity: 0.9;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+    .tco-embed-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    .tco-tool-btn {
+        background: var(--btn-bg);
+        color: var(--btn-text-color);
+        border: none;
+        border-radius: 6px;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .tco-tool-btn:hover {
+        background: var(--btn-hover-bg);
+        color: var(--btn-text-color);
+        text-decoration: none;
+    }
+    .tco-tool-btn.outline {
+        background: transparent;
+        border: 1px solid var(--btn-bg);
+        color: var(--text-color);
+    }
+    .tco-tool-btn.outline:hover {
+        background: var(--btn-bg);
+        color: var(--btn-text-color);
+    }
+    .tco-frame-wrap {
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--card-bg2);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+        background: var(--card-bg);
+    }
+    .tco-frame-wrap iframe {
+        display: block;
+        width: 100%;
+        min-height: 920px;
+        height: 1180px;
+        border: 0;
+        background: transparent;
+    }
+    .tco-embed-shell.tco-fullscreen {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: none !important;
+        z-index: 99999 !important;
+        background: var(--bg-color) !important;
+        padding: 0.85rem 1rem !important;
+        box-sizing: border-box !important;
+    }
+    .tco-embed-shell.tco-fullscreen .tco-frame-wrap {
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 0;
+    }
+    .tco-embed-shell.tco-fullscreen .tco-frame-wrap iframe {
+        height: 100% !important;
+        min-height: 0 !important;
+        flex: 1 1 auto;
+    }
+    .tco-embed-shell.tco-fullscreen .tco-site-disclaimer {
+        display: none;
+    }
+    .tco-site-disclaimer {
+        margin-top: 0.5rem;
+        padding: 1rem 1.2rem;
+        border-radius: 10px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-bg2);
+        border-left: 4px solid var(--btn-bg);
+        font-size: 0.84rem;
+        line-height: 1.55;
+        color: var(--text-color);
+    }
+    html[dir="rtl"] .tco-site-disclaimer {
+        border-left: 1px solid var(--card-bg2);
+        border-right: 4px solid var(--btn-bg);
+    }
+    .tco-site-disclaimer h3 {
+        margin: 0 0 0.35rem 0;
+        font-size: 0.88rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+    .tco-site-disclaimer p {
+        margin: 0 0 0.45rem 0;
+        opacity: 0.88;
+    }
+    .tco-site-disclaimer a {
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+</style>
+
+<section class="kinetic-lab-hero">
+    <div class="container">
+        <span class="kinetic-eyebrow-badge">
+            <i class="fas fa-calculator"></i> &#x30A4;&#x30F3;&#x30BF;&#x30E9;&#x30AF;&#x30C6;&#x30A3;&#x30D6; AI TCO&#x30FB;&#x30C7;&#x30FC;&#x30BF;&#x4E3B;&#x6A29;&#x8A55;&#x4FA1;&#x30C4;&#x30FC;&#x30EB;
+        </span>
+        <h1>AI &#x771F;&#x306E;&#x30B3;&#x30B9;&#x30C8;&#x30B7;&#x30DF;&#x30E5;&#x30EC;&#x30FC;&#x30BF;&#x30FC;</h1>
+        <p class="kinetic-hero-sub">&#x30C8;&#x30FC;&#x30AF;&#x30F3;&#x5358;&#x4FA1;&#x306E;&#x5148;&#x306B;&#x3042;&#x308B;&#x5B9F;&#x614B;&#x3092;&#x53EF;&#x8996;&#x5316;&#x3002;&#x4EBA;&#x624B;&#x78BA;&#x8A8D;&#x5DE5;&#x6570;&#x30FB;IT&#x904B;&#x7528;&#x30FB;&#x30AF;&#x30E9;&#x30A6;&#x30C9;&#x57FA;&#x76E4;&#x30B9;&#x30BF;&#x30C3;&#x30AF;&#x30FB;&#x672A;&#x6D3B;&#x7528;&#x30E9;&#x30A4;&#x30BB;&#x30F3;&#x30B9;&#x307E;&#x3067;&#x542B;&#x3081;&#x305F;&#x8907;&#x6570;&#x90E8;&#x9580;&#x30D7;&#x30ED;&#x30BB;&#x30B9;&#x3092;&#x30E2;&#x30C7;&#x30EB;&#x5316;&#x3057;&#x3001;&#x30AF;&#x30E9;&#x30A6;&#x30C9;AI&#x3068;&#x81EA;&#x793E;&#x30AA;&#x30F3;&#x30D7;&#x30EC;&#x30DF;&#x30B9;GPU&#x3092;3&#x5E74;&#x9593;&#x3067;&#x6BD4;&#x8F03;&#x3067;&#x304D;&#x307E;&#x3059;&#x3002;</p>
+    </div>
+</section>
+
+<section class="tco-embed-section">
+    <div class="tco-embed-shell" id="tco-embed-shell">
+        <div class="tco-embed-toolbar">
+            <span class="tco-embed-note">
+                <i class="fas fa-shield-halved"></i> 100% &#x30D6;&#x30E9;&#x30A6;&#x30B6;&#x5185;&#x30ED;&#x30FC;&#x30AB;&#x30EB;&#x8A08;&#x7B97; &#x2014; &#x4F01;&#x696D;&#x30C7;&#x30FC;&#x30BF;&#x304C;&#x5916;&#x90E8;&#x3078;&#x9001;&#x4FE1;&#x3055;&#x308C;&#x308B;&#x3053;&#x3068;&#x306F;&#x3042;&#x308A;&#x307E;&#x305B;&#x3093;&#x3002;
+            </span>
+            <div class="tco-embed-actions">
+                <a href="/tools/ai-cost-simulator/index.html?lang=ja" target="_blank" rel="noopener" class="tco-tool-btn outline">
+                    <i class="fas fa-arrow-up-right-from-square"></i> &#x5358;&#x72EC;&#x30DA;&#x30FC;&#x30B8;&#x3067;&#x958B;&#x304F; / &#x5370;&#x5237;&#x30D3;&#x30E5;&#x30FC;
+                </a>
+                <button type="button" class="tco-tool-btn" id="btn-tco-fullscreen" onclick="toggleTcoFullscreen()">
+                    <i class="fas fa-expand" id="tco-fs-icon"></i>
+                    <span id="tco-fs-text">&#x5168;&#x753B;&#x9762;&#x8868;&#x793A;</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="tco-frame-wrap">
+            <iframe id="tco-sim-frame"
+                    src="/tools/ai-cost-simulator/index.html?lang=ja&amp;embed=1"
+                    title="AI &#x771F;&#x306E;&#x30B3;&#x30B9;&#x30C8;&#x30B7;&#x30DF;&#x30E5;&#x30EC;&#x30FC;&#x30BF;&#x30FC; &#x30A4;&#x30F3;&#x30BF;&#x30E9;&#x30AF;&#x30C6;&#x30A3;&#x30D6;&#x30C4;&#x30FC;&#x30EB;"
+                    loading="eager"
+                    allow="clipboard-write"></iframe>
+        </div>
+
+        <aside class="tco-site-disclaimer" aria-label="&#x30B7;&#x30DF;&#x30E5;&#x30EC;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;&#x95A2;&#x3059;&#x308B;&#x3054;&#x6CE8;&#x610F;&#x30FB;&#x514D;&#x8CAC;&#x4E8B;&#x9805;">
+            <h3><i class="fas fa-circle-info"></i> &#x30B7;&#x30DF;&#x30E5;&#x30EC;&#x30FC;&#x30B7;&#x30E7;&#x30F3;&#x306B;&#x95A2;&#x3059;&#x308B;&#x3054;&#x6CE8;&#x610F;&#x30FB;&#x514D;&#x8CAC;&#x4E8B;&#x9805;</h3>
+            <p>AI &#x771F;&#x306E;&#x30B3;&#x30B9;&#x30C8;&#x30B7;&#x30DF;&#x30E5;&#x30EC;&#x30FC;&#x30BF;&#x30FC;&#x306F;&#x6BD4;&#x8F03;&#x691C;&#x8A0E;&#x306E;&#x305F;&#x3081;&#x306E;&#x8A66;&#x7B97;&#x5024;&#x306E;&#x307F;&#x3092;&#x63D0;&#x4F9B;&#x3059;&#x308B;&#x3082;&#x306E;&#x3067;&#x3042;&#x308A;&#x3001;&#x8CA1;&#x52D9;&#x30FB;&#x4F1A;&#x8A08;&#x30FB;&#x8ABF;&#x9054;&#x307E;&#x305F;&#x306F;&#x6CD5;&#x52D9;&#x30B3;&#x30F3;&#x30D7;&#x30E9;&#x30A4;&#x30A2;&#x30F3;&#x30B9;&#xFF08;EU AI&#x6CD5;&#x3092;&#x542B;&#x3080;&#xFF09;&#x306B;&#x95A2;&#x3059;&#x308B;&#x52A9;&#x8A00;&#x3092;&#x69CB;&#x6210;&#x3059;&#x308B;&#x3082;&#x306E;&#x3067;&#x306F;&#x3042;&#x308A;&#x307E;&#x305B;&#x3093;&#x3002;&#x521D;&#x671F;&#x30D9;&#x30F3;&#x30C1;&#x30DE;&#x30FC;&#x30AF;&#x306F; 2027 &#x5E74; 1 &#x6708; 1 &#x65E5;&#x6642;&#x70B9;&#x306E;&#x516C;&#x958B;&#x5B9A;&#x4FA1;&#x306B;&#x57FA;&#x3065;&#x3044;&#x3066;&#x304A;&#x308A;&#x3001;&#x8CB4;&#x793E;&#x5951;&#x7D04;&#x5358;&#x4FA1;&#x3078;&#x81EA;&#x7531;&#x306B;&#x8ABF;&#x6574;&#x3067;&#x304D;&#x307E;&#x3059;&#x304C;&#x3001;&#x5B9F;&#x969B;&#x306E;&#x898B;&#x7A4D;&#x30FB;&#x7A0E;&#x91D1;&#x30FB;&#x96FB;&#x529B;&#x5358;&#x4FA1;&#x30FB;&#x6392;&#x51FA;&#x91CF;&#x306F;&#x7570;&#x306A;&#x308B;&#x5834;&#x5408;&#x304C;&#x3042;&#x308A;&#x307E;&#x3059;&#x3002;&#x7B2C;&#x4E09;&#x8005;&#x306E;&#x88FD;&#x54C1;&#x540D;&#x30FB;&#x4F01;&#x696D;&#x540D;&#xFF08;Google&#x3001;Gemini&#x3001;Anthropic&#x3001;Claude&#x3001;OpenAI&#x3001;ChatGPT&#x3001;Microsoft&#x3001;Copilot&#x3001;NVIDIA&#xFF09;&#x306F;&#x5404;&#x793E;&#x306E;&#x5546;&#x6A19;&#x3067;&#x3042;&#x308A;&#x3001;&#x6BD4;&#x8F03;&#x76EE;&#x7684;&#x306E;&#x307F;&#x3067;&#x8A00;&#x53CA;&#x3057;&#x3066;&#x304A;&#x308A;&#x3001;&#x63D0;&#x643A;&#x3084;&#x63A8;&#x5968;&#x3092;&#x793A;&#x3059;&#x3082;&#x306E;&#x3067;&#x306F;&#x3042;&#x308A;&#x307E;&#x305B;&#x3093;&#x3002;&#x3059;&#x3079;&#x3066;&#x306E;&#x8A08;&#x7B97;&#x306F;&#x30D6;&#x30E9;&#x30A6;&#x30B6;&#x5185;&#x3067; 100% &#x30ED;&#x30FC;&#x30AB;&#x30EB;&#x5B9F;&#x884C;&#x3055;&#x308C;&#x307E;&#x3059;&#x3002;</p>
+            <a href="legal.html">&#x6CD5;&#x7684;&#x901A;&#x77E5;&#x30FB;&#x5229;&#x7528;&#x898F;&#x7D04;&#x306E;&#x5168;&#x6587;&#x3092;&#x898B;&#x308B; &#x2192;</a>
+        </aside>
+    </div>
+</section>
+
+
+    </main>
+
+        <nav class="footer-sitemap" aria-label="Footer Navigation">
+            <div class="container sitemap-grid">
+                    <div class="sitemap-column">
+                        <h4>&#x4F1A;&#x793E;&#x60C5;&#x5831;</h4>
+                        <ul>
+                                <li>
+                                    <a href="index.html">
+                                        &#x30DB;&#x30FC;&#x30E0;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="about.html">
+                                        &#x79C1;&#x305F;&#x3061;&#x306B;&#x3064;&#x3044;&#x3066;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="partners.html">
+                                        &#x30D1;&#x30FC;&#x30C8;&#x30CA;&#x30FC;&#x3068;&#x63D0;&#x643A;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="careers.html">
+                                        &#x63A1;&#x7528;&#x60C5;&#x5831;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="contact.html">
+                                        &#x304A;&#x554F;&#x3044;&#x5408;&#x308F;&#x305B;&#x30FB;&#x3054;&#x76F8;&#x8AC7;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>&#x30D7;&#x30E9;&#x30C3;&#x30C8;&#x30D5;&#x30A9;&#x30FC;&#x30E0;&#x3068;&#x30B5;&#x30FC;&#x30D3;&#x30B9;</h4>
+                        <ul>
+                                <li>
+                                    <a href="offline-ai-desktop-app.html">
+                                        &#x30A8;&#x30A2;&#x30AE;&#x30E3;&#x30C3;&#x30D7;&#x30FB;&#x30A8;&#x30C3;&#x30B8;&#x30FB;&#x30A2;&#x30D7;&#x30E9;&#x30A4;&#x30A2;&#x30F3;&#x30B9;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-on-premise-ai-server.html">
+                                        &#x30BB;&#x30AD;&#x30E5;&#x30A2;&#x306A;&#x30AA;&#x30F3;&#x30D7;&#x30EC;&#x30DF;&#x30B9;&#x30B5;&#x30FC;&#x30D0;&#x30FC;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="agentic-ai-workflows.html">
+                                        &#x81EA;&#x5F8B;&#x578B;AI&#x30EF;&#x30FC;&#x30AF;&#x30D5;&#x30ED;&#x30FC;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="services.html">
+                                        &#x30B5;&#x30FC;&#x30D3;&#x30B9;&#x3068;&#x30BD;&#x30EA;&#x30E5;&#x30FC;&#x30B7;&#x30E7;&#x30F3;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="custom-ai-agent-development.html">
+                                        &#x30AB;&#x30B9;&#x30BF;&#x30E0;AI&#x30A8;&#x30FC;&#x30B8;&#x30A7;&#x30F3;&#x30C8;&#x958B;&#x767A;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-strategy-consulting.html">
+                                        AI&#x6226;&#x7565;&#x30B3;&#x30F3;&#x30B5;&#x30EB;&#x30C6;&#x30A3;&#x30F3;&#x30B0;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="security.html">
+                                        &#x30BB;&#x30AD;&#x30E5;&#x30EA;&#x30C6;&#x30A3;&#x6982;&#x8981;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>&#x6280;&#x8853;&#x3068;&#x30E6;&#x30FC;&#x30B9;&#x30B1;&#x30FC;&#x30B9;</h4>
+                        <ul>
+                                <li>
+                                    <a href="field-dossiers.html">
+                                        &#x5B9F;&#x5730;&#x30C9;&#x30B7;&#x30A8;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="private-rag-enterprise-search.html">
+                                        &#x30D7;&#x30E9;&#x30A4;&#x30D9;&#x30FC;&#x30C8;RAG&#x3068;&#x691C;&#x7D22;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="gpu-accelerated-local-ai.html">
+                                        GPU&#x9AD8;&#x901F;&#x5316;&#x30ED;&#x30FC;&#x30AB;&#x30EB;AI
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="run-ai-locally-without-internet.html">
+                                        &#x30BC;&#x30ED;&#x30C8;&#x30E9;&#x30B9;&#x30C8;&#x4E3B;&#x6A29;&#x5B9F;&#x884C;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-data-privacy-compliance.html">
+                                        &#x30C7;&#x30FC;&#x30BF;&#x30D7;&#x30E9;&#x30A4;&#x30D0;&#x30B7;&#x30FC;&#x30B3;&#x30F3;&#x30D7;&#x30E9;&#x30A4;&#x30A2;&#x30F3;&#x30B9;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-local-ai-for-legal-finance.html">
+                                        &#x6CD5;&#x52D9;&#x30FB;&#x91D1;&#x878D;&#x5411;&#x3051;AI
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-predictive-maintenance-manufacturing.html">
+                                        &#x4E88;&#x77E5;&#x4FDD;&#x5168;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-customer-support-automation.html">
+                                        &#x30AB;&#x30B9;&#x30BF;&#x30DE;&#x30FC;&#x30B5;&#x30DD;&#x30FC;&#x30C8;&#x306E;&#x81EA;&#x52D5;&#x5316;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>&#x30EA;&#x30BD;&#x30FC;&#x30B9;&#x3068;&#x30B5;&#x30DD;&#x30FC;&#x30C8;</h4>
+                        <ul>
+                                <li>
+                                    <a href="ai-cost-simulator.html">
+                                        AI &#x771F;&#x306E;&#x30B3;&#x30B9;&#x30C8;&#x30B7;&#x30DF;&#x30E5;&#x30EC;&#x30FC;&#x30BF;&#x30FC;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-risk-simulator.html">
+                                        AI&#x30EA;&#x30B9;&#x30AF;&#x30FB;&#x30D5;&#x30E9;&#x30A4;&#x30C8;&#x30B7;&#x30DF;&#x30E5;&#x30EC;&#x30FC;&#x30BF;&#x30FC;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-risk-simulator-guide.html">
+                                        AI&#x30EA;&#x30B9;&#x30AF;&#x30B7;&#x30DF;&#x30E5;&#x30EC;&#x30FC;&#x30BF;&#x30FC;&#x30AC;&#x30A4;&#x30C9;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="stress-test-lab.html">
+                                        &#x30B9;&#x30C8;&#x30EC;&#x30B9;&#x30C6;&#x30B9;&#x30C8;&#x30E9;&#x30DC;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="demo.html">
+                                        &#x30E9;&#x30A4;&#x30D6;&#x30C7;&#x30E2;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="case-studies.html">
+                                        &#x5C0E;&#x5165;&#x4E8B;&#x4F8B;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="resources.html">
+                                        &#x30EA;&#x30BD;&#x30FC;&#x30B9;&#x3068;&#x30A4;&#x30F3;&#x30B5;&#x30A4;&#x30C8;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="faqs.html">
+                                        &#x3088;&#x304F;&#x3042;&#x308B;&#x8CEA;&#x554F;
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="legal.html">
+                                        &#x6CD5;&#x7684;&#x60C5;&#x5831;&#x3068;&#x30DD;&#x30EA;&#x30B7;&#x30FC;
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+            </div>
+        </nav>
+
+    <footer>
+        <div class="container">
+            <p>&#xA9; 2025 The Intelligent Enterprise Group. &#x7121;&#x65AD;&#x8EE2;&#x8F09;&#x3092;&#x7981;&#x3058;&#x307E;&#x3059;&#x3002;</p>
+        </div>
+    </footer>
+
+    <script src="/js/swiper-bundle.min.js"></script>
+    <script src="/js/cdn.min.js" defer></script>
+    <script src="/js/gsap.min.js"></script>
+    <script src="/js/DrawSVGPlugin.min.js"></script>
+
+    <script type="module" src="/js/themeToggle.js"></script>
+    <script type="module">
+        import { toggleTheme, getCurrentTheme } from '/js/themeToggle.js';
+        const checkbox = document.getElementById('theme-checkbox');
+        const themeLabel = document.getElementById('theme-label');
+
+        if (getCurrentTheme() === 'dark') {
+            checkbox.checked = true;
+            themeLabel.textContent = 'ダークモード';
+        } else {
+            themeLabel.textContent = 'ライトモード';
+        }
+
+        checkbox.addEventListener('change', () => {
+            toggleTheme();
+            themeLabel.textContent = checkbox.checked ? 'ダークモード' : 'ライトモード';
+        });
+    </script>
+
+    <button id="back-to-top" aria-label="Back to Top">&#x30C8;&#x30C3;&#x30D7;</button>
+
+    
+<script>
+    (function () {
+        const shell = document.getElementById("tco-embed-shell");
+        const frame = document.getElementById("tco-sim-frame");
+        const fsIcon = document.getElementById("tco-fs-icon");
+        const fsText = document.getElementById("tco-fs-text");
+        const LABEL_ENTER = "\u5168\u753B\u9762\u8868\u793A";
+        const LABEL_EXIT = "\u5168\u753B\u9762\u3092\u7D42\u4E86";
+
+        function getSiteTheme() {
+            // themeToggle.js toggles dark-mode on <body> and writes localStorage.preferredTheme
+            // (it does NOT remove the early-flash dark-mode class from <html>, so never read <html> here)
+            if (document.body.classList.contains("dark-mode")) return "dark";
+            const stored = localStorage.getItem("preferredTheme");
+            if (stored === "dark" || stored === "light") return stored;
+            const cb = document.getElementById("theme-checkbox");
+            if (cb) return cb.checked ? "dark" : "light";
+            return "light";
+        }
+
+        function syncThemeToIframe(explicitTheme) {
+            const theme = (explicitTheme === "dark" || explicitTheme === "light") ? explicitTheme : getSiteTheme();
+            // Keep <html> class aligned with <body> so outer page margins match the active theme
+            document.documentElement.classList.toggle("dark-mode", theme === "dark");
+            if (!frame || !frame.contentWindow) return;
+            try {
+                frame.contentWindow.postMessage({ type: "tieg-sim-theme", theme }, window.location.origin);
+            } catch { /* ignore */ }
+        }
+
+        function syncViewportToIframe() {
+            if (!frame || !frame.contentWindow) return;
+            const rect = frame.getBoundingClientRect();
+            const isFs = shell.classList.contains("tco-fullscreen");
+            const availH = isFs ? (window.innerHeight - 100) : (window.innerHeight - 110);
+            const maxHeight = Math.max(460, Math.min(680, Math.round(availH)));
+            let topOffset = 20;
+            if (!isFs) {
+                const visibleTop = Math.max(0, -rect.top);
+                const maxTop = Math.max(20, Math.round(rect.height - maxHeight - 24));
+                topOffset = Math.min(maxTop, Math.max(20, Math.round(visibleTop + 28)));
+            }
+            try {
+                frame.contentWindow.postMessage({ type: "tieg-sim-viewport", maxHeight, topOffset }, window.location.origin);
+            } catch { /* ignore */ }
+        }
+
+        // Sync initial theme & viewport once iframe loads, and whenever parent theme switch toggles body.dark-mode
+        if (frame) {
+            frame.addEventListener("load", () => {
+                syncThemeToIframe();
+                syncViewportToIframe();
+                try {
+                    frame.contentWindow.postMessage({ type: "tieg-sim-request-height" }, window.location.origin);
+                } catch { /* ignore */ }
+            });
+        }
+
+        let vpTimer = null;
+        const scheduleViewportSync = () => {
+            if (vpTimer) return;
+            vpTimer = setTimeout(() => {
+                vpTimer = null;
+                syncViewportToIframe();
+            }, 120);
+        };
+        window.addEventListener("resize", scheduleViewportSync);
+        window.addEventListener("scroll", scheduleViewportSync, { passive: true });
+
+        const themeCheckbox = document.getElementById("theme-checkbox");
+        if (themeCheckbox) {
+            themeCheckbox.addEventListener("change", () => {
+                const nextTheme = themeCheckbox.checked ? "dark" : "light";
+                syncThemeToIframe(nextTheme);
+                setTimeout(() => syncThemeToIframe(), 25);
+            });
+        }
+        if (typeof MutationObserver === "function") {
+            const mo = new MutationObserver(() => {
+                syncThemeToIframe(document.body.classList.contains("dark-mode") ? "dark" : "light");
+            });
+            mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+        }
+
+        // Handshake & auto-resize messages from the simulator iframe
+        window.addEventListener("message", e => {
+            if (e.origin !== window.location.origin) return;
+            const d = e.data;
+            if (!d || typeof d !== "object") return;
+            if (d.type === "tieg-sim-ready") {
+                syncThemeToIframe();
+                syncViewportToIframe();
+                try {
+                    frame.contentWindow.postMessage({ type: "tieg-sim-request-height" }, window.location.origin);
+                } catch { /* ignore */ }
+            } else if (d.type === "tieg-sim-request-viewport") {
+                syncViewportToIframe();
+            } else if (d.type === "tieg-sim-height" && typeof d.height === "number" && frame) {
+                if (!shell.classList.contains("tco-fullscreen")) {
+                    frame.style.height = Math.max(920, Math.min(18000, d.height)) + "px";
+                }
+            }
+        });
+
+        window.toggleTcoFullscreen = function () {
+            const isFs = shell.classList.toggle("tco-fullscreen");
+            if (isFs) {
+                fsIcon.className = "fas fa-compress";
+                fsText.textContent = LABEL_EXIT;
+                document.body.style.overflow = "hidden";
+            } else {
+                fsIcon.className = "fas fa-expand";
+                fsText.textContent = LABEL_ENTER;
+                document.body.style.overflow = "";
+                try {
+                    frame.contentWindow.postMessage({ type: "tieg-sim-request-height" }, window.location.origin);
+                } catch { /* ignore */ }
+            }
+        };
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && shell.classList.contains("tco-fullscreen")) {
+                window.toggleTcoFullscreen();
+            }
+        });
+    })();
+</script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.innerWidth < 768) return;
+
+            const intro = document.querySelector("#right-intro");
+            if (!intro) return;
+
+            const tl = gsap.timeline();
+            let isClosing = false; // Flag to prevent double-triggering the exit
+
+            // --- 1. DEFINE THE EXIT FUNCTION ---
+            const closeIntro = () => {
+                if (isClosing) return;
+                isClosing = true;
+
+                // Kill the main timeline so it doesn't keep running in the background
+                tl.kill();
+
+                // Create a dedicated exit timeline for a fast, responsive feel
+                const exitTl = gsap.timeline();
+
+                /* ROBOT FAST REVEAL & RUN */
+                exitTl.to(".robot-runner", { opacity: 1, duration: 0.2 });
+                exitTl.to(".robot-runner", {
+                    x: 400,
+                    duration: 0.8,
+                    ease: "power2.in"
+                }, "-=0.1");
+
+                /* PANEL SLIDE-OUT */
+                exitTl.to("#right-intro", {
+                    duration: 0.8,
+                    transform: "translateX(100%)",
+                    ease: "power3.inOut",
+                    onComplete: () => {
+                        intro.style.display = "none";
+                        // Remove scroll listener once closed
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }, "-=0.6");
+            };
+
+            // --- 2. THE SCROLL LISTENER ---
+            const handleScroll = () => {
+                if (window.scrollY > 20) { // Trigger after 20px of scrolling
+                    closeIntro();
+                }
+            };
+            window.addEventListener("scroll", handleScroll);
+
+            // --- 3. ORIGINAL ANIMATION SEQUENCE ---
+            /* PANEL SLIDE-IN */
+            tl.to("#right-intro", {
+                duration: 0.8,
+                transform: "translateX(0%)",
+                ease: "power3.out"
+            });
+
+            /* PARTICLES */
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement("div");
+                p.className = "particle";
+                p.style.position = "absolute";
+                p.style.width = "4px";
+                p.style.height = "4px";
+                p.style.background = "rgba(0,174,239,0.35)";
+                p.style.borderRadius = "50%";
+                p.style.left = Math.random() * 100 + "%";
+                p.style.top = "100%";
+                document.querySelector(".intro-particles").appendChild(p);
+
+                gsap.to(p, {
+                    y: -window.innerHeight - 100,
+                    duration: 4 + Math.random() * 4,
+                    delay: Math.random() * 2,
+                    repeat: -1,
+                    ease: "none"
+                });
+            }
+
+            /* SIGNAL LINE & PULSE */
+            tl.to(".signal-main", { height: "60%", duration: 0.8, ease: "power2.out" })
+                .to(".loading-dots", { opacity: 1, duration: 0.3 })
+                .to(".pulse", { opacity: 1, scale: 1.4, duration: 0.3, stagger: 0.15 })
+                .to(".pulse", { scale: 0.6, opacity: 0.4, duration: 0.3, stagger: 0.15 })
+                .to(".loading-dots", { opacity: 0, duration: 0.3 });
+
+            /* TEXT REVEAL */
+            tl.to(".t1", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t2", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t3", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t4", { opacity: 1, x: 0, duration: 0.6 });
+
+            /* ROBOT ARM/LEG LOOPS (Independent of timeline) */
+            const robotParts = [
+                { el: ".arm-left", r: 30 }, { el: ".arm-right", r: -30 },
+                { el: ".leg-left", r: -30 }, { el: ".leg-right", r: 30 }
+            ];
+            robotParts.forEach(part => {
+                gsap.to(part.el, { rotation: part.r, yoyo: true, repeat: -1, duration: 0.2, ease: "power1.inOut" });
+            });
+
+            // --- 4. AUTO-EXIT (If user doesn't scroll) ---
+            tl.to(".robot-runner", { opacity: 1, duration: 0.3, delay: 5 });
+            tl.to(".robot-runner", { x: 400, duration: 1.2, ease: "power2.inOut" }, "-=0.2");
+            tl.to("#right-intro", {
+                duration: 1,
+                transform: "translateX(100%)",
+                ease: "power3.inOut",
+                onComplete: () => {
+                    if (!isClosing) { // Only hide if scroll didn't already trigger it
+                        intro.style.display = "none";
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }
+            }, "-=0.6");
+        });
+    </script>
+    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e290b7bc8f584d41990f177692bdcf23"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

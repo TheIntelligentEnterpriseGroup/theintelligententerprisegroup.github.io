@@ -193,17 +193,64 @@
             <!--<span class="blueprint-badge">Interactive Demo</span>-->
             
             <h2 class="cta-headline">Experience the Power of AI Orchestration</h2>
-            <p class="cta-sub">Don&#x27;t just take our word for it. Explore our three live interactive environments: watch our multi-agent AI team solve complex problems, stress-test business ontology in our Kinetic Governance Lab, or audit your AI safeguards in the AI Risk Flight Simulator.</p>
+            <p class="cta-sub">Don&#x27;t just take our word for it. Explore our four live interactive environments &#x2014; 100% client-side, built for executives, architects, and risk leaders:</p>
             
-            <div class="cta-buttons" style="flex-wrap: wrap; gap: 1rem;">
-                <a href="demo.html" class="btn" style="min-width: 260px;">
-                    <i class="fas fa-users-gear" style="margin-right: 6px;"></i> Start Live Demo
+            <div class="live-demo-grid">
+                <a href="demo.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-users-gear"></i></span>
+                            <h3 class="ltc-title">AI Team Live Demos</h3>
+                        </div>
+                    </div>
+                    <div class="ltc-desc">Watch our sovereign on-premise AI specialist team solve real Aerospace, Healthcare, Finance, and Manufacturing cases&#x2014;from predictive triage to ISO-ready Root Cause Analysis.</div>
+                    <span class="ltc-cta">
+                        <span>Start Live Demo</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
                 </a>
-                <a href="stress-test-lab.html" class="btn btn-pulse" style="min-width: 260px; background: var(--badge-bg); color: var(--badge-text);">
-                    <i class="fas fa-atom" style="margin-right: 6px;"></i> Launch Kinetic Stress-Test Lab
+
+                <a href="stress-test-lab.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-atom"></i></span>
+                            <h3 class="ltc-title">Kinetic Stress-Test Lab</h3>
+                        </div>
+                    </div>
+                    <div class="ltc-desc">Stress-test live contracts, megawatt grid limits, and deal terms in a deterministic ontology graph with auto-optimized caps, human approval gates, and a sealed SHA-256 audit log.</div>
+                    <span class="ltc-cta">
+                        <span>Launch Kinetic Stress-Test Lab</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
                 </a>
-                <a href="ai-risk-simulator.html" class="btn-secondary" style="min-width: 260px; padding: 0.75rem 1.5rem;">
-                    <i class="fas fa-shield-halved" style="margin-right: 6px;"></i> Launch AI Risk Flight Simulator
+
+                <a href="ai-risk-simulator.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-shield-halved"></i></span>
+                            <h3 class="ltc-title">AI Risk Flight Simulator</h3>
+                        </div>
+                    </div>
+                    <div class="ltc-desc">Audit AI safeguards across 17 domains and 9 levers, expose blind spots with live incident simulations, and validate PRIMER specifications&#x2014;built on the MIT AI Risk Mitigation Repository.</div>
+                    <span class="ltc-cta">
+                        <span>Launch AI Risk Flight Simulator</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
+                </a>
+
+                <a href="ai-cost-simulator.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-calculator"></i></span>
+                            <h3 class="ltc-title">AI True-Cost Simulator</h3>
+                        </div>
+                        <span class="ltc-badge">New</span>
+                    </div>
+                    <div class="ltc-desc">Calculate full enterprise TCO&#x2014;including human review time, IT ops, Cloud Platform Stack, and license shelfware&#x2014;and compare Cloud AI vs. sovereign On-Premise GPUs across 3-year cash flow, energy, and data control.</div>
+                    <span class="ltc-cta">
+                        <span>Launch AI True-Cost Simulator</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
                 </a>
             </div>
 
@@ -536,6 +583,11 @@
                         <h4>Resources &amp; Support</h4>
                         <ul>
                                 <li>
+                                    <a href="ai-cost-simulator.html">
+                                        AI True-Cost Simulator
+                                    </a>
+                                </li>
+                                <li>
                                     <a href="ai-risk-simulator.html">
                                         AI Risk Flight Simulator
                                     </a>
@@ -634,8 +686,8 @@
         gsap.from(".testimonials blockquote", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1 });
         /*gsap.from(".cta-block .blueprint-badge", { duration: 1, opacity: 0, y: -20, ease: "power2.out", delay: 1.1 });*/
         gsap.from(".cta-block h2", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.3 });
-        gsap.from(".cta-block p", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.5 });
-        gsap.from(".cta-block .btn, .cta-block .btn-secondary", { duration: 1, opacity: 0, scale: 0.9, ease: "back.out(1.7)", delay: 1.7 });
+        gsap.from(".cta-block > p", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.5 });
+        gsap.from(".cta-block .live-tool-card", { duration: 0.85, opacity: 0, y: 22, ease: "power2.out", stagger: 0.12, delay: 1.6 });
     };
 </script>
 

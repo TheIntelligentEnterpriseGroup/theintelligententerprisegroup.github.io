@@ -193,17 +193,64 @@
             <!--<span class="blueprint-badge">Demonstra&#xE7;&#xE3;o interativa</span>-->
             
             <h2 class="cta-headline">Experimente o poder da orquestra&#xE7;&#xE3;o de IA</h2>
-            <p class="cta-sub">N&#xE3;o acredite apenas na nossa palavra. Explore nossos tr&#xEA;s ambientes interativos ao vivo: veja nossa equipe multiagente de IA resolver problemas complexos, fa&#xE7;a testes de estresse na ontologia do seu neg&#xF3;cio no Laborat&#xF3;rio de Governan&#xE7;a Kinetic ou audite suas salvaguardas no Simulador de Voo de Riscos de IA.</p>
+            <p class="cta-sub">N&#xE3;o confie apenas na nossa palavra. Explore nossos quatro ambientes interativos ao vivo &#x2014; 100% no navegador para executivos, arquitetos e l&#xED;deres de risco:</p>
             
-            <div class="cta-buttons" style="flex-wrap: wrap; gap: 1rem;">
-                <a href="demo.html" class="btn" style="min-width: 260px;">
-                    <i class="fas fa-users-gear" style="margin-right: 6px;"></i> Iniciar demonstra&#xE7;&#xE3;o ao vivo
+            <div class="live-demo-grid">
+                <a href="demo.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-users-gear"></i></span>
+                            <h3 class="ltc-title">Demos ao Vivo da Equipe de IA</h3>
+                        </div>
+                    </div>
+                    <div class="ltc-desc">Veja nossa equipe soberana de especialistas de IA local resolver casos reais em Aeroespacial, Sa&#xFA;de, Finan&#xE7;as e Ind&#xFA;stria &#x2014; da triagem preditiva &#xE0; An&#xE1;lise de Causa Raiz pronta para auditoria ISO.</div>
+                    <span class="ltc-cta">
+                        <span>Iniciar demonstra&#xE7;&#xE3;o ao vivo</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
                 </a>
-                <a href="stress-test-lab.html" class="btn btn-pulse" style="min-width: 260px; background: var(--badge-bg); color: var(--badge-text);">
-                    <i class="fas fa-atom" style="margin-right: 6px;"></i> Iniciar laborat&#xF3;rio de testes de estresse cin&#xE9;tico
+
+                <a href="stress-test-lab.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-atom"></i></span>
+                            <h3 class="ltc-title">Laborat&#xF3;rio de Estresse Kinetic</h3>
+                        </div>
+                    </div>
+                    <div class="ltc-desc">Teste ao vivo contratos, limites de rede em megawatts e descontos em um grafo ontol&#xF3;gico determin&#xED;stico com limites otimizados, aprova&#xE7;&#xE3;o humana e log de auditoria SHA-256 selado.</div>
+                    <span class="ltc-cta">
+                        <span>Iniciar laborat&#xF3;rio de testes de estresse cin&#xE9;tico</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
                 </a>
-                <a href="ai-risk-simulator.html" class="btn-secondary" style="min-width: 260px; padding: 0.75rem 1.5rem;">
-                    <i class="fas fa-shield-halved" style="margin-right: 6px;"></i> Abrir Simulador de Riscos de IA
+
+                <a href="ai-risk-simulator.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-shield-halved"></i></span>
+                            <h3 class="ltc-title">Simulador de Riscos de IA</h3>
+                        </div>
+                    </div>
+                    <div class="ltc-desc">Audite salvaguardas de IA em 17 dom&#xED;nios e 9 alavancas, exponha pontos cegos com simula&#xE7;&#xF5;es de incidentes e valide especifica&#xE7;&#xF5;es PRIMER &#x2014; baseado no MIT AI Risk Mitigation Repository.</div>
+                    <span class="ltc-cta">
+                        <span>Abrir Simulador de Riscos de IA</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
+                </a>
+
+                <a href="ai-cost-simulator.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-calculator"></i></span>
+                            <h3 class="ltc-title">Simulador de Custo Real de IA</h3>
+                        </div>
+                        <span class="ltc-badge">Novo</span>
+                    </div>
+                    <div class="ltc-desc">Calcule o TCO corporativo completo &#x2014; incluindo revis&#xE3;o humana, TI Ops, Pilha Cloud e licen&#xE7;as ociosas &#x2014; e compare IA em Nuvem vs. GPUs locais soberanas em 3 anos de caixa, energia e soberania.</div>
+                    <span class="ltc-cta">
+                        <span>Abrir Simulador de Custo de IA</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
                 </a>
             </div>
 
@@ -536,6 +583,11 @@
                         <h4>Recursos e Suporte</h4>
                         <ul>
                                 <li>
+                                    <a href="ai-cost-simulator.html">
+                                        Simulador de Custo Real de IA
+                                    </a>
+                                </li>
+                                <li>
                                     <a href="ai-risk-simulator.html">
                                         Simulador de Riscos de IA
                                     </a>
@@ -634,8 +686,8 @@
         gsap.from(".testimonials blockquote", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1 });
         /*gsap.from(".cta-block .blueprint-badge", { duration: 1, opacity: 0, y: -20, ease: "power2.out", delay: 1.1 });*/
         gsap.from(".cta-block h2", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.3 });
-        gsap.from(".cta-block p", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.5 });
-        gsap.from(".cta-block .btn, .cta-block .btn-secondary", { duration: 1, opacity: 0, scale: 0.9, ease: "back.out(1.7)", delay: 1.7 });
+        gsap.from(".cta-block > p", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.5 });
+        gsap.from(".cta-block .live-tool-card", { duration: 0.85, opacity: 0, y: 22, ease: "power2.out", stagger: 0.12, delay: 1.6 });
     };
 </script>
 

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI True-Cost Simulator — Impact vs. Cost</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-mark">AI€</div>
+                <div>
+                    <div class="brand-org" id="brandCompanyName">The Intelligent Enterprise Group</div>
+                    <h1 class="brand-title" data-i18n="app.title">AI True-Cost Simulator</h1>
+                    <p class="brand-subtitle" data-i18n="app.subtitle">Money, Energy, Data Control &amp; Human Impact across the Enterprise</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <select id="selLanguage" class="lang-select" data-i18n-aria="header.languageAria" aria-label="Interface language" title="Language / Taal / Langue / Sprache / Idioma / 语言 / 言語 / اللغة">
+                    <option value="en">EN</option>
+                    <option value="nl">NL</option>
+                    <option value="fr">FR</option>
+                    <option value="de">DE</option>
+                    <option value="es">ES</option>
+                    <option value="pt-br">PT-BR</option>
+                    <option value="zh-cn">中文</option>
+                    <option value="ja">日本語</option>
+                    <option value="ar">العربية</option>
+                </select>
+                <div class="segmented" role="group" data-i18n-aria="header.currencyAria" aria-label="Display currency">
+                    <button type="button" class="active" data-currency="EUR">EUR €</button>
+                    <button type="button" data-currency="USD">USD $</button>
+                </div>
+                <button type="button" class="btn" id="btnOpenSettings" data-i18n="header.settings">Pricing &amp; JSON Settings</button>
+                <button type="button" class="btn" id="btnExportScenario" data-i18n="header.export">Export Scenario</button>
+                <label class="btn" id="lblLoadScenario" style="margin:0;">
+                    <span data-i18n="header.load">Load Scenario</span>
+                    <input type="file" id="fileLoadScenario" accept=".json" style="display:none;" />
+                </label>
+                <button type="button" class="btn" id="btnTheme" data-i18n="header.darkMode">Dark Mode</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Focused 6-Tab Navigation -->
+    <nav class="nav-bar" aria-label="Simulator views">
+        <div class="nav-inner">
+            <div class="tab-list">
+                <button type="button" class="tab-btn active" data-tab="portfolio" data-i18n="nav.portfolio">1. Enterprise Portfolio</button>
+                <button type="button" class="tab-btn" data-tab="cashflow" data-i18n="nav.cashflow">2. 3-Year Cash Flow</button>
+                <button type="button" class="tab-btn" data-tab="scenarios" data-i18n="nav.scenarios">3. Compare A vs. B</button>
+                <button type="button" class="tab-btn" data-tab="methodology" data-i18n="nav.methodology">4. Methodology &amp; Sources</button>
+                <button type="button" class="tab-btn" data-tab="report" data-i18n="nav.report">5. Printable Report</button>
+                <button type="button" class="tab-btn" data-tab="manual" data-i18n="nav.manual">6. User Manual</button>
+            </div>
+            <div class="pricing-stamp">
+                <span class="stamp-dot"></span>
+                <span id="pricingDateStamp">Loading benchmark prices...</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="app-main">
+        <!-- Shared Enterprise Environment Bar (auto-hidden on tabs where it is not used) -->
+        <section class="enterprise-strip" id="enterpriseStrip" aria-label="Organization environment">
+            <div class="preset-bar" role="group" aria-label="Quick company size presets">
+                <span class="preset-bar-label" data-i18n="strip.presetsLabel">Quick Company Presets:</span>
+                <div class="preset-btn-group">
+                    <button type="button" class="btn btn-sm preset-btn active" data-preset="enterprise" data-i18n="preset.enterprise">Large Enterprise (~1,500)</button>
+                    <button type="button" class="btn btn-sm preset-btn" data-preset="midmarket" data-i18n="preset.midmarket">Mid-Market (~250)</button>
+                    <button type="button" class="btn btn-sm preset-btn" data-preset="small" data-i18n="preset.small">Small / SME (~50)</button>
+                    <button type="button" class="btn btn-sm preset-btn" data-preset="micro" data-i18n="preset.micro">Small Team (10–20)</button>
+                    <button type="button" class="btn btn-sm btn-ghost preset-btn" data-preset="clear" data-i18n="preset.clear">Clear (0)</button>
+                </div>
+            </div>
+            <div class="enterprise-strip-fields">
+                <div class="field-group">
+                    <label class="field-label" for="selGridPreset" data-i18n="strip.gridRegion">Electricity &amp; Carbon Grid Region</label>
+                    <select id="selGridPreset"></select>
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="selOnPremTier" data-i18n="strip.onPremTier">On-Premise Hardware Class (for Local AI)</label>
+                    <select id="selOnPremTier"></select>
+                </div>
+                <div class="field-group" id="wrapCloudInfra" style="justify-content:center;">
+                    <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;font-weight:600;cursor:pointer;margin-top:0.8rem;">
+                        <input type="checkbox" id="chkIncludeCloudInfra" checked style="width:16px;height:16px;accent-color:var(--chart-cloud-infra);" />
+                        <span data-i18n="strip.includeCloudInfra">Include Cloud Platform Stack (RAG DB, OCR, Hosting, Guardrails)</span>
+                    </label>
+                </div>
+                <div class="field-group" id="wrapTechMath" style="justify-content:center;">
+                    <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;font-weight:600;cursor:pointer;margin-top:0.8rem;">
+                        <input type="checkbox" id="chkShowTechMath" style="width:16px;height:16px;accent-color:var(--accent-primary);" />
+                        <span data-i18n="strip.showTechMath">Show estimated token &amp; cost math inside cards</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 1: ENTERPRISE PORTFOLIO BUILDER -->
+        <section id="tab-portfolio" class="tab-panel active">
+            <div class="workspace-grid">
+                <!-- Left Column: Departments & Business Processes -->
+                <div>
+                    <div class="process-toolbar">
+                        <div>
+                            <strong style="font-size:0.96rem;" data-i18n="portfolio.heading">Departments &amp; Processes</strong>
+                            <span id="activeProcessCounter" style="font-size:0.8rem;color:var(--text-muted);margin-left:0.5rem;"></span>
+                        </div>
+                        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-sm" id="btnEnableAll" data-i18n="portfolio.selectAll">Select All</button>
+                            <button type="button" class="btn btn-sm" id="btnClearAll" data-i18n="portfolio.clearAll">Clear All (0)</button>
+                            <button type="button" class="btn btn-sm btn-primary" id="btnAddCustomProcess" data-i18n="portfolio.addProcess">+ Add Process</button>
+                        </div>
+                    </div>
+
+                    <div id="processList" class="process-list"></div>
+                </div>
+
+                <!-- Right Column: Sticky 4-Pillar Executive Dashboard -->
+                <div class="dashboard-col">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-eyebrow">
+                                <span data-i18n="kpi.tcoTitle">1. Financial TCO</span>
+                                <span id="kpiTcoBadge" class="badge badge-good">—</span>
+                            </div>
+                            <div id="kpiTcoValue" class="kpi-value">—</div>
+                            <div id="kpiTcoSub" class="kpi-sub">—</div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-eyebrow">
+                                <span data-i18n="kpi.energyTitle">2. Energy &amp; Carbon</span>
+                                <span id="kpiEnergyBadge" class="badge badge-info">—</span>
+                            </div>
+                            <div id="kpiEnergyValue" class="kpi-value">—</div>
+                            <div id="kpiEnergySub" class="kpi-sub">—</div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-eyebrow">
+                                <span data-i18n="kpi.dataTitle">3. Data Control</span>
+                                <span id="kpiDataBadge" class="badge badge-info">—</span>
+                            </div>
+                            <div id="kpiDataValue" class="kpi-value">—</div>
+                            <div id="kpiDataSub" class="kpi-sub">—</div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-eyebrow">
+                                <span data-i18n="kpi.humanTitle">4. Human Impact</span>
+                                <span id="kpiHumanBadge" class="badge badge-good">—</span>
+                            </div>
+                            <div id="kpiHumanValue" class="kpi-value">—</div>
+                            <div id="kpiHumanSub" class="kpi-sub">—</div>
+                        </div>
+                    </div>
+
+                    <!-- Chart 1: True Cost vs Human Baseline -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title" data-i18n="chart.baselineTitle">True Monthly Cost vs. Human-Only Baseline</h2>
+                                <p class="card-subtitle" data-i18n="chart.baselineSub">Separates raw AI vendor/hardware fees from human review labor and IT ops overhead.</p>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-ai)"></span><span data-i18n="chart.legendAi">AI Compute / Seats</span></span>
+                            <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-cloud-infra)"></span><span data-i18n="chart.legendCloudInfra">Cloud Platform Stack</span></span>
+                            <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-hitl)"></span><span data-i18n="chart.legendHitl">Human-in-the-Loop Review</span></span>
+                            <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-ops)"></span><span data-i18n="chart.legendOps">Integration &amp; IT Ops</span></span>
+                            <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-baseline)"></span><span data-i18n="chart.legendBaseline">Current Human Baseline</span></span>
+                        </div>
+                        <div id="chartBaselineVsAi" class="chart-wrap"></div>
+                    </div>
+
+                    <!-- Chart 2: Department Breakdown -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title" data-i18n="chart.deptTitle">Impact by Department</h2>
+                                <p class="card-subtitle" data-i18n="chart.deptSub">Spot which business processes generate real net savings and which cost more with AI.</p>
+                            </div>
+                        </div>
+                        <div id="chartDepartments" class="chart-wrap"></div>
+                    </div>
+
+                    <!-- Evidence-Based Dilemmas & Flags -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title" data-i18n="insights.title">Executive Decision Signals</h2>
+                                <p class="card-subtitle" data-i18n="insights.sub">Automated checks for hidden review costs, seat shelfware, and governance risks.</p>
+                            </div>
+                        </div>
+                        <div id="executiveInsights" class="insight-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: 3-YEAR CASH FLOW & CHANGE MANAGEMENT CURVE -->
+        <section id="tab-cashflow" class="tab-panel">
+            <div id="cashFlowContainer"></div>
+        </section>
+
+        <!-- TAB 3: SCENARIO A VS. SCENARIO B COMPARATOR -->
+        <section id="tab-scenarios" class="tab-panel">
+            <div id="scenarioCompareContainer"></div>
+        </section>
+
+        <!-- TAB 4: TRANSPARENCY & METHODOLOGY -->
+        <section id="tab-methodology" class="tab-panel">
+            <div id="methodologySummary" class="method-grid"></div>
+        </section>
+
+        <!-- TAB 5: PRINTABLE EXECUTIVE REPORT -->
+        <section id="tab-report" class="tab-panel">
+            <div id="reportContainer"></div>
+        </section>
+
+        <!-- TAB 6: PRINTABLE USER MANUAL -->
+        <section id="tab-manual" class="tab-panel">
+            <div id="manualContainer"></div>
+        </section>
+    </main>
+
+    <!-- Branded On-Screen Footer (hidden in PDF print where @page margin boxes take over) -->
+    <footer class="app-footer no-print">
+        <div class="app-footer-inner">
+            <span id="appFooterCopyright">&copy; 2026&ndash;2027 The Intelligent Enterprise Group. All rights reserved.</span>
+            <span id="appFooterProduct">AI True-Cost Simulator v3.2.4 &middot; 100% Local Calculation</span>
+        </div>
+    </footer>
+
+    <!-- Editable Pricing & JSON Settings Drawer -->
+    <div id="settingsBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="drawer">
+            <div class="drawer-header">
+                <div>
+                    <h3 id="settingsTitle" style="margin:0;font-size:1.05rem;" data-i18n="set.title">Pricing &amp; Benchmark Settings</h3>
+                    <p style="margin:0.15rem 0 0;font-size:0.78rem;color:var(--text-muted);" data-i18n-html="set.sub">Edit prices live, or export/import <code>pricing.json</code> for your organization.</p>
+                </div>
+                <button type="button" class="btn btn-sm" id="btnCloseSettings" data-i18n="set.close">Close</button>
+            </div>
+            <div id="settingsDrawerBody" class="drawer-body"></div>
+            <div class="drawer-footer">
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" id="btnExportPricing" data-i18n="set.download">Download pricing.json</button>
+                    <label class="btn btn-sm" style="margin:0;">
+                        <span data-i18n="set.import">Import JSON</span>
+                        <input type="file" id="fileImportPricing" accept=".json" style="display:none;" />
+                    </label>
+                    <button type="button" class="btn btn-sm btn-ghost" id="btnResetPricing" data-i18n="set.reset">Reset Defaults</button>
+                    <button type="button" class="btn btn-sm" id="btnRunSelfTests" data-i18n="set.runTests">Run Self-Tests</button>
+                </div>
+                <button type="button" class="btn btn-primary" id="btnSaveSettings" data-i18n="set.save">Apply &amp; Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Offline fallback data (i18n & manual JSON packs are fetched directly from i18n/*.json on web hosting) -->
+    <script src="data/fallback-data.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/cashflow.js"></script>
+    <script src="js/scenario-compare.js"></script>
+    <script src="js/report.js"></script>
+    <script src="js/manual.js"></script>
+    <script src="js/selftest.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

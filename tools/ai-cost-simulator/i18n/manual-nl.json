@@ -1,0 +1,334 @@
+{
+  "metaVersion": "Versie:",
+  "metaBaseline": "Prijsreferentie:",
+  "metaArch": "Architectuur:",
+  "metaArchVal": "100% Lokaal HTML / JS / JSON",
+  "metaAudience": "Doelgroep:",
+  "metaAudienceVal": "Directie, IT & Proceseigenaars",
+  "toc": [
+    "Doel & De Vierpijler-filosofie",
+    "Snelstartgids (Tabbladen 1 t.e.m. 6)",
+    "Globale Omgeving & Bovenbalk-instellingen",
+    "Afdelings- & Procesinstellingen Uitgelegd",
+    "De 5 AI-implementatie- & Facturatiemodellen",
+    "Resultaten, Grafieken & Signalen Lezen",
+    "Financiën Eenvoudig Uitgelegd: 3-Jaars Cashflow & J-Curve",
+    "Twee Scenario's Vergelijken (Tab 3: Vergelijk A vs. B)",
+    "Scenario's Opslaan, Laden & Prijzen Bijwerken",
+    "Referentieformules & Technische Aanpassing",
+    "Geverifieerde Databronnen & Academische Referenties"
+  ],
+  "s1_h": "1. Doel & De Vierpijler-filosofie",
+  "s1_p": "De meeste online AI-calculators vermenigvuldigen enkel aantallen tokens met API-lijstprijzen — wat piepkleine bedragen (centen per prompt) oplevert en verbergt wat AI werkelijk kost in een organisatie. De <strong>AI True-Cost Simulator</strong> is gebouwd voor eerlijke, onderbouwde beslissingen: hij modelleert volledige bedrijfsprocessen over meerdere afdelingen en vergelijkt ze met uw <strong>Puur Menselijke Basis</strong> op vier pijlers:",
+  "s1_cards": [
+    [
+      "1. Financiële Total Cost of Ownership (TCO)",
+      "Telt AI-facturen of serverkosten, <strong>menselijke controletijd (HITL)</strong> en <strong>maandelijks IT-beheer/governance</strong> samen. Legt ook ongebruikte licenties (\"shelfware\") bloot en scheidt echte kasuitgaven van theoretische tijdswinst."
+    ],
+    [
+      "2. Energie- & CO₂-voetafdruk",
+      "Schat het maandelijkse elektriciteitsverbruik (kWh) en de uitstoot (kg CO₂e) met lokale netintensiteit en peer-reviewed onderzoek — steeds als een eerlijke <strong>Laag–Midden–Hoog bandbreedte</strong> in plaats van schijnprecisie."
+    ],
+    [
+      "3. Datacontrole & Soevereiniteit",
+      "Scoort de organisatorische controle van 0 tot 100 op basis van waar data verwerkt wordt (Cloud API, SaaS-licenties of eigen On-Premise server), de datagevoeligheid en eventuele EU AI Act Hoog-Risico regels."
+    ],
+    [
+      "4. Menselijke & Werkdruk-impact",
+      "Meet netto vrijgemaakte uren (in Voltijdsequivalenten of FTE), uren besteed aan AI-verificatie en waarschuwt voor <strong>afstempel-vermoeidheid</strong> (te veel controles per medewerker) of <strong>toezichtstekorten</strong> op gevoelige beslissingen."
+    ]
+  ],
+  "s2_h": "2. Snelstartgids (Tabbladen 1 t.e.m. 6)",
+  "s2_steps": [
+    "<strong>Stel uw Bedrijfscontext in (Bovenbalk):</strong> Kies uw taal (<code>EN / NL / FR / DE / ES / PT-BR / ZH-CN / JA / AR</code>), valuta (<code>EUR €</code> of <code>USD $</code>), elektriciteits-/CO₂-netregio (standaard: België) en de On-Premise GPU-serverklasse voor lokale AI.",
+    "<strong>Tab 1 — Bedrijfsportfolio:</strong> Gebruik de <strong>Snelle bedrijfsprofielen</strong> (<em>Grote onderneming</em> [standaard], <em>Middelgroot</em>, <em>Klein / KMO</em>, <em>Klein Team (10–20)</em> of <em>Wissen (0)</em> om vanaf nul te starten), of vink individuele afdelingen aan/uit en klik op <strong>+ Proces toevoegen</strong>. Klap elke kaart open om gewone bedrijfscijfers aan te passen (tickets, contracten, medewerkers, controletijd, uurloon).",
+    "<strong>Tab 2 — 3-Jaars Cashflow:</strong> Voeg opstart-, datavoorbereidings- en opleidingskosten toe, stel de opstartperiode in maanden in en bepaal welk percentage vrijgemaakte tijd effectief geld oplevert.",
+    "<strong>Tab 3 — Vergelijk A vs. B:</strong> Klik op <strong>Vergelijk Huidig vs. Volledig Lokaal</strong> voor een directe Cloud vs. On-Premise vergelijking, zet uw huidige opzet vast als Scenario A om Scenario B live te testen, of laad twee <code>.json</code>-scenariobestanden naast elkaar.",
+    "<strong>Tab 4 — Methodologie & Bronnen:</strong> Bekijk elke formule, wisselkoers, energie-aanname en rechtstreeks aanklikbare leveranciersbron.",
+    "<strong>Tab 5 & 6 — Afdrukbaar Rapport & Handleiding:</strong> Personaliseer uw rapporttitel en notities en druk het Directierapport of deze Handleiding netjes af naar A4-PDF in uw gekozen taal."
+  ],
+  "s3_h": "3. Globale Omgeving & Bovenbalk-instellingen",
+  "s3_cols": [
+    "Instelling",
+    "Wat het betekent",
+    "Hoe in te stellen"
+  ],
+  "s3_rows": [
+    [
+      "Taalkeuze (EN / NL / FR / DE / ES / PT-BR / ZH-CN / JA / AR)",
+      "Detecteert automatisch uw browsertaal bij het eerste bezoek (of via <code>?lang=en|nl|fr|de|es|pt-br|zh-cn|ja|ar</code>) en vertaalt alle schermen, grafieken, rapporten, handleiding en getalnotaties vanuit externe JSON-bestanden in <code>wwwroot/i18n/</code>.",
+      "Wissel op elk moment rechtsboven; uw keuze wordt lokaal onthouden."
+    ],
+    [
+      "EUR € / USD $ Schakelaar",
+      "Rekent elk bedrag direct om via de wisselkoers in <code>pricing.json</code> (momenteel 1 USD = €{fx}).",
+      "Gebruik EUR voor Europese directies; USD om Amerikaanse leveranciersfacturen direct te vergelijken."
+    ],
+    [
+      "Elektriciteits- & CO₂-netregio",
+      "Bepaalt zowel het zakelijke stroomtarief (€/kWh voor lokale servers) als de CO₂-intensiteit (gCO₂e/kWh).",
+      "Kies de regio waar uw servers of cloudregio draaien (België 145, Frankrijk 55, EU-27 210, Duitsland 320, VS 380 of 100% Hernieuwbare PPA)."
+    ],
+    [
+      "On-Premise Hardwareklasse",
+      "Kiest de lokale GPU-server die gedeeld wordt door alle afdelingen op <em>On-Premise Zelf-Gehoste AI</em>: Klein-Team AI-Appliance (DGX Spark / Mac Studio 128GB, €7,5k), KMO AI-Server (2× RTX PRO 6000 96GB, €44k), Middelgrote Server (4× L40S, €105k) of Enterprise Cluster (8× H200, €365k).",
+      "Stem de serverklasse af op uw bedrijfsgrootte. De engine voegt pas extra servers toe als de totale vraag één server overschrijdt."
+    ],
+    [
+      "Inclusief Cloud Platform Stack",
+      "Voegt de beheerde cloudinfrastructuur toe die nodig is rond Cloud API-, Credit- en Hybride workflows: RAG-vectordatabase &amp; embeddings, document-OCR, beheerde app-hosting &amp; Private Link, en Cloud Guardrails/Observability. Strikt <strong>€0 voor On-Premise</strong> (lokale DB's/OCR).",
+      "Laat AAN (standaard) voor realistische cloud-vs.-lokaal TCO; vink tijdelijk uit om kale LLM-facturen te isoleren."
+    ],
+    [
+      "Toon Tokens & Kostenberekening",
+      "Toont een technisch detailblok in elke opengeklapte afdelingskaart (runs/mnd, LLM-aanroepen, miljoenen tokens, AI-kost, HITL-arbeid, nettobesparing).",
+      "Laat UIT voor rustige directiepresentaties; zet AAN wanneer IT of Finance de achterliggende berekening wil controleren."
+    ],
+    [
+      "Lichte / Donkere modus",
+      "Wisselt tussen lichte en donkere schermweergave. Afdrukken naar PDF gebruikt altijd automatisch wit papier met hoog contrast.",
+      "Kies wat het aangenaamst leest op uw scherm of beamer."
+    ]
+  ],
+  "s4_h": "4. Afdelings- & Procesinstellingen Uitgelegd",
+  "s4_p": "Elke afdelingskaart vraagt enkel gewone operationele cijfers die teamleiders kennen. De simulator vertaalt ze achter de schermen naar LLM-aanroepen, tokenvolumes, creditpakketten of GPU-belasting.",
+  "s4_cols": [
+    "Afdelingsinvoer",
+    "Wat het aanstuurt",
+    "Praktische richtlijn"
+  ],
+  "s4_rows": [
+    [
+      "Afdelingsvinkje",
+      "Schakelt deze afdeling AAN of UIT in alle totalen, grafieken, cashflowprojecties en vergelijkingen.",
+      "Vink enkel de afdelingen aan die in scope zitten voor uw piloot of uitrol."
+    ],
+    [
+      "Maandvolume",
+      "Aantal dossiers per maand (tickets, contracten, facturen, RFP's, sollicitaties) of aantal gelicenseerde medewerkers.",
+      "Gebruik realistische maandgemiddelden uit uw CRM, ERP of personeelsbestand."
+    ],
+    [
+      "Taak- & Documentcomplexiteit",
+      "Bepaalt hoe hard de AI moet werken: van één korte prompt tot een autonome multi-agent swarm met controlelussen en redeneertokens.",
+      "<em>Eenvoudig</em> = triage/korte antwoorden; <em>Standaard</em> = RAG & opzoekingen; <em>Complex</em> = lange contracten/RFP's; <em>Multi-Agent Swarm</em> = diepgaand onderzoek."
+    ],
+    [
+      "Licenties & Actief Gebruik (%)",
+      "Zichtbaar bij Per-Gebruiker en Hybride plannen. Modelleert betaalde licenties vs. het aandeel medewerkers dat ze wekelijks gebruikt.",
+      "Bedrijfsbrede uitrollen starten vaak op 35%–55% actief gebruik. Inactieve licenties worden automatisch gemarkeerd als \"shelfware\"."
+    ],
+    [
+      "Menselijk Gecontroleerde Outputs (%)",
+      "Percentage AI-concepten dat een medewerker moet nakijken of goedkeuren vóór verzending.",
+      "Houd op 100% voor Juridisch, HR en Verkoop-RFP's; 20%–40% voor Support-triage of factuuruitzonderingen."
+    ],
+    [
+      "Controletijd & Manuele Tijd",
+      "Minuten om een AI-concept na te kijken vs. minuten die de taak vandaag <em>zonder AI</em> kost.",
+      "Wees eerlijk over nakijktijd — een complex AI-contractoverzicht grondig controleren kost nog steeds 20–30 minuten."
+    ],
+    [
+      "Volledige Loonkost (€/uur)",
+      "Totale werkgeverskost per uur (brutoloon + patronale bijdragen + overhead).",
+      "Belgische richtwaarden: Support €38–€48/u, Finance/HR €55–€65/u, IT €80–€95/u, Juridisch €100–€140/u."
+    ],
+    [
+      "Datagevoeligheid",
+      "Classificeert vertrouwelijkheid van <em>Laag</em> tot <em>Kritiek (EU AI Act Hoog-Risico)</em>. Past de Datacontrolescore aan en toont compliance-signalen.",
+      "Gebruik <em>Kritiek</em> voor HR-selectie, kredietbeslissingen of gereguleerde persoons-/gezondheidsdata."
+    ],
+    [
+      "Maandelijkse Integratie & IT-beheer (€)",
+      "Doorlopende maandkost voor koppelingen, prompt-/agentonderhoud, kwaliteitsbewaking en security-audits.",
+      "Zet dit nooit op €0 voor productiesystemen. Typisch: €400–€1.500/mnd per geautomatiseerde workflow."
+    ]
+  ],
+  "s4_sub_h": "Hoe Taakcomplexiteit Vertaalt naar Agent-lussen & Tokens",
+  "s4_sub_p": "Complexe AI-agents starten meerdere sub-agents, herhalen mislukte tool-aanroepen, dragen groeiende gesprekscontext mee en genereren verborgen redeneer-(\"thinking\")-tokens. Deze gekalibreerde profielen (bewerkbaar in <code>processes.json</code>) berekenen dat automatisch:",
+  "s4_ccols": [
+    "Complexiteitsprofiel",
+    "Stappen (Agents)",
+    "Herhaling",
+    "LLM-aanroepen / Run",
+    "Context / Thinking",
+    "Gesch. Tokens / Run",
+    "Credits"
+  ],
+  "s5_h": "5. De 5 AI-implementatie- & Facturatiemodellen",
+  "s5_p": "Organisaties kopen AI op vijf verschillende manieren aan en u kunt ze vrij combineren over afdelingen heen:",
+  "s5_steps": [
+    "<strong>Cloud Pay-Per-Use API (Tokens):</strong> U betaalt Google, Anthropic of OpenAI voor verwerkte tokens — inclusief prompt-cachekorting ({cache}%), <strong>cache-schrijftoeslag (10% @ 1,25×)</strong>, <strong>lange-context prijsdrempels</strong> (bv. 5× boven 100K op Haiku 5.5), +{eu}% EU-toeslag, plus de beheerde <strong>Cloud Platform Stack</strong> (RAG-vectordatabase, OCR, hosting, guardrails).",
+    "<strong>Bedrijfslicenties per Gebruiker (Per-Seat SaaS):</strong> Vast maandbedrag per medewerker (Microsoft 365 Copilot, Google Workspace Gemini, ChatGPT Business, Claude Team) met <strong>inbegrepen tokenlimieten per actieve gebruiker (2,0M–4,0M/mnd)</strong> en automatische <strong>oververbruik-facturatie</strong> bij zware workflows — terwijl inactieve licenties als \"shelfware\" gemarkeerd blijven.",
+    "<strong>Gemeten Agent-Credits (Microsoft Copilot Studio):</strong> Vooruitbetaalde maandpakketten ($200 per 25.000 credits). Elke run verbruikt 4, 12, 32 of 75 credits naargelang complexiteit.",
+    "<strong>Hybride Licentie + API-verbruik (bv. Claude Enterprise):</strong> Rekent een vaste licentiekost per gebruiker <em>plus</em> gemeten tokenfacturatie voor het effectieve verbruik.",
+    "<strong>On-Premise Zelf-Gehoste AI-Cluster (Eigen Lokale Server):</strong> Draait open-weights modellen (Llama, Qwen, Mistral via vLLM) op uw eigen GPU-server. <strong>Nul externe token- of licentiekosten</strong> en maximale Datasoevereiniteit (96–98/100). In ruil betaalt u een vaste maandelijkse basis: 4-jarige afschrijving, 3%–12% getrapte hardwaregarantie ({maint}% actief), rack/koeling-colocatie, lokale elektriciteit (PUE {pue}) en fractionele MLOps-beheertijd. Meerdere lokale afdelingen delen automatisch dezelfde server!"
+  ],
+  "s6_h": "6. Resultaten, Grafieken & Beslissingssignalen Lezen",
+  "s6_1_h": "6.1 De Vier Dashboard KPI-kaarten (Tab 1)",
+  "s6_1_items": [
+    "<strong>1. Financiële TCO:</strong> Maandtotaal van <em>AI-kosten + Menselijke Controle + IT-beheer</em>. Groen betekent dat AI de totale proceskost verlaagt t.o.v. puur manueel werken; rood betekent een netto meerkost.",
+    "<strong>2. Energie & CO₂:</strong> Gemiddeld maandelijks kWh-verbruik en kg CO₂e, plus de Laag–Hoog onderzoeksband en vergelijking met Belgische gezinnen (~290 kWh/gezin/maand).",
+    "<strong>3. Datacontrole (0–100):</strong> <strong>85–100</strong> = Hoge Soevereiniteit (Lokaal On-Premise); <strong>70–84</strong> = Beheerde Enterprise Cloud; <strong>&lt;70</strong> = Governance-audit nodig.",
+    "<strong>4. Menselijke Impact (Vrijgemaakte FTE):</strong> Zet netto bespaarde uren per maand om in Voltijdsequivalenten ({fteHrs} werkuren/FTE/jaar)."
+  ],
+  "s6_2_h": "6.2 Grafieken & Signalen in Tab 1 Interpreteren",
+  "s6_2_items": [
+    "<strong>Werkelijke Maandkost vs. Menselijke Basis:</strong> Toont de \"ijsberg van verborgen kosten\" — merk op hoe vaak Menselijke Controle (groenblauw) + IT-beheer (amber) groter zijn dan de kale AI-factuur (blauw).",
+    "<strong>Impact per Afdeling:</strong> De gestapelde balk van elke afdeling wordt vergeleken met een <strong>verticale stippellijn</strong> (de huidige manuele maandkost). Stopt de balk links van de stippellijn = netto besparing (groen <strong>Bespaart €...</strong>); gaat ze voorbij de lijn = duurder met AI (rood <strong>+€... duurder</strong>).",
+    "<strong>Beslissingssignalen:</strong> Waarschuwt automatisch voor <em>Verborgen Kosten</em> (≥65% niet-AI), <em>Ongebruikte Licenties (Shelfware)</em>, <em>On-Premise Cluster Dimensionering</em>, <em>Verlieslatende Afdelingen</em> en <em>Controle-vermoeidheid / Toezichtstekorten</em>."
+  ],
+  "s7_h": "7. Financiën Eenvoudig Uitgelegd: 3-Jaars Cashflow & J-Curve (Tab 2)",
+  "s7_p": "U hebt geen financiële opleiding nodig om Tab 2 te gebruiken. Dit tabblad beantwoordt één praktische directievraag: <strong>\"Hoeveel echt geld geven we over 3 jaar uit, en na hoeveel maanden verdient de investering zichzelf terug?\"</strong>",
+  "s7_cards": [
+    [
+      "Effectieve Uitgaven vs. \"Papieren\" Tijdswinst",
+      "<strong>Effectieve Uitgaven (Out-of-Pocket)</strong> is echt geld dat van uw bedrijfsrekening gaat voor facturen: consultants, opleiding, GPU-servers, cloud-API's, Copilot-licenties en IT-beheer.<br><br><strong>Tijdswinst (\"Papieren besparing\")</strong> zijn vrijgekomen werkuren. Als iemand 20 minuten per dag wint, daalt het loonstrookje niet automatisch! Tijd wordt pas hard geld wanneer aanwervingen vermeden worden, overuren/uitbesteding dalen of extra omzet geboekt wordt."
+    ],
+    [
+      "De schuif \"Kasrealisatie van Tijdsbesparing (%)\"",
+      "Omdat 100% van gewonnen minuten zelden direct cash oplevert, bevat Tab 2 een <strong>Kasrealisatie-schuif (standaard: 30%)</strong>.<br><br><strong>0%</strong> = Strikt kasbeeld (reken nul loonbesparing mee).<br><strong>25%–40%</strong> = Realistische CFO-norm.<br><strong>100%</strong> = Volledige theoretische waarde (bv. vervanging van externe facturatie)."
+    ],
+    [
+      "Wat is de \"J-Curve\" & Terugverdientijd?",
+      "Bijna elk AI-project verliest in de eerste maanden geld: u betaalt opstart- en opleidingskosten (Maand 0) en tijdens het <strong>Adoptietraject</strong> (bv. Maand 1–6) leren teams bij terwijl vaste licenties en IT al op 100% draaien. De cumulatieve kaslijn zakt eerst naar beneden en buigt dan omhoog zoals de letter <strong>J</strong>. De <strong>Terugverdientijd</strong> is de exacte maand waarin de lijn terug boven €0 komt."
+    ],
+    [
+      "CapEx vs. OpEx (Kopen vs. Huren)",
+      "<strong>OpEx (Operationele kost)</strong> is zoals huren: lage startkost, doorlopende maandfacturen (Cloud API's, Copilot-licenties).<br><br><strong>CapEx (Kapitaalinvestering)</strong> is zoals een eigen server kopen: een hoger startbedrag op Dag 1 (bv. €7.500 of €44.000), gevolgd door veel lagere maandkosten. Vink het Maand-0 CapEx-vakje in Tab 2 aan om die kasuitgave op Dag 1 te zien (maandelijkse afschrijving wordt automatisch verwijderd om dubbeltelling te voorkomen)."
+    ]
+  ],
+  "s8_h": "8. Twee Scenario's Naast Elkaar Vergelijken (Tab 3: Vergelijk A vs. B)",
+  "s8_p": "In Tab 3 vergelijkt u transparant twee volledige bedrijfsplannen — bijvoorbeeld <em>Scenario A: Uw Huidige Cloud-mix</em> vs. <em>Scenario B: 100% Lokale Zelf-Gehoste Server</em>. Elke aanname blijft zichtbaar en controleerbaar:",
+  "s8_items": [
+    "<strong>1-Klik Huidig vs. Volledig Lokaal:</strong> Klik op <strong>Vergelijk Huidig vs. Volledig Lokaal</strong> om uw huidige opzet vast te zetten als Scenario A en automatisch te vergelijken met exact dezelfde afdelingen op uw gekozen lokale GPU-server (incl. Maand-0 hardware-CapEx).",
+    "<strong>Live \"Wat-Als\" Modus:</strong> Klik op <strong>Zet Huidig vast als A (B Live)</strong> en wijzig instellingen in Tab 1 & 2 om het verschil met Scenario B live te zien meebewegen.",
+    "<strong>Twee-Bestanden Modus:</strong> Klik op <strong>JSON laden</strong> bij zowel Scenario A als Scenario B om twee geëxporteerde workshop-bestanden te vergelijken en af te drukken naar PDF."
+  ],
+  "s8_sub_h": "De Twee Weergaven van de Vergelijkingsgrafiek",
+  "s8_cards": [
+    [
+      "Weergave 1: Effectieve Uitgaven (Standaard & Aanbevolen)",
+      "Toont <strong>enkel echte betaalde facturen</strong> over 36 maanden (opstart + opleiding + hardware + maandelijkse AI & IT-beheer) — zonder zachte tijdswinst zodat identieke lonen het verschil tussen Cloud en Lokaal niet verbergen. <strong>Lagere lijn = goedkoper.</strong> Toont het exacte <strong>Omslagpunt</strong> waar lagere maandkosten de hogere startinvestering inhalen."
+    ],
+    [
+      "Weergave 2: Nettowaarde (incl. Gerealiseerde Arbeid)",
+      "Toont de cumulatieve nettowaarde over 36 maanden inclusief gerealiseerde tijdswinst (Tab 2 schuif). <strong>Hogere lijn = meer waardecreatie.</strong> Ideaal wanneer twee plannen ook verschillen in aantal geautomatiseerde afdelingen."
+    ]
+  ],
+  "s9_h": "9. Scenario's Opslaan, Laden & Prijzen Bijwerken",
+  "s9_cards": [
+    [
+      "Scenario Exporteren & Laden",
+      "Klik bovenaan op <strong>Scenario exporteren</strong> om een volledig <code>.json</code>-bestand op te slaan met titel, notities, valuta, netregio, hardwareklasse, alle afdelingen, cashflow-instellingen en aangepaste prijzen. Via <strong>Scenario laden</strong> herstelt u het in één klik."
+    ],
+    [
+      "Live Leveranciersprijzen & Zelftests",
+      "Klik op <strong>Prijzen & JSON-instellingen</strong> om wisselkoersen, stroomtarieven, API-prijzen, licenties of server-CapEx live aan te passen. Download <code>pricing.json</code> en plaats het in <code>wwwroot/data/</code> om wijzigingen blijvend te maken. Klik op <strong>Zelftests uitvoeren</strong> (of open <code>?test=1</code>) voor de 59 automatische controles."
+    ]
+  ],
+  "s10_h": "10. Referentieformules & Technische Aanpassing",
+  "s10_note": "<strong>Huisstijl & Talen Aanpassen:</strong> Wijzig kleuren in <code>wwwroot/css/styles.css</code>, tarieven in <code>wwwroot/data/pricing.json</code> of vertalingen in <code>wwwroot/i18n/{lang}.json</code> en <code>manual-{lang}.json</code>.",
+  "s11_h": "11. Geverifieerde Databronnen & Academische Referenties (Jan 2027)",
+  "s11_p": "Elke standaardprijs, hardwareschatting, CO₂-factor en energieband in deze simulator is verankerd in publieke leverancierslijsten, Europese statistiekbureaus of peer-reviewed onderzoek. Elk item heeft een zekerheidslabel: <strong>Lijstprijs</strong>, <strong>Officiële Data</strong> of <strong>Onderzoek / Marktschatting</strong>.",
+  "s11_1_h": "11.1 Cloud AI-modellen & Bedrijfslicenties",
+  "s11_2_h": "11.2 On-Premise Hardware, Elektriciteit, CO₂ & Energie-onderzoek",
+  "s11_cols1": [
+    "Leverancier",
+    "Benchmarkwaarden in pricing.json",
+    "Zekerheid",
+    "Primaire Bron (Gecontroleerd 10 dec 2026)"
+  ],
+  "s11_cols2": [
+    "Domein",
+    "Benchmarkwaarden in Simulator",
+    "Zekerheid",
+    "Primaire Bron"
+  ],
+  "s11_3_h": "11.3 Academische Nuances: Wanneer Verslaat Lokaal Werkelijk de Cloud?",
+  "s11_caveat_h": "Belangrijke Afwegingen voor Directie & Academisch Debat",
+  "s11_caveat_p": "Een lokale server kan €150.000–€250.000+ besparen over 3 jaar t.o.v. intensieve cloud-AI over meerdere afdelingen — <strong>mits rekening gehouden wordt met drie praktijkafwegingen:</strong><br><br><strong>1. Gebruikservaring in Kantoorpakketten:</strong> Een groot deel van de besparing komt uit het vervangen van licenties zoals Microsoft 365 Copilot ($30/gebruiker/mnd). Een lokaal open-weights model draait in een eigen webportaal (bv. Open WebUI) en niet rechtstreeks ingebouwd in Word, Excel, Outlook en Teams.<br><strong>2. Kwaliteitsverschil op Top-Redenering:</strong> Open-weights modellen (Llama, Qwen, Mistral op 192 GB VRAM) evenaren commerciële modellen voor 80–90% van routine-triage, RAG en opstelwerk, maar commerciële topmodellen blijven vaak sterker op de moeilijkste 10% juridische of strategische analyses.<br><strong>3. Hoge Beschikbaarheid (Redundantie):</strong> Eén fysieke GPU-server is een single point of failure. Kritische 24/7-omgevingen kopen vaak <strong>twee redundante nodes</strong> (dubbele hardware-CapEx), waardoor het omslagpunt ~6–10 maanden opschuift. Daarom kiezen veel bedrijven voor een <strong>Hybride strategie</strong>: lokale servers voor hoog volume & gevoelige data (HR/Juridisch) + gemeten cloud-API's voor pieken in complexe redenering.",
+  "footer": "AI True-Cost Simulator v3.2.4 · Gebouwd voor transparante, onderbouwde AI-beslissingen in organisaties. Alle berekeningen draaien 100% lokaal in uw browser zonder externe gegevensoverdracht.",
+  "cert_vendor": "Lijstprijs",
+  "cert_market": "Marktschatting",
+  "cert_official": "Officiële Data",
+  "cert_academic": "Officieel / Academisch",
+  "cert_research": "Onderzoeksband",
+  "cert_fx": "Marktkoers",
+  "s10_formulas": [
+    "1. Menselijke Basis (€/mnd) = (MaandRuns × ManueleMinuten / 60) × UurloonEur",
+    "2. HITL Controlearbeid (€/mnd) = (MaandRuns × Controle% × ControleMinuten / 60) × UurloonEur",
+    "3. Cloud API (€/mnd) = ((NietGecachtInM×In + CacheSchrijfInM×In×{cwMult} + CacheLeesInM×Cache + UitM×Uit) × LangeCtx × EU) × Wisselkoers",
+    "4. Per-Gebruiker SaaS (€/mnd) = ((Licenties × Tarief) + Max(0, TokensM − ActieveLicenties×LimietM) × OververbruikTarief) × Wisselkoers",
+    "5. Cloud Platform Stack (Enkel Cloud, €0 Lokaal) = Beheerde RAG-VectorDB/Embeddings + Document-OCR + Cloud Hosting/PrivateLink + Guardrails/Audit",
+    "6. On-Premise Cluster (€/mnd) = Nodes × (CapEx/48 + CapEx×Onderhoud%/12 + Colocatie) + (Gem_kW × 730u × TierPUE × €/kWh) + MLOps_FTE",
+    "7. Effectieve Maanduitgaven = LLM/Licenties/Cluster + Cloud Platform Stack + IT-beheer (plus Maand-0 Opstart + Opleiding + optionele GPU CapEx)",
+    "8. Gerealiseerde Nettowaarde/mnd = ((Menselijke Basis − HITL Arbeid) × Adoptie% × Realisatie%) − Effectieve Maanduitgaven",
+    "9. CO₂-voetafdruk (kg CO₂e/mnd) = Totaal_kWh × NetCO2_g_per_kWh / 1.000"
+  ],
+  "s11_rows1": [
+    [
+      "Google Gemini & Workspace",
+      "Gemini 3.5 Flash-Lite ($0,30/$2,50), 3.8 Flash ($1,50/$7,50 standaardtarief 1 jan 2027; intro dec 2026 was $0,75/$3,75), Gemini 4 Argon ($4/$20, +10% EU-endpoint); Workspace Business Standard ($14/gebr.); Gemini Enterprise Standard ($30/gebr.).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "Anthropic Claude",
+      "Haiku 5.5 ($0,10/$0,50 ≤100K ctx), Sonnet 5.5 ($2/$10), Opus 5.5 ($4/$20), Fable 5.2 ($8/$40); Claude Team Standard ($20/gebr.); Claude Enterprise ($20/gebr. + API-verbruik).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "OpenAI API & ChatGPT",
+      "GPT-6 Luna ($0,10/$0,50), GPT-6.1 Terra ($1/$5), GPT-6.2 Sol ($2/$10), GPT-6.2 Astra ($8/$40); ChatGPT Business Standard ($20/gebr. jaarlijks, $25 maandelijks).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "Microsoft Copilot",
+      "Microsoft 365 Copilot Enterprise ($30/gebr./mnd), Copilot Business ($21/gebr./mnd), Copilot Studio ($200/mnd per 25.000 Copilot Credits).",
+      "cert_vendor",
+      "badge-good"
+    ]
+  ],
+  "s11_rows2": [
+    [
+      "GPU-server CapEx & Vermogen",
+      "Klein-Team Box (DGX Spark / Mac Studio 128GB = €7.500); KMO-server (2× NVIDIA RTX PRO 6000 96GB = €44.000 excl. btw); Middelgroot (4× L40S = €105.000); Enterprise (8× H200 SXM = €365.000).",
+      "cert_market",
+      "badge-warn"
+    ],
+    [
+      "EU Zakelijke Elektriciteit",
+      "Zakelijke tarieven simulator: België €0,24/kWh, EU-27 gem. €0,22/kWh, Duitsland €0,26/kWh, Frankrijk €0,18/kWh (gebaseerd op Eurostat niet-huishoudelijk nrg_pc_205 incl. net-/KMO-heffingen).",
+      "cert_official",
+      "badge-info"
+    ],
+    [
+      "CO₂-intensiteit Elektriciteitsnet",
+      "België gem. 145 gCO₂e/kWh (Frankrijk 55, EU-27 210, Duitsland 320, VS 380).",
+      "cert_academic",
+      "badge-info"
+    ],
+    [
+      "AI Inferentie-energie",
+      "Laag–Midden–Hoog banden gebaseerd op Google Cloud (0,24 Wh), Epoch AI / OpenAI (~0,30–0,34 Wh), Jegham et al. (0,42–2,9 Wh) en ML.ENERGY H100/B200 benchmarks.",
+      "cert_research",
+      "badge-warn"
+    ],
+    [
+      "Cloud Platform Stack",
+      "Beheerde RAG Vector DB (€180–€750/mnd + €0,10/1M in), Document-OCR (€10–€85/1k runs), App Hosting & Private Link (€75–€450/mnd), Cloud Guardrails & Audit (€30–€360/mnd + €0,12/1M tok). €0 voor On-Premise (lokale DB/OCR).",
+      "cert_market",
+      "badge-warn"
+    ],
+    [
+      "USD / EUR Wisselkoers",
+      "1 USD = €{fx} (bewerkbaar in Prijzen & JSON-instellingen).",
+      "cert_fx",
+      "badge-info",
+      "ECB / Marktkoers (10 dec 2026)"
+    ]
+  ]
+}

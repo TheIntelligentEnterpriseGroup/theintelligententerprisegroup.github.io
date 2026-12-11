@@ -1,0 +1,334 @@
+{
+  "metaVersion": "Version:",
+  "metaBaseline": "Price Baseline:",
+  "metaArch": "Architecture:",
+  "metaArchVal": "100% Local HTML / JS / JSON",
+  "metaAudience": "Audience:",
+  "metaAudienceVal": "Business Leaders, IT & Process Owners",
+  "toc": [
+    "Purpose & The Four-Pillar Philosophy",
+    "Quick-Start Guide (Tabs 1 to 6)",
+    "Global Environment & Top-Bar Settings",
+    "Department & Process Settings Explained",
+    "The 5 AI Deployment & Billing Models",
+    "How to Read Results, Charts & Signals",
+    "Finance Made Simple: 3-Year Cash Flow & J-Curve",
+    "Comparing Two Scenarios Side-by-Side (Tab 3: Compare A vs. B)",
+    "Saving, Loading Scenarios & Updating Prices",
+    "Reference Formulas & Technical Customization",
+    "Verified Data Sources & Academic References"
+  ],
+  "s1_h": "1. Purpose & The Four-Pillar Philosophy",
+  "s1_p": "Most online AI calculators only multiply token counts by API list prices — producing tiny numbers (cents per prompt) that dramatically hide what AI actually costs inside a real company. The <strong>AI True-Cost Simulator</strong> is built for honest, evidence-based conversations: it models full multi-department business processes and compares them against your <strong>Human-Only Baseline</strong> across four pillars:",
+  "s1_cards": [
+    [
+      "1. Financial Total Cost of Ownership (TCO)",
+      "Adds together AI vendor or hardware bills, <strong>Human-in-the-Loop (HITL) checking time</strong>, and <strong>monthly IT maintenance/governance</strong>. It also exposes unused license waste (\"shelfware\") and separates real cash invoices from theoretical staff time savings."
+    ],
+    [
+      "2. Energy & Carbon Footprint",
+      "Estimates monthly electricity (kWh) and emissions (kg CO₂e) using local electricity grid intensity and peer-reviewed energy studies — always shown as a transparent <strong>Low–Mid–High confidence range</strong> instead of fake precision."
+    ],
+    [
+      "3. Data Control & Sovereignty",
+      "Scores organizational control from 0 to 100 depending on where data travels (Cloud API, SaaS seats, or your own On-Premise server), how sensitive the data is, and whether EU AI Act High-Risk rules apply."
+    ],
+    [
+      "4. Human & Workforce Impact",
+      "Measures net staff hours freed (in Full-Time Equivalents, or FTEs), hours spent checking AI work, and warns against <strong>\"rubber-stamping\" fatigue</strong> (too many reviews per employee) or <strong>oversight gaps</strong> (too little checking on sensitive decisions)."
+    ]
+  ],
+  "s2_h": "2. Quick-Start Guide (Tabs 1 to 6)",
+  "s2_steps": [
+    "<strong>Set Your Company Context (Top Strip):</strong> Pick your language (<code>EN / NL / FR / DE / ES / PT-BR / ZH-CN / JA / AR</code>), currency (<code>EUR €</code> or <code>USD $</code>), electricity/carbon grid region (default: Belgium), and the On-Premise GPU server class you would use if self-hosting locally.",
+    "<strong>Tab 1 — Enterprise Portfolio:</strong> Use the one-click <strong>Quick Company Presets</strong> (<em>Large Enterprise</em> [default], <em>Mid-Market</em>, <em>Small / SME</em>, <em>Small Team (10–20)</em>, or <em>Clear (0)</em> to build from scratch), or check/uncheck individual departments and click <strong>+ Add Process</strong>. Expand any card to adjust plain business numbers (monthly tickets, contracts, employees, review time, hourly cost).",
+    "<strong>Tab 2 — 3-Year Cash Flow:</strong> Add upfront setup, data cleanup, and training costs, set how many months staff need to ramp up, and set what % of freed staff time actually turns into hard financial value.",
+    "<strong>Tab 3 — Compare A vs. B:</strong> Click <strong>Compare Current vs. All-Local</strong> for an instant Cloud vs. On-Premise comparison, pin your current portfolio as Scenario A to tweak Scenario B live, or upload two exported <code>.json</code> scenario files to see a plain-English Bottom-Line Difference report and overlaid 3-year cash curves.",
+    "<strong>Tab 4 — Methodology & Sources:</strong> Inspect every formula, exchange rate, energy assumption, and live clickable vendor pricing benchmark.",
+    "<strong>Tabs 5 & 6 — Printable Report & User Manual:</strong> Customize your report title and notes, then print either the Executive Report or this User Manual cleanly to A4 PDF in your selected language."
+  ],
+  "s3_h": "3. Global Environment & Top-Bar Settings",
+  "s3_cols": [
+    "Control / Setting",
+    "What It Means",
+    "How to Set It"
+  ],
+  "s3_rows": [
+    [
+      "Language Switcher (EN / NL / FR / DE / ES / PT-BR / ZH-CN / JA / AR)",
+      "Auto-detects your browser language on first visit (or via <code>?lang=en|nl|fr|de|es|pt-br|zh-cn|ja|ar</code>) and switches all UI text, charts, reports, manuals, and number separators live from external JSON files in <code>wwwroot/i18n/</code>.",
+      "Switch anytime in the top header; your choice is remembered locally."
+    ],
+    [
+      "EUR € / USD $ Switcher",
+      "Converts every financial number dynamically using the exchange rate in <code>pricing.json</code> (currently 1 USD = €{fx}).",
+      "Use EUR for European boardrooms; USD to match US vendor invoices directly."
+    ],
+    [
+      "Electricity & Carbon Grid Region",
+      "Sets both the local commercial electricity tariff (€/kWh, used for on-premise power bills) and carbon intensity (gCO₂e/kWh).",
+      "Select the region where your local servers or cloud region run (Belgium 145, France 55, EU-27 210, Germany 320, US 380, or 100% Renewable PPA)."
+    ],
+    [
+      "On-Premise Hardware Class",
+      "Chooses the local GPU server tier shared by all departments set to <em>On-Premise Self-Hosted AI</em>: Small-Team AI Appliance (DGX Spark / Mac Studio 128GB, €7.5k), SME Server (2× RTX PRO 6000 96GB, €44k), Mid-Market Server (4× L40S, €105k), or Enterprise Cluster (8× H200, €365k).",
+      "Match server size to your company scale. The engine automatically adds extra nodes only if combined demand exceeds one server."
+    ],
+    [
+      "Include Cloud Platform Stack",
+      "Adds real-world managed cloud infrastructure required around Cloud API, Credit, and Hybrid workflows: RAG Vector DB &amp; embeddings, Document OCR/parsing, managed app hosting &amp; Private Link, and Cloud Guardrails/Observability. Strictly <strong>€0 for On-Premise</strong> (local DBs/OCR).",
+      "Keep ON (default) for realistic cloud-vs.-local TCO; uncheck temporarily to isolate raw LLM token invoices."
+    ],
+    [
+      "Show Estimated Token & Cost Math",
+      "Reveals a technical breakdown inside each expanded department card (monthly runs, LLM calls/run, millions of tokens, AI spend, HITL labor, net savings).",
+      "Keep OFF for clean executive walkthroughs; toggle ON when IT or Finance wants to inspect the underlying math."
+    ],
+    [
+      "Light Mode / Dark Mode",
+      "Switches between daylight and low-glare dark mode. Printing to PDF always forces ink-friendly white pages automatically.",
+      "Pick whichever is easiest on the eyes for your screen or projector."
+    ]
+  ],
+  "s4_h": "4. Department & Process Settings Explained",
+  "s4_p": "Every department card asks for ordinary operational numbers that team leads already know. The simulator translates them behind the scenes into LLM agent calls, token volumes, credit packs, or GPU server load.",
+  "s4_cols": [
+    "Department Input",
+    "What It Controls",
+    "Recommended Guidance"
+  ],
+  "s4_rows": [
+    [
+      "Department Checkbox",
+      "Turns this department ON or OFF in all totals, charts, cash flow projections, and comparisons.",
+      "Enable only departments in scope for your pilot or rollout plan."
+    ],
+    [
+      "Monthly Volume",
+      "How many cases are handled per month (tickets, contracts, invoices, RFPs, applications) or how many staff hold licenses.",
+      "Use realistic monthly averages from your CRM, ERP, or headcount."
+    ],
+    [
+      "Task & Document Complexity",
+      "Selects how hard the AI has to work: from a single quick prompt to an autonomous swarm of sub-agents running critic loops and thinking tokens.",
+      "<em>Simple</em> = triage/short replies; <em>Standard</em> = RAG & tool lookups; <em>Complex</em> = long contracts/RFPs; <em>Autonomous Swarm</em> = multi-agent deep research."
+    ],
+    [
+      "Licensed Seats & Active Adoption (%)",
+      "Shown for Per-Seat and Hybrid plans. Models how many licenses you pay for vs. what share of employees actually use them weekly.",
+      "Company-wide rollouts often start at 35%–55% active usage. Idle seats are flagged automatically as \"shelfware\" waste."
+    ],
+    [
+      "Outputs Checked by Human (%)",
+      "Percentage of AI drafts that an employee must review or approve before they go out.",
+      "Keep at 100% for Legal, HR, and Sales RFPs; 20%–40% for Support triage or Invoice exception checks."
+    ],
+    [
+      "Human Check Time & Manual Time",
+      "Minutes to verify an AI draft vs. minutes the task takes today <em>without AI</em>.",
+      "Be honest about verification time — reading and checking a complex AI contract summary still takes 20–30 minutes."
+    ],
+    [
+      "Loaded Staff Cost (€/hr)",
+      "Full employer cost per hour (salary + employer social security + overhead).",
+      "Belgian benchmarks: Support €38–€48/hr, Finance/HR €55–€65/hr, IT €80–€95/hr, Legal €100–€140/hr."
+    ],
+    [
+      "Data Sensitivity",
+      "Classifies confidentiality from <em>Low</em> to <em>Critical (EU AI Act High-Risk)</em>. Adjusts the Data Control score and triggers compliance alerts.",
+      "Use <em>Critical</em> for HR hiring/evaluation, credit decisions, or regulated health/personal data."
+    ],
+    [
+      "Monthly Integration & IT Ops (€)",
+      "Ongoing monthly cost to keep connectors working, update prompts/agents, monitor accuracy, and run security audits.",
+      "Never set to €0 for production systems. Typical range: €400–€1,500/mo per automated workflow."
+    ]
+  ],
+  "s4_sub_h": "How Task Complexity Translates Into Agent Loops & Tokens",
+  "s4_sub_p": "Complex agentic systems spawn multiple sub-agents, retry failed tool calls, carry growing conversation history across turns, and emit hidden reasoning (\"thinking\") tokens. These calibrated profiles (editable in <code>processes.json</code>) model that multiplier automatically:",
+  "s4_ccols": [
+    "Complexity Profile",
+    "Steps (Agents)",
+    "Retry Loop",
+    "LLM Calls / Run",
+    "Ctx / Thinking",
+    "Est. Tokens / Run",
+    "Credits"
+  ],
+  "s5_h": "5. The 5 AI Deployment & Billing Models",
+  "s5_p": "Organizations buy AI in five distinct ways, and you can mix them freely across departments:",
+  "s5_steps": [
+    "<strong>Cloud Pay-Per-Use API (Tokens):</strong> You pay Google, Anthropic, or OpenAI strictly for tokens processed — now modeling prompt cache reads ({cache}%), <strong>cache-write surcharges (10% @ 1.25×)</strong>, <strong>long-context pricing cliffs</strong> (e.g., 5× above 100K on Haiku 5.5), +{eu}% EU residency, plus the managed <strong>Cloud Platform Stack</strong> (RAG vector DB, OCR, hosting, guardrails).",
+    "<strong>Enterprise Per-Seat Licenses:</strong> Flat monthly fee per employee (Microsoft 365 Copilot, Google Workspace Gemini, ChatGPT Business, Claude Team) with <strong>included active-user token caps (2.0M–4.0M/mo)</strong> and automatic <strong>metered overage billing</strong> if heavy workloads exceed seat limits — while idle licenses still flag as \"shelfware\".",
+    "<strong>Metered Agent Credits (Microsoft Copilot Studio):</strong> Prepaid monthly packs ($200 per 25,000 credits). Each run consumes 4, 12, 32, or 75 credits depending on complexity.",
+    "<strong>Hybrid Seat + API Usage (e.g., Claude Enterprise):</strong> Charges a fixed monthly seat access fee <em>plus</em> metered token billing for actual usage.",
+    "<strong>On-Premise Self-Hosted AI Cluster (Your Own Local Server):</strong> Runs open-weights LLMs (Llama, Qwen, Mistral via vLLM) on your own GPU server. <strong>Zero external token or seat fees</strong> and top Data Sovereignty (96–98/100). Instead, you pay a fixed monthly operating floor: 4-year hardware depreciation, 3%–12% tiered hardware warranty ({maint}% active), rack/cooling colocation, local electricity (PUE {pue}), and fractional MLOps admin time. Multiple local departments automatically share the same server!"
+  ],
+  "s6_h": "6. How to Read Results, Charts & Decision Signals",
+  "s6_1_h": "6.1 The Four Dashboard KPI Cards (Tab 1)",
+  "s6_1_items": [
+    "<strong>1. Financial TCO:</strong> Monthly total of <em>AI Fees + Human Review Labor + IT Ops</em>. Green means AI reduces total process cost vs. doing it purely manually; red means AI currently costs more.",
+    "<strong>2. Energy & Carbon:</strong> Midpoint monthly kWh and kg CO₂e, plus the Low–High research range and equivalent Belgian households (~290 kWh/household/month).",
+    "<strong>3. Data Control (0–100):</strong> <strong>85–100</strong> = High Sovereignty (Local On-Premise); <strong>70–84</strong> = Managed Enterprise Cloud; <strong>&lt;70</strong> = Governance Review Needed.",
+    "<strong>4. Human Impact (FTE Freed):</strong> Converts net hours saved per month into Full-Time Equivalents ({fteHrs} working hrs/FTE/year)."
+  ],
+  "s6_2_h": "6.2 Reading the Tab 1 Charts & Signals",
+  "s6_2_items": [
+    "<strong>True Monthly Cost vs. Human Baseline:</strong> Visually exposes the \"hidden cost iceberg\" — notice how often Human Review (Teal) + IT Ops (Amber) outweigh Raw AI Fees (Blue).",
+    "<strong>Impact by Department:</strong> Each department's stacked bar (AI + Human Review + IT Ops) is compared against a <strong>vertical dashed line</strong> showing its current Human-Only monthly cost. Stopping to the left of the dashed line = savings (green <strong>Saves €...</strong>); crossing past it = net cost increase (red <strong>+€... more</strong>).",
+    "<strong>Executive Decision Signals:</strong> Automatically warns about <em>Hidden Cost Reality</em> (≥65% non-AI cost), <em>Unused License Shelfware</em>, <em>On-Premise Cluster Auto-Sizing</em>, <em>Negative-ROI Departments</em>, and <em>Human Fatigue / Oversight Gaps</em>."
+  ],
+  "s7_h": "7. Finance Made Simple: 3-Year Cash Flow & J-Curve (Tab 2)",
+  "s7_p": "You do not need a finance background to use Tab 2. It answers one practical question every board asks: <strong>\"How much cash do we actually pay out over 3 years, and how long until the investment pays for itself?\"</strong>",
+  "s7_cards": [
+    [
+      "Out-of-Pocket Cash vs. \"Paper\" Time Savings",
+      "<strong>Out-of-Pocket Cash</strong> is real money leaving your company bank account to pay invoices: setup consultants, training, GPU servers, cloud APIs, Copilot seats, and IT ops.<br><br><strong>Time Saved (\"Paper Savings\")</strong> is employee hours freed up. If an employee saves 20 minutes a day, their paycheck does not shrink automatically! That time only becomes hard money when it prevents new hires, cuts overtime/agency spend, or lets staff win extra business."
+    ],
+    [
+      "The \"Labor Savings Cash Realization (%)\" Slider",
+      "Because 100% of freed minutes almost never turn into immediate cash, Tab 2 includes a <strong>Cash Realization slider (default: 30%)</strong>.<br><br><strong>0%</strong> = Strict cash-only view (count zero labor savings).<br><strong>25%–40%</strong> = Realistic CFO standard (typical capacity reuse).<br><strong>100%</strong> = Full theoretical value (e.g., replacing outsourced agency billing)."
+    ],
+    [
+      "What Is the \"J-Curve\" & Payback Period?",
+      "Almost every AI project loses money in the first few months: you pay upfront for setup and training (Month 0), and during the <strong>Adoption Ramp-Up</strong> (e.g., Months 1–6) teams are still learning while fixed licenses and IT costs already run at 100%. The cumulative cash line dips downward first, then curves upward like the letter <strong>J</strong>. The <strong>Payback Period</strong> is the exact month the line crosses back above €0."
+    ],
+    [
+      "CapEx vs. OpEx (Buying vs. Renting)",
+      "<strong>OpEx (Operating Expense)</strong> is like renting: low upfront cost, ongoing monthly bills (Cloud APIs, Copilot seats).<br><br><strong>CapEx (Capital Expenditure)</strong> is like buying your own server: you pay a lump sum upfront (e.g., €7,500 or €44,000), then pay much lower monthly running costs. Check the Month-0 CapEx box in Tab 2 to see that exact cash outlay on Day 1 (monthly depreciation is removed automatically so you are never charged twice)."
+    ]
+  ],
+  "s8_h": "8. Comparing Two Scenarios Side-by-Side (Tab 3: Compare A vs. B)",
+  "s8_p": "Tab 3 lets you transparently compare any two organizational plans — for example, <em>Scenario A: Your Current Cloud Mix</em> vs. <em>Scenario B: 100% Local Self-Hosted Server</em>. Every assumption stays visible and auditable:",
+  "s8_items": [
+    "<strong>1-Click Current vs. All-Local On-Prem:</strong> Click <strong>Compare Current vs. All-Local</strong> to freeze your active setup as Scenario A and automatically compare it against running the exact same departments on your selected local GPU server (with Month-0 hardware CapEx included).",
+    "<strong>Live \"What-If\" Mode:</strong> Click <strong>Pin Current as A (Keep B Live)</strong>, then tweak settings in Tabs 1 & 2 to watch Scenario B's delta update immediately.",
+    "<strong>Two-File Upload Mode:</strong> Click <strong>Upload JSON</strong> in both Scenario A and Scenario B to compare any two exported workshop files side-by-side, then click <strong>Print Comparison / PDF</strong>."
+  ],
+  "s8_sub_h": "Understanding the Two Views on the Comparison Chart",
+  "s8_cards": [
+    [
+      "View 1: Out-of-Pocket Cash Spend (Default & Recommended)",
+      "Plots <strong>only real invoices paid out</strong> over 36 months (setup + training + hardware + monthly AI + IT ops) — excluding soft labor savings so identical staff salaries don't hide the difference between Cloud and Local AI. <strong>Lower line = cheaper.</strong> Pinpoints the exact <strong>Crossover Month</strong> where lower running costs beat higher upfront spend."
+    ],
+    [
+      "View 2: Net Value (incl. Realized Labor Savings)",
+      "Plots cumulative net financial return over 36 months including each scenario's realized staff time savings (Tab 2 Cash Realization slider). <strong>Higher line = more total value created.</strong> Useful when comparing two plans that also change how many departments are automated."
+    ]
+  ],
+  "s9_h": "9. Saving, Loading Scenarios & Updating Prices",
+  "s9_cards": [
+    [
+      "Export Scenario & Load Scenario",
+      "Click <strong>Export Scenario</strong> in the top bar to save a complete <code>.json</code> file containing your scenario title, notes, currency, grid region, hardware tier, all departments, 3-year cash flow settings, and custom prices. Click <strong>Load Scenario</strong> anytime to restore it in one click."
+    ],
+    [
+      "Updating Live Vendor Prices & Self-Tests",
+      "Click <strong>Pricing & JSON Settings</strong> to edit exchange rates, electricity tariffs, API token rates, seat fees, or server CapEx live. Click <strong>Download pricing.json</strong> and drop it into <code>wwwroot/data/</code> to make changes permanent. Click <strong>Run Self-Tests</strong> (or open <code>?test=1</code>) anytime to verify all 59 automated checks."
+    ]
+  ],
+  "s10_h": "10. Reference Formulas & Technical Customization",
+  "s10_note": "<strong>Customizing Branding & Languages:</strong> Edit CSS color variables in <code>wwwroot/css/styles.css</code>, edit vendor benchmarks in <code>wwwroot/data/pricing.json</code>, or add/edit translations in <code>wwwroot/i18n/{lang}.json</code> and <code>manual-{lang}.json</code>.",
+  "s11_h": "11. Verified Data Sources & Academic References (Jan 2027)",
+  "s11_p": "Every default price, hardware estimate, grid emission factor, and inference energy range in this simulator is anchored to public vendor rate cards, European statistical agencies, or peer-reviewed research. Each item is tagged by certainty level: <strong>Vendor List</strong>, <strong>Official Data</strong>, or <strong>Research / Market Est.</strong>.",
+  "s11_1_h": "11.1 Cloud AI Models & Enterprise Seat Licenses",
+  "s11_2_h": "11.2 On-Premise Hardware, Electricity, Carbon & Energy Research",
+  "s11_cols1": [
+    "Provider",
+    "Benchmark Values Used in pricing.json",
+    "Certainty",
+    "Primary Reference (Checked Dec 10, 2026)"
+  ],
+  "s11_cols2": [
+    "Domain",
+    "Benchmark Values Used in Simulator",
+    "Certainty",
+    "Primary Reference"
+  ],
+  "s11_3_h": "11.3 Academic Caveats: When Does Local Self-Hosted Actually Beat Cloud?",
+  "s11_caveat_h": "Important Nuances for Executive & Academic Debate",
+  "s11_caveat_p": "A local server can save €150k–€250k+ over 3 years compared to heavy multi-department cloud AI — <strong>provided you account for three real-world trade-offs:</strong><br><br><strong>1. Productivity Suite UX Trade-Off:</strong> A big portion of cloud savings comes from replacing per-seat subscriptions like Microsoft 365 Copilot ($30/seat/mo). A self-hosted open-weights model runs in your own web portal (e.g., Open WebUI) rather than natively inside Word, Excel, Outlook, and Teams.<br><strong>2. Model Capability Gap on Frontier Reasoning:</strong> Open-weights models (Llama, Qwen, Mistral on 192 GB VRAM) match commercial models on 80–90% of routine triage, RAG, and drafting, but frontier proprietary reasoning models can still outperform them on the hardest 10% of legal or strategic analysis.<br><strong>3. High Availability (Redundancy):</strong> One physical GPU server is a single point of failure. Mission-critical 24/7 deployments often purchase <strong>two redundant nodes</strong> (doubling hardware CapEx), shifting the Cloud-vs-Local crossover month out by ~6–10 months. That is why many enterprises adopt a <strong>Hybrid strategy</strong>: local servers for high-volume & sensitive data (HR/Legal) + metered cloud APIs for bursty frontier reasoning.",
+  "footer": "AI True-Cost Simulator v3.2.4 · Built for transparent, evidence-based organizational AI decisions. All calculations execute locally in your browser with zero external data transmission.",
+  "cert_vendor": "Vendor List",
+  "cert_market": "Market Est.",
+  "cert_official": "Official Data",
+  "cert_academic": "Official / Academic",
+  "cert_research": "Research Band",
+  "cert_fx": "Market Rate",
+  "s10_formulas": [
+    "1. Human Baseline (€/mo) = (MonthlyRuns × ManualMinutes / 60) × HourlyWageEur",
+    "2. HITL Review Labor (€/mo) = (MonthlyRuns × ReviewPct × ReviewMinutes / 60) × HourlyWageEur",
+    "3. Cloud API (€/mo) = ((UncachedInM×In + CacheWriteInM×In×{cwMult} + CachedReadInM×Cache + OutM×Out) × LongCtx × EU) × FX",
+    "4. Per-Seat SaaS (€/mo) = ((Seats × SeatFee) + Max(0, TokensM − ActiveSeats×CapM) × OverageRate) × FX",
+    "5. Cloud Platform Stack (Cloud-Only, €0 Local) = Managed RAG Vector DB/Embeddings + Document OCR + Cloud Hosting/PrivateLink + Guardrails/Audit",
+    "6. On-Premise Cluster (€/mo) = Nodes × (CapEx/48 + CapEx×Maint%/12 + Colo) + (Avg_kW × 730h × TierPUE × €/kWh) + MLOps_FTE",
+    "7. Monthly Out-of-Pocket Cash = LLM/Seats/Cluster + Cloud Platform Stack + IT Ops (plus Month-0 Setup + Training + optional GPU CapEx)",
+    "8. Monthly Realized Net Value = ((Human Baseline − HITL Labor) × Ramp% × Realization%) − Monthly Out-of-Pocket Cash",
+    "9. Carbon Footprint (kg CO2e/mo) = Total_kWh × GridCarbon_gCO2_per_kWh / 1,000"
+  ],
+  "s11_rows1": [
+    [
+      "Google Gemini & Workspace",
+      "Gemini 3.5 Flash-Lite ($0.30/$2.50), 3.8 Flash ($1.50/$7.50 Jan 1, 2027 standard rate; Dec 2026 intro was $0.75/$3.75), Gemini 4 Argon ($4/$20, +10% EU endpoint); Workspace Business Standard ($14/seat); Gemini Enterprise Standard ($30/seat).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "Anthropic Claude",
+      "Haiku 5.5 ($0.10/$0.50 ≤100K ctx), Sonnet 5.5 ($2/$10), Opus 5.5 ($4/$20), Fable 5.2 ($8/$40); Claude Team Standard ($20/seat); Claude Enterprise ($20/seat + API usage).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "OpenAI API & ChatGPT",
+      "GPT-6 Luna ($0.10/$0.50), GPT-6.1 Terra ($1/$5), GPT-6.2 Sol ($2/$10), GPT-6.2 Astra ($8/$40); ChatGPT Business Standard ($20/seat annual, $25 monthly).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "Microsoft Copilot",
+      "Microsoft 365 Copilot Enterprise ($30/user/mo), Copilot Business ($21/user/mo), Copilot Studio ($200/mo per 25,000 Copilot Credits).",
+      "cert_vendor",
+      "badge-good"
+    ]
+  ],
+  "s11_rows2": [
+    [
+      "GPU Server CapEx & Power",
+      "Small-Team Box (DGX Spark / Mac Studio 128GB = €7,500); SME Server (2× NVIDIA RTX PRO 6000 96GB = €44,000 excl. VAT); Mid-Market (4× L40S = €105,000); Enterprise (8× H200 SXM = €365,000).",
+      "cert_market",
+      "badge-warn"
+    ],
+    [
+      "EU Business Electricity",
+      "Simulator commercial rates: Belgium €0.24/kWh, EU-27 avg €0.22/kWh, Germany €0.26/kWh, France €0.18/kWh (anchored to Eurostat non-household nrg_pc_205 incl. network/SME levies).",
+      "cert_official",
+      "badge-info"
+    ],
+    [
+      "Grid Carbon Intensity",
+      "Belgium avg 145 gCO₂e/kWh (France 55, EU-27 210, Germany 320, US 380).",
+      "cert_academic",
+      "badge-info"
+    ],
+    [
+      "AI Inference Energy",
+      "Low–Mid–High bands anchored to Google Cloud (0.24 Wh), Epoch AI / OpenAI (~0.30–0.34 Wh), Jegham et al. (0.42–2.9 Wh), and ML.ENERGY H100/B200 benchmarks.",
+      "cert_research",
+      "badge-warn"
+    ],
+    [
+      "Cloud AI Surround Stack",
+      "Managed RAG Vector DB (€180–€750/mo + €0.10/1M in), Document OCR (€10–€85/1k runs), App Hosting & Private Link (€75–€450/mo), Cloud Guardrails & Audit (€30–€360/mo + €0.12/1M tok). €0 for On-Premise (local DB/OCR).",
+      "cert_market",
+      "badge-warn"
+    ],
+    [
+      "USD / EUR FX",
+      "1 USD = €{fx} (editable in Pricing & JSON Settings).",
+      "cert_fx",
+      "badge-info",
+      "ECB / Market Spot Rate (Dec 10, 2026)"
+    ]
+  ]
+}

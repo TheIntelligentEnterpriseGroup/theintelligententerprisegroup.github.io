@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr">
+<head>
+    <meta name="robots" content="index, follow" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content='Avalie o Custo Total de Propriedade (TCO) real da IA empresarial em Dinheiro, Energia, Controle de Dados e Impacto Humano &#x2014; compare APIs em Nuvem, SaaS por usu&#xE1;rio e GPUs locais.' />
+    <title>Simulador de Custo Real de IA | The Intelligent Enterprise Group</title>
+
+    <style>
+        html { background-color: #3B3A47; }
+    </style>
+    <script>
+        (function () {
+            const key = 'preferredTheme';
+            const stored = localStorage.getItem(key);
+            //const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const theme = stored || 'dark'/*(systemDark ? 'dark' : 'light')*/;
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            } else {
+                document.documentElement.classList.remove('dark-mode');
+            }
+        })();
+    </script>
+
+
+        <link rel="alternate" hreflang="en" href="https://theintelligententerprisegroup.com/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="fr" href="https://theintelligententerprisegroup.com/fr/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="de" href="https://theintelligententerprisegroup.com/de/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="es" href="https://theintelligententerprisegroup.com/es/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="pt" href="https://theintelligententerprisegroup.com/pt/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="zh" href="https://theintelligententerprisegroup.com/zh/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="ja" href="https://theintelligententerprisegroup.com/ja/ai-cost-simulator.html" />
+        <link rel="alternate" hreflang="ar" href="https://theintelligententerprisegroup.com/ar/ai-cost-simulator.html" />
+
+
+    <link rel="alternate" hreflang="x-default" href="https://theintelligententerprisegroup.com/ai-cost-simulator.html" />
+
+    <link rel="canonical" href="https://theintelligententerprisegroup.com/pt/ai-cost-simulator.html" />
+
+
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/css/all.min.css" />
+
+    <script src="/js/lang-switcher.js" defer></script>
+
+    <script>
+        (function () {
+            if (localStorage.getItem('currentLang')) return;
+            const supported = [
+                     { code: "en" } ,
+                     { code: "fr" } ,
+                     { code: "de" } ,
+                     { code: "es" } ,
+                     { code: "pt" } ,
+                     { code: "zh" } ,
+                     { code: "ja" } ,
+                     { code: "ar" } 
+            ];
+            const defaultLang = "pt";
+            const navLangs = navigator.languages || [navigator.language || navigator.userLanguage];
+            let detected = null;
+            for (const nav of navLangs) {
+                const code = nav.toLowerCase().split('-')[0];
+                if (supported.find(s => s.code.toLowerCase() === code)) {
+                    detected = code;
+                    break;
+                }
+            }
+            const lang = detected || defaultLang;
+            localStorage.setItem('currentLang', lang);
+            document.documentElement.lang = lang;
+        })();
+    </script>
+
+    <!-- Organization structured data (JSON-LD) -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "The Intelligent Enterprise Group",
+          "url": "https://theintelligententerprisegroup.com/",
+          "logo": "https://theintelligententerprisegroup.com/images/tieg-logo.png",
+          "sameAs": []
+        }
+    </script>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+    
+
+</head>
+<body>
+    <header x-data="{ open: false }">
+        <div class="container header-top">
+            <div class="logo"></div>
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-checkbox" aria-label="Select theme"/>
+                    <span class="slider round"></span>
+                </label>
+                <span id="theme-label">Modo Claro</span>
+                <span class="lang-switcher">
+                    <label for="lang-select" class="lang-label">🌐 Idioma:</label>
+
+                    <!-- Language switcher -->
+                    <select id="lang-select" class="lang-select">
+                        <option value="en" data-path="/">English</option>
+                        <option value="fr" data-path="/fr/">Fran&#xE7;ais</option>
+                        <option value="de" data-path="/de/">Deutsch</option>
+                        <option value="es" data-path="/es/">Espa&#xF1;ol</option>
+                        <option value="pt" data-path="/pt/">Portugu&#xEA;s</option>
+                        <option value="zh" data-path="/zh/">&#x4E2D;&#x6587;</option>
+                        <option value="ja" data-path="/ja/">&#x65E5;&#x672C;&#x8A9E;</option>
+                        <option value="ar" data-path="/ar/">&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</option>
+                    </select>
+
+                </span>
+            </div>
+        </div>
+        
+        <div class="container header-nav">
+            <button @click="open = !open" class="menu-toggle" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="var(--nav-link-color)" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+                </svg>
+            </button>
+
+            <nav class="main-nav" :class="{ 'open': open }">
+                <ul>
+                    <li><a href="index.html" class="">In&#xED;cio</a></li>
+                    <li><a href="about.html" class="">Sobre N&#xF3;s</a></li>
+                    <li><a href="services.html" class="">Servi&#xE7;os e Solu&#xE7;&#xF5;es</a></li>
+                    <li><a href="case-studies.html" class="">Estudos de Caso</a></li>
+                    <li><a href="resources.html" class="">Recursos e Insights</a></li>
+                    <li><a href="partners.html" class="">Parceiros e Alian&#xE7;as</a></li>                    
+                    <li><a href="contact.html" class="">Contato e Consultoria</a></li>
+                    <li class="has-submenu"
+                        x-data="{ openSub: false }"
+                        @mouseenter="openSub = true"
+                        @mouseleave="openSub = false">
+                      <button @click="openSub = !openSub"
+                              aria-haspopup="true"
+                              :aria-expanded="openSub.toString()">
+                        Informa&#xE7;&#xF5;es
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M3 4l3 3 3-3" fill="currentColor"/>
+                        </svg>
+                      </button>
+                      <ul class="submenu" x-show="openSub" @click.outside="openSub = false">
+                        <li><a href="careers.html" class="">Carreiras</a></li>
+                        <li><a href="faqs.html" class="">Perguntas Frequentes</a></li>
+                        <li><a href="legal.html" class="">Jur&#xED;dico e Pol&#xED;ticas</a></li>
+                      </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+<style>
+    .tco-embed-section {
+        padding: 1.25rem 1rem 3.5rem 1rem;
+    }
+    .tco-embed-shell {
+        max-width: 1520px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .tco-embed-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        background: var(--card-bg);
+        border: 1px solid var(--card-bg2);
+        border-radius: 10px;
+        padding: 0.65rem 1rem;
+    }
+    .tco-embed-note {
+        font-size: 0.85rem;
+        color: var(--text-color);
+        opacity: 0.9;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+    .tco-embed-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    .tco-tool-btn {
+        background: var(--btn-bg);
+        color: var(--btn-text-color);
+        border: none;
+        border-radius: 6px;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .tco-tool-btn:hover {
+        background: var(--btn-hover-bg);
+        color: var(--btn-text-color);
+        text-decoration: none;
+    }
+    .tco-tool-btn.outline {
+        background: transparent;
+        border: 1px solid var(--btn-bg);
+        color: var(--text-color);
+    }
+    .tco-tool-btn.outline:hover {
+        background: var(--btn-bg);
+        color: var(--btn-text-color);
+    }
+    .tco-frame-wrap {
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--card-bg2);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+        background: var(--card-bg);
+    }
+    .tco-frame-wrap iframe {
+        display: block;
+        width: 100%;
+        min-height: 920px;
+        height: 1180px;
+        border: 0;
+        background: transparent;
+    }
+    .tco-embed-shell.tco-fullscreen {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: none !important;
+        z-index: 99999 !important;
+        background: var(--bg-color) !important;
+        padding: 0.85rem 1rem !important;
+        box-sizing: border-box !important;
+    }
+    .tco-embed-shell.tco-fullscreen .tco-frame-wrap {
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 0;
+    }
+    .tco-embed-shell.tco-fullscreen .tco-frame-wrap iframe {
+        height: 100% !important;
+        min-height: 0 !important;
+        flex: 1 1 auto;
+    }
+    .tco-embed-shell.tco-fullscreen .tco-site-disclaimer {
+        display: none;
+    }
+    .tco-site-disclaimer {
+        margin-top: 0.5rem;
+        padding: 1rem 1.2rem;
+        border-radius: 10px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-bg2);
+        border-left: 4px solid var(--btn-bg);
+        font-size: 0.84rem;
+        line-height: 1.55;
+        color: var(--text-color);
+    }
+    html[dir="rtl"] .tco-site-disclaimer {
+        border-left: 1px solid var(--card-bg2);
+        border-right: 4px solid var(--btn-bg);
+    }
+    .tco-site-disclaimer h3 {
+        margin: 0 0 0.35rem 0;
+        font-size: 0.88rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+    .tco-site-disclaimer p {
+        margin: 0 0 0.45rem 0;
+        opacity: 0.88;
+    }
+    .tco-site-disclaimer a {
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+</style>
+
+<section class="kinetic-lab-hero">
+    <div class="container">
+        <span class="kinetic-eyebrow-badge">
+            <i class="fas fa-calculator"></i> FERRAMENTA INTERATIVA DE TCO E SOBERANIA DE IA
+        </span>
+        <h1>Simulador de Custo Real de IA</h1>
+        <p class="kinetic-hero-sub">V&#xE1; al&#xE9;m dos pre&#xE7;os de tabela por token. Modele processos completos em v&#xE1;rios departamentos &#x2014; incluindo revis&#xE3;o humana, TI Ops, Pilha Cloud e licen&#xE7;as ociosas &#x2014; e compare IA em Nuvem versus GPUs locais soberanas em 3 anos.</p>
+    </div>
+</section>
+
+<section class="tco-embed-section">
+    <div class="tco-embed-shell" id="tco-embed-shell">
+        <div class="tco-embed-toolbar">
+            <span class="tco-embed-note">
+                <i class="fas fa-shield-halved"></i> Simula&#xE7;&#xE3;o 100% local no navegador &#x2014; nenhum dado corporativo sai do seu dispositivo.
+            </span>
+            <div class="tco-embed-actions">
+                <a href="/tools/ai-cost-simulator/index.html?lang=pt-br" target="_blank" rel="noopener" class="tco-tool-btn outline">
+                    <i class="fas fa-arrow-up-right-from-square"></i> Abrir em P&#xE1;gina Inteira / Impress&#xE3;o
+                </a>
+                <button type="button" class="tco-tool-btn" id="btn-tco-fullscreen" onclick="toggleTcoFullscreen()">
+                    <i class="fas fa-expand" id="tco-fs-icon"></i>
+                    <span id="tco-fs-text">Tela cheia</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="tco-frame-wrap">
+            <iframe id="tco-sim-frame"
+                    src="/tools/ai-cost-simulator/index.html?lang=pt-br&amp;embed=1"
+                    title="Ferramenta interativa Simulador de Custo Real de IA"
+                    loading="eager"
+                    allow="clipboard-write"></iframe>
+        </div>
+
+        <aside class="tco-site-disclaimer" aria-label="Aviso da Simula&#xE7;&#xE3;o e Isen&#xE7;&#xE3;o de Responsabilidade">
+            <h3><i class="fas fa-circle-info"></i> Aviso da Simula&#xE7;&#xE3;o e Isen&#xE7;&#xE3;o de Responsabilidade</h3>
+            <p>O Simulador de Custo Real de IA fornece estimativas ilustrativas apenas para planejamento comparativo e n&#xE3;o constitui aconselhamento financeiro, cont&#xE1;bil, de compras ou de conformidade jur&#xED;dica (inclusive sobre o EU AI Act). Os valores padr&#xE3;o refletem pre&#xE7;os p&#xFA;blicos de tabela em 1&#xBA; de janeiro de 2027 e podem ser ajustados aos seus contratos; or&#xE7;amentos reais, impostos, tarifas de energia e emiss&#xF5;es podem variar. Todos os nomes de produtos e empresas de terceiros (Google, Gemini, Anthropic, Claude, OpenAI, ChatGPT, Microsoft, Copilot, NVIDIA) s&#xE3;o marcas de seus respectivos propriet&#xE1;rios, citadas apenas para compara&#xE7;&#xE3;o sem afilia&#xE7;&#xE3;o ou endosso. Todos os c&#xE1;lculos s&#xE3;o executados 100% localmente no seu navegador.</p>
+            <a href="legal.html">Leia nosso Aviso Legal e Termos de Uso completos &#x2192;</a>
+        </aside>
+    </div>
+</section>
+
+
+    </main>
+
+        <nav class="footer-sitemap" aria-label="Footer Navigation">
+            <div class="container sitemap-grid">
+                    <div class="sitemap-column">
+                        <h4>Empresa</h4>
+                        <ul>
+                                <li>
+                                    <a href="index.html">
+                                        In&#xED;cio
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="about.html">
+                                        Quem Somos
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="partners.html">
+                                        Parceiros e Alian&#xE7;as
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="careers.html">
+                                        Carreiras
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="contact.html">
+                                        Contato e Consultoria
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>Plataforma e Servi&#xE7;os</h4>
+                        <ul>
+                                <li>
+                                    <a href="offline-ai-desktop-app.html">
+                                        Appliance Edge Isolado (Air-Gapped)
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-on-premise-ai-server.html">
+                                        Servidor Local Seguro
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="agentic-ai-workflows.html">
+                                        Fluxos de Trabalho de IA Ag&#xEA;ntica
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="services.html">
+                                        Servi&#xE7;os e Solu&#xE7;&#xF5;es
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="custom-ai-agent-development.html">
+                                        Desenv. de Agentes de IA Personalizados
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-strategy-consulting.html">
+                                        Consultoria em Estrat&#xE9;gia de IA
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="security.html">
+                                        Vis&#xE3;o Geral de Seguran&#xE7;a
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>Tecnologia e Casos de Uso</h4>
+                        <ul>
+                                <li>
+                                    <a href="field-dossiers.html">
+                                        Dossi&#xEA;s de Campo
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="private-rag-enterprise-search.html">
+                                        RAG Privado e Pesquisa
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="gpu-accelerated-local-ai.html">
+                                        IA Local Acelerada por GPU
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="run-ai-locally-without-internet.html">
+                                        Execu&#xE7;&#xE3;o Soberana Zero-Trust
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-data-privacy-compliance.html">
+                                        Conformidade de Privacidade de Dados
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="secure-local-ai-for-legal-finance.html">
+                                        IA para Jur&#xED;dico e Finan&#xE7;as
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-predictive-maintenance-manufacturing.html">
+                                        Manuten&#xE7;&#xE3;o Preditiva
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-customer-support-automation.html">
+                                        Automa&#xE7;&#xE3;o de Suporte ao Cliente
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+                    <div class="sitemap-column">
+                        <h4>Recursos e Suporte</h4>
+                        <ul>
+                                <li>
+                                    <a href="ai-cost-simulator.html">
+                                        Simulador de Custo Real de IA
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-risk-simulator.html">
+                                        Simulador de Riscos de IA
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="ai-risk-simulator-guide.html">
+                                        Guia do Simulador de Riscos de IA
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="stress-test-lab.html">
+                                        Laborat&#xF3;rio de testes de estresse
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="demo.html">
+                                        Demonstra&#xE7;&#xE3;o ao Vivo
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="case-studies.html">
+                                        Estudos de Caso
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="resources.html">
+                                        Recursos e Insights
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="faqs.html">
+                                        Perguntas Frequentes
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="legal.html">
+                                        Legal e Pol&#xED;ticas
+                                    </a>
+                                </li>
+                        </ul>
+                    </div>
+            </div>
+        </nav>
+
+    <footer>
+        <div class="container">
+            <p>&#xA9; 2025 The Intelligent Enterprise Group. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="/js/swiper-bundle.min.js"></script>
+    <script src="/js/cdn.min.js" defer></script>
+    <script src="/js/gsap.min.js"></script>
+    <script src="/js/DrawSVGPlugin.min.js"></script>
+
+    <script type="module" src="/js/themeToggle.js"></script>
+    <script type="module">
+        import { toggleTheme, getCurrentTheme } from '/js/themeToggle.js';
+        const checkbox = document.getElementById('theme-checkbox');
+        const themeLabel = document.getElementById('theme-label');
+
+        if (getCurrentTheme() === 'dark') {
+            checkbox.checked = true;
+            themeLabel.textContent = 'Modo Escuro';
+        } else {
+            themeLabel.textContent = 'Modo Claro';
+        }
+
+        checkbox.addEventListener('change', () => {
+            toggleTheme();
+            themeLabel.textContent = checkbox.checked ? 'Modo Escuro' : 'Modo Claro';
+        });
+    </script>
+
+    <button id="back-to-top" aria-label="Back to Top">Topo</button>
+
+    
+<script>
+    (function () {
+        const shell = document.getElementById("tco-embed-shell");
+        const frame = document.getElementById("tco-sim-frame");
+        const fsIcon = document.getElementById("tco-fs-icon");
+        const fsText = document.getElementById("tco-fs-text");
+        const LABEL_ENTER = "Tela cheia";
+        const LABEL_EXIT = "Sair da tela cheia";
+
+        function getSiteTheme() {
+            // themeToggle.js toggles dark-mode on <body> and writes localStorage.preferredTheme
+            // (it does NOT remove the early-flash dark-mode class from <html>, so never read <html> here)
+            if (document.body.classList.contains("dark-mode")) return "dark";
+            const stored = localStorage.getItem("preferredTheme");
+            if (stored === "dark" || stored === "light") return stored;
+            const cb = document.getElementById("theme-checkbox");
+            if (cb) return cb.checked ? "dark" : "light";
+            return "light";
+        }
+
+        function syncThemeToIframe(explicitTheme) {
+            const theme = (explicitTheme === "dark" || explicitTheme === "light") ? explicitTheme : getSiteTheme();
+            // Keep <html> class aligned with <body> so outer page margins match the active theme
+            document.documentElement.classList.toggle("dark-mode", theme === "dark");
+            if (!frame || !frame.contentWindow) return;
+            try {
+                frame.contentWindow.postMessage({ type: "tieg-sim-theme", theme }, window.location.origin);
+            } catch { /* ignore */ }
+        }
+
+        function syncViewportToIframe() {
+            if (!frame || !frame.contentWindow) return;
+            const rect = frame.getBoundingClientRect();
+            const isFs = shell.classList.contains("tco-fullscreen");
+            const availH = isFs ? (window.innerHeight - 100) : (window.innerHeight - 110);
+            const maxHeight = Math.max(460, Math.min(680, Math.round(availH)));
+            let topOffset = 20;
+            if (!isFs) {
+                const visibleTop = Math.max(0, -rect.top);
+                const maxTop = Math.max(20, Math.round(rect.height - maxHeight - 24));
+                topOffset = Math.min(maxTop, Math.max(20, Math.round(visibleTop + 28)));
+            }
+            try {
+                frame.contentWindow.postMessage({ type: "tieg-sim-viewport", maxHeight, topOffset }, window.location.origin);
+            } catch { /* ignore */ }
+        }
+
+        // Sync initial theme & viewport once iframe loads, and whenever parent theme switch toggles body.dark-mode
+        if (frame) {
+            frame.addEventListener("load", () => {
+                syncThemeToIframe();
+                syncViewportToIframe();
+                try {
+                    frame.contentWindow.postMessage({ type: "tieg-sim-request-height" }, window.location.origin);
+                } catch { /* ignore */ }
+            });
+        }
+
+        let vpTimer = null;
+        const scheduleViewportSync = () => {
+            if (vpTimer) return;
+            vpTimer = setTimeout(() => {
+                vpTimer = null;
+                syncViewportToIframe();
+            }, 120);
+        };
+        window.addEventListener("resize", scheduleViewportSync);
+        window.addEventListener("scroll", scheduleViewportSync, { passive: true });
+
+        const themeCheckbox = document.getElementById("theme-checkbox");
+        if (themeCheckbox) {
+            themeCheckbox.addEventListener("change", () => {
+                const nextTheme = themeCheckbox.checked ? "dark" : "light";
+                syncThemeToIframe(nextTheme);
+                setTimeout(() => syncThemeToIframe(), 25);
+            });
+        }
+        if (typeof MutationObserver === "function") {
+            const mo = new MutationObserver(() => {
+                syncThemeToIframe(document.body.classList.contains("dark-mode") ? "dark" : "light");
+            });
+            mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+        }
+
+        // Handshake & auto-resize messages from the simulator iframe
+        window.addEventListener("message", e => {
+            if (e.origin !== window.location.origin) return;
+            const d = e.data;
+            if (!d || typeof d !== "object") return;
+            if (d.type === "tieg-sim-ready") {
+                syncThemeToIframe();
+                syncViewportToIframe();
+                try {
+                    frame.contentWindow.postMessage({ type: "tieg-sim-request-height" }, window.location.origin);
+                } catch { /* ignore */ }
+            } else if (d.type === "tieg-sim-request-viewport") {
+                syncViewportToIframe();
+            } else if (d.type === "tieg-sim-height" && typeof d.height === "number" && frame) {
+                if (!shell.classList.contains("tco-fullscreen")) {
+                    frame.style.height = Math.max(920, Math.min(18000, d.height)) + "px";
+                }
+            }
+        });
+
+        window.toggleTcoFullscreen = function () {
+            const isFs = shell.classList.toggle("tco-fullscreen");
+            if (isFs) {
+                fsIcon.className = "fas fa-compress";
+                fsText.textContent = LABEL_EXIT;
+                document.body.style.overflow = "hidden";
+            } else {
+                fsIcon.className = "fas fa-expand";
+                fsText.textContent = LABEL_ENTER;
+                document.body.style.overflow = "";
+                try {
+                    frame.contentWindow.postMessage({ type: "tieg-sim-request-height" }, window.location.origin);
+                } catch { /* ignore */ }
+            }
+        };
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && shell.classList.contains("tco-fullscreen")) {
+                window.toggleTcoFullscreen();
+            }
+        });
+    })();
+</script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.innerWidth < 768) return;
+
+            const intro = document.querySelector("#right-intro");
+            if (!intro) return;
+
+            const tl = gsap.timeline();
+            let isClosing = false; // Flag to prevent double-triggering the exit
+
+            // --- 1. DEFINE THE EXIT FUNCTION ---
+            const closeIntro = () => {
+                if (isClosing) return;
+                isClosing = true;
+
+                // Kill the main timeline so it doesn't keep running in the background
+                tl.kill();
+
+                // Create a dedicated exit timeline for a fast, responsive feel
+                const exitTl = gsap.timeline();
+
+                /* ROBOT FAST REVEAL & RUN */
+                exitTl.to(".robot-runner", { opacity: 1, duration: 0.2 });
+                exitTl.to(".robot-runner", {
+                    x: 400,
+                    duration: 0.8,
+                    ease: "power2.in"
+                }, "-=0.1");
+
+                /* PANEL SLIDE-OUT */
+                exitTl.to("#right-intro", {
+                    duration: 0.8,
+                    transform: "translateX(100%)",
+                    ease: "power3.inOut",
+                    onComplete: () => {
+                        intro.style.display = "none";
+                        // Remove scroll listener once closed
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }, "-=0.6");
+            };
+
+            // --- 2. THE SCROLL LISTENER ---
+            const handleScroll = () => {
+                if (window.scrollY > 20) { // Trigger after 20px of scrolling
+                    closeIntro();
+                }
+            };
+            window.addEventListener("scroll", handleScroll);
+
+            // --- 3. ORIGINAL ANIMATION SEQUENCE ---
+            /* PANEL SLIDE-IN */
+            tl.to("#right-intro", {
+                duration: 0.8,
+                transform: "translateX(0%)",
+                ease: "power3.out"
+            });
+
+            /* PARTICLES */
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement("div");
+                p.className = "particle";
+                p.style.position = "absolute";
+                p.style.width = "4px";
+                p.style.height = "4px";
+                p.style.background = "rgba(0,174,239,0.35)";
+                p.style.borderRadius = "50%";
+                p.style.left = Math.random() * 100 + "%";
+                p.style.top = "100%";
+                document.querySelector(".intro-particles").appendChild(p);
+
+                gsap.to(p, {
+                    y: -window.innerHeight - 100,
+                    duration: 4 + Math.random() * 4,
+                    delay: Math.random() * 2,
+                    repeat: -1,
+                    ease: "none"
+                });
+            }
+
+            /* SIGNAL LINE & PULSE */
+            tl.to(".signal-main", { height: "60%", duration: 0.8, ease: "power2.out" })
+                .to(".loading-dots", { opacity: 1, duration: 0.3 })
+                .to(".pulse", { opacity: 1, scale: 1.4, duration: 0.3, stagger: 0.15 })
+                .to(".pulse", { scale: 0.6, opacity: 0.4, duration: 0.3, stagger: 0.15 })
+                .to(".loading-dots", { opacity: 0, duration: 0.3 });
+
+            /* TEXT REVEAL */
+            tl.to(".t1", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t2", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t3", { opacity: 1, x: 0, duration: 0.6 })
+                .to(".t4", { opacity: 1, x: 0, duration: 0.6 });
+
+            /* ROBOT ARM/LEG LOOPS (Independent of timeline) */
+            const robotParts = [
+                { el: ".arm-left", r: 30 }, { el: ".arm-right", r: -30 },
+                { el: ".leg-left", r: -30 }, { el: ".leg-right", r: 30 }
+            ];
+            robotParts.forEach(part => {
+                gsap.to(part.el, { rotation: part.r, yoyo: true, repeat: -1, duration: 0.2, ease: "power1.inOut" });
+            });
+
+            // --- 4. AUTO-EXIT (If user doesn't scroll) ---
+            tl.to(".robot-runner", { opacity: 1, duration: 0.3, delay: 5 });
+            tl.to(".robot-runner", { x: 400, duration: 1.2, ease: "power2.inOut" }, "-=0.2");
+            tl.to("#right-intro", {
+                duration: 1,
+                transform: "translateX(100%)",
+                ease: "power3.inOut",
+                onComplete: () => {
+                    if (!isClosing) { // Only hide if scroll didn't already trigger it
+                        intro.style.display = "none";
+                        window.removeEventListener("scroll", handleScroll);
+                    }
+                }
+            }, "-=0.6");
+        });
+    </script>
+    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e290b7bc8f584d41990f177692bdcf23"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

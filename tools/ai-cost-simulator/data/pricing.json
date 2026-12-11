@@ -1,0 +1,518 @@
+{
+  "meta": {
+    "version": "1.4.1",
+    "asOfDate": "2027-01-01",
+    "currencyNote": "Vendor list prices are stored in USD (incorporating scheduled Jan 1, 2027 standard rates, verified Dec 10, 2026) and converted dynamically to EUR using usdToEurRate. On-premise & regional grid figures use EUR/local benchmarks.",
+    "sources": [
+      "Google AI Studio / Vertex AI Gemini API Pricing (verified Dec 10, 2026; Jan 1, 2027 std rates) — https://aistudio.google.com/docs/pricing & https://cloud.google.com/model-garden/pricing",
+      "Anthropic Claude Platform & Commercial Plans Pricing (verified Dec 10, 2026) — https://platform.claude.com/docs/en/about-claude/pricing & https://claude.com/pricing",
+      "OpenAI API & ChatGPT Business Pricing (verified Dec 10, 2026) — https://openai.com/business/pricing/",
+      "Microsoft 365 Copilot Enterprise/Business & Copilot Studio Licensing Guide (verified Dec 10, 2026) — https://www.microsoft.com/en/copilot/pricing/enterprise",
+      "Bechtle Belgium / Geizhals EU NVIDIA RTX PRO 6000 Blackwell 96GB B2B Pricing (Dec 2026) — https://www.bechtle.com/be/shop/pny-nvidia-rtx-pro-6000-graphics-card--4907233--p",
+      "NVIDIA DGX Spark 128GB / Apple Mac Studio 128GB & NVSX Blackwell vLLM Benchmarks (Sep–Nov 2026) — https://www.lucebox.com/compare/dgx-spark & https://www.nvsx.in/blog/post/rtx-pro-6000-vs-rtx-pro-4000-blackwell-local-llm-benchmark",
+      "Eurostat Non-Household Electricity Prices (Dataset nrg_pc_205, updated Oct 2026) — https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table",
+      "Elia Open Data (ods192) & Attia (Nov 2026) Belgian Electricity Grid Emission Factors — https://opendata.elia.be/explore/dataset/ods192/table/",
+      "Google Cloud (Aug 2025), Epoch AI (2025), Jegham et al. (2025) & ML.ENERGY Inference Energy Benchmarks — https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+      "Cloud AI Surround Stack Benchmarks (Azure AI Search, Azure Document Intelligence, AWS/GCP Private Link & LangSmith/Datadog LLM Observability, Dec 2026) — https://azure.microsoft.com/en-us/pricing/details/search/ & https://azure.microsoft.com/en-us/pricing/details/ai-document-intelligence/"
+    ]
+  },
+  "global": {
+    "usdToEurRate": 0.9256,
+    "defaultCurrency": "EUR",
+    "electricityEurPerKwh": 0.24,
+    "gridCarbonGCo2PerKwh": 145,
+    "gridRegionName": "Belgium (2025-2026 Grid Avg)",
+    "cloudPue": 1.12,
+    "onPremPue": 1.45,
+    "euRegionalApiSurchargePct": 10,
+    "promptCacheHitRatioPct": 35,
+    "annualWorkingHoursPerFte": 1720,
+    "promptCacheWriteRatioPct": 10,
+    "promptCacheWriteMultiplier": 1.25
+  },
+  "gridPresets": [
+    {
+      "id": "be",
+      "label": "Belgium (145 gCO2e/kWh, €0.24/kWh)",
+      "carbon": 145,
+      "electricityEur": 0.24
+    },
+    {
+      "id": "fr",
+      "label": "France (55 gCO2e/kWh, €0.18/kWh)",
+      "carbon": 55,
+      "electricityEur": 0.18
+    },
+    {
+      "id": "eu",
+      "label": "EU-27 Average (210 gCO2e/kWh, €0.22/kWh)",
+      "carbon": 210,
+      "electricityEur": 0.22
+    },
+    {
+      "id": "de",
+      "label": "Germany (320 gCO2e/kWh, €0.26/kWh)",
+      "carbon": 320,
+      "electricityEur": 0.26
+    },
+    {
+      "id": "us",
+      "label": "US Data Center Avg (380 gCO2e/kWh, €0.11/kWh)",
+      "carbon": 380,
+      "electricityEur": 0.11
+    },
+    {
+      "id": "green",
+      "label": "100% Renewable PPA (25 gCO2e/kWh, €0.19/kWh)",
+      "carbon": 25,
+      "electricityEur": 0.19
+    }
+  ],
+  "apiModels": [
+    {
+      "id": "gemini-3.5-flash-lite",
+      "provider": "Google",
+      "name": "Gemini 3.5 Flash-Lite",
+      "tier": "lightweight",
+      "inputPer1MUsd": 0.3,
+      "outputPer1MUsd": 2.5,
+      "cachedInputPer1MUsd": 0.03,
+      "whPer1kTokens": {
+        "low": 0.08,
+        "mid": 0.15,
+        "high": 0.3
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": true,
+      "dataControlScore": 72,
+      "lockInRisk": "Medium",
+      "notes": "High-volume triage, extraction, classification. Stable pricing."
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "provider": "Google",
+      "name": "Gemini 3.8 Flash",
+      "tier": "balanced",
+      "inputPer1MUsd": 1.5,
+      "outputPer1MUsd": 7.5,
+      "cachedInputPer1MUsd": 0.15,
+      "whPer1kTokens": {
+        "low": 0.15,
+        "mid": 0.3,
+        "high": 0.6
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": true,
+      "dataControlScore": 72,
+      "lockInRisk": "Medium",
+      "notes": "Standard post-intro pricing effective Jan 1, 2027 ($1.50/$7.50; Dec 2026 intro promo was $0.75/$3.75)."
+    },
+    {
+      "id": "gemini-4-argon",
+      "provider": "Google",
+      "name": "Gemini 4 Argon",
+      "tier": "frontier",
+      "inputPer1MUsd": 4.0,
+      "outputPer1MUsd": 20.0,
+      "cachedInputPer1MUsd": 0.2,
+      "whPer1kTokens": {
+        "low": 0.8,
+        "mid": 1.6,
+        "high": 3.4
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": true,
+      "dataControlScore": 72,
+      "lockInRisk": "Medium",
+      "notes": "Flagship reasoning model (Dec 1, 2026 standard rate). Output includes thinking tokens.",
+      "longContextThresholdTokens": 200000,
+      "longContextMultiplier": 2.0
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "provider": "Anthropic",
+      "name": "Claude Haiku 5.5",
+      "tier": "lightweight",
+      "inputPer1MUsd": 0.1,
+      "outputPer1MUsd": 0.5,
+      "cachedInputPer1MUsd": 0.01,
+      "whPer1kTokens": {
+        "low": 0.07,
+        "mid": 0.14,
+        "high": 0.28
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": true,
+      "dataControlScore": 76,
+      "lockInRisk": "Medium",
+      "notes": "Ultra-fast classification & routing (prompts <=100K tokens).",
+      "longContextThresholdTokens": 100000,
+      "longContextMultiplier": 5.0
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.5",
+      "tier": "balanced",
+      "inputPer1MUsd": 2.0,
+      "outputPer1MUsd": 10.0,
+      "cachedInputPer1MUsd": 0.1,
+      "whPer1kTokens": {
+        "low": 0.35,
+        "mid": 0.7,
+        "high": 1.4
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": true,
+      "dataControlScore": 76,
+      "lockInRisk": "Medium",
+      "notes": "Balanced enterprise production workhorse & agentic workflows (flat pricing across 1M context)."
+    },
+    {
+      "id": "claude-opus-5.5",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.5",
+      "tier": "frontier",
+      "inputPer1MUsd": 4.0,
+      "outputPer1MUsd": 20.0,
+      "cachedInputPer1MUsd": 0.2,
+      "whPer1kTokens": {
+        "low": 0.85,
+        "mid": 1.75,
+        "high": 3.6
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": true,
+      "dataControlScore": 76,
+      "lockInRisk": "Medium",
+      "notes": "Complex coding, deep legal/financial analysis, long-running agents (flat pricing across 1M context)."
+    },
+    {
+      "id": "claude-fable-5.2",
+      "provider": "Anthropic",
+      "name": "Claude Fable 5.2",
+      "tier": "reasoning",
+      "inputPer1MUsd": 8.0,
+      "outputPer1MUsd": 40.0,
+      "cachedInputPer1MUsd": 0.2,
+      "whPer1kTokens": {
+        "low": 1.5,
+        "mid": 3.2,
+        "high": 6.5
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": false,
+      "dataControlScore": 76,
+      "lockInRisk": "High",
+      "notes": "Frontier reasoning & long-horizon autonomous research (30-day default retention; ZDR requires special approval)."
+    },
+    {
+      "id": "gpt-6-luna",
+      "provider": "OpenAI",
+      "name": "GPT-6 Luna",
+      "tier": "lightweight",
+      "inputPer1MUsd": 0.1,
+      "outputPer1MUsd": 0.5,
+      "cachedInputPer1MUsd": 0.01,
+      "whPer1kTokens": {
+        "low": 0.06,
+        "mid": 0.12,
+        "high": 0.25
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": true,
+      "dataControlScore": 70,
+      "lockInRisk": "Medium",
+      "notes": "Ultra-low-cost classification, tagging, and high-volume parsing."
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "provider": "OpenAI",
+      "name": "GPT-6.1 Terra",
+      "tier": "balanced",
+      "inputPer1MUsd": 1.0,
+      "outputPer1MUsd": 5.0,
+      "cachedInputPer1MUsd": 0.05,
+      "whPer1kTokens": {
+        "low": 0.16,
+        "mid": 0.32,
+        "high": 0.65
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": true,
+      "dataControlScore": 70,
+      "lockInRisk": "Medium",
+      "notes": "Fast mid-tier workhorse for drafting and summarization."
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Sol",
+      "tier": "balanced",
+      "inputPer1MUsd": 2.0,
+      "outputPer1MUsd": 10.0,
+      "cachedInputPer1MUsd": 0.1,
+      "whPer1kTokens": {
+        "low": 0.38,
+        "mid": 0.75,
+        "high": 1.5
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": true,
+      "dataControlScore": 70,
+      "lockInRisk": "Medium",
+      "notes": "Production general-purpose enterprise model (also via Azure AI Foundry) (>272K context billed at $4/$15 per 1M).",
+      "longContextThresholdTokens": 272000,
+      "longContextMultiplier": 2.0,
+      "longContextInputMultiplier": 2.0,
+      "longContextOutputMultiplier": 1.5
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "provider": "OpenAI",
+      "name": "GPT-6.2 Astra",
+      "tier": "reasoning",
+      "inputPer1MUsd": 8.0,
+      "outputPer1MUsd": 40.0,
+      "cachedInputPer1MUsd": 0.4,
+      "whPer1kTokens": {
+        "low": 1.4,
+        "mid": 3.0,
+        "high": 6.2
+      },
+      "euResidencyAvailable": true,
+      "zeroDataRetention": true,
+      "dataControlScore": 70,
+      "lockInRisk": "High",
+      "notes": "Flagship reasoning & deep agentic planning."
+    }
+  ],
+  "seatPlans": [
+    {
+      "id": "ms365-copilot-ent",
+      "provider": "Microsoft",
+      "name": "Microsoft 365 Copilot (Enterprise)",
+      "billingModel": "seat",
+      "pricePerSeatUsd": 30.0,
+      "usageIncluded": true,
+      "overageApiModelId": null,
+      "whPerUserMonthMid": 220,
+      "dataControlScore": 74,
+      "lockInRisk": "High",
+      "notes": "Annual add-on on top of M365 E3/E5. Deep Word/Excel/Outlook/Teams integration.",
+      "includedTokensPerActiveSeatM": 3.5,
+      "overageUsdPer1MTokens": 5.0
+    },
+    {
+      "id": "ms365-copilot-biz",
+      "provider": "Microsoft",
+      "name": "Microsoft 365 Copilot Business (<=300)",
+      "billingModel": "seat",
+      "pricePerSeatUsd": 21.0,
+      "usageIncluded": true,
+      "overageApiModelId": null,
+      "whPerUserMonthMid": 200,
+      "dataControlScore": 74,
+      "lockInRisk": "High",
+      "notes": "SME add-on for up to 300 users (annual commitment).",
+      "maxSeats": 300,
+      "includedTokensPerActiveSeatM": 2.5,
+      "overageUsdPer1MTokens": 5.0
+    },
+    {
+      "id": "ms-copilot-studio",
+      "provider": "Microsoft",
+      "name": "Microsoft Copilot Studio (Metered Credits)",
+      "billingModel": "credits",
+      "packPriceUsd": 200.0,
+      "creditsPerPack": 25000,
+      "creditsPerRunSimple": 4,
+      "creditsPerRunStandard": 12,
+      "creditsPerRunComplex": 32,
+      "whPerUserMonthMid": 180,
+      "dataControlScore": 74,
+      "lockInRisk": "High",
+      "notes": "$200/mo per 25,000 Copilot Credit pack (2 credits/gen answer, 5/agent action).",
+      "creditsPerRunAgentic": 75
+    },
+    {
+      "id": "google-workspace-gemini",
+      "provider": "Google",
+      "name": "Google Workspace Business Standard (Gemini Bundled)",
+      "billingModel": "seat",
+      "pricePerSeatUsd": 14.0,
+      "usageIncluded": true,
+      "overageApiModelId": null,
+      "whPerUserMonthMid": 160,
+      "dataControlScore": 72,
+      "lockInRisk": "High",
+      "notes": "Full Workspace + Gemini in Gmail, Docs, Sheets, Slides, Meet (annual).",
+      "includedTokensPerActiveSeatM": 2.5,
+      "overageUsdPer1MTokens": 4.0
+    },
+    {
+      "id": "gemini-enterprise-std",
+      "provider": "Google",
+      "name": "Gemini Enterprise Standard (Agents + Search)",
+      "billingModel": "seat",
+      "pricePerSeatUsd": 30.0,
+      "usageIncluded": true,
+      "overageApiModelId": null,
+      "whPerUserMonthMid": 240,
+      "dataControlScore": 75,
+      "lockInRisk": "High",
+      "notes": "Cross-app enterprise agent platform ($21 Business <=300 seats, $30 Standard).",
+      "includedTokensPerActiveSeatM": 4.0,
+      "overageUsdPer1MTokens": 5.0
+    },
+    {
+      "id": "chatgpt-business",
+      "provider": "OpenAI",
+      "name": "ChatGPT Business (Standard Seat)",
+      "billingModel": "seat",
+      "pricePerSeatUsd": 20.0,
+      "usageIncluded": true,
+      "overageApiModelId": null,
+      "whPerUserMonthMid": 210,
+      "dataControlScore": 68,
+      "lockInRisk": "Medium",
+      "notes": "$20/seat/mo annual ($25 monthly). No training on company data by default.",
+      "includedTokensPerActiveSeatM": 2.5,
+      "overageUsdPer1MTokens": 5.0
+    },
+    {
+      "id": "claude-team-std",
+      "provider": "Anthropic",
+      "name": "Claude Team (Standard Seat, <=150)",
+      "billingModel": "seat",
+      "pricePerSeatUsd": 20.0,
+      "usageIncluded": true,
+      "overageApiModelId": null,
+      "whPerUserMonthMid": 210,
+      "dataControlScore": 74,
+      "lockInRisk": "Medium",
+      "notes": "$20/seat/mo annual ($25 monthly), up to 150 seats.",
+      "maxSeats": 150,
+      "includedTokensPerActiveSeatM": 2.0,
+      "overageUsdPer1MTokens": 6.0
+    },
+    {
+      "id": "claude-enterprise-hybrid",
+      "provider": "Anthropic",
+      "name": "Claude Enterprise (Seat + API Usage)",
+      "billingModel": "hybrid",
+      "pricePerSeatUsd": 20.0,
+      "usageIncluded": false,
+      "overageApiModelId": "claude-sonnet-5.5",
+      "whPerUserMonthMid": 250,
+      "dataControlScore": 80,
+      "lockInRisk": "Medium",
+      "notes": "$20/seat annual access fee (min 20 seats) + actual token consumption at API rates.",
+      "minSeats": 20
+    }
+  ],
+  "onPremiseTiers": [
+    {
+      "id": "small-team-box",
+      "name": "Small-Team AI Appliance (DGX Spark / Mac Studio 128GB)",
+      "capexEur": 7500,
+      "depreciationYears": 4,
+      "annualMaintenancePct": 3,
+      "idlePowerKw": 0.04,
+      "peakPowerKw": 0.18,
+      "pue": 1.1,
+      "colocationMonthlyEur": 0,
+      "mlopsFteRequired": 0.025,
+      "mlopsFteAnnualCostEur": 80000,
+      "maxMonthlyTokensMillions": 350,
+      "recommendedModel": "Open-Weights 27B–70B Quantized (Qwen / Llama / Mistral, 128 GB unified)",
+      "dataControlScore": 96,
+      "notes": "Quiet desk-side 128 GB unified-memory box (e.g., NVIDIA DGX Spark $6,950 or Mac Studio M5 Max 128GB $5,399, ~€7,500 EU B2B). €0 colocation, ~0.5 day/mo IT upkeep, 40–180W power. Ideal for 10–20 staff (1–4 concurrent users)."
+    },
+    {
+      "id": "sme-node",
+      "name": "SME AI Server (2× NVIDIA RTX PRO 6000 96GB)",
+      "capexEur": 44000,
+      "depreciationYears": 4,
+      "annualMaintenancePct": 5,
+      "idlePowerKw": 0.3,
+      "peakPowerKw": 1.35,
+      "pue": 1.25,
+      "colocationMonthlyEur": 100,
+      "mlopsFteRequired": 0.08,
+      "mlopsFteAnnualCostEur": 85000,
+      "maxMonthlyTokensMillions": 4000,
+      "recommendedModel": "Open-Weights 70B FP8 + 8B–30B Router (vLLM, 192 GB GDDR7 ECC)",
+      "dataControlScore": 96,
+      "notes": "2× Blackwell 96GB cards (~€16,798 excl. VAT each at Bechtle BE + server chassis/256GB ECC RAM = €44,000 excl. VAT). Office server room (€100/mo cooling/UPS, 5% warranty, ~1.6 days/mo IT). Serves 50–250 staff cleanly with ~100 GB KV cache headroom."
+    },
+    {
+      "id": "dept-rack",
+      "name": "Mid-Market GPU Server (4× NVIDIA L40S 48GB)",
+      "capexEur": 105000,
+      "depreciationYears": 4,
+      "annualMaintenancePct": 10,
+      "idlePowerKw": 0.65,
+      "peakPowerKw": 2.2,
+      "pue": 1.45,
+      "colocationMonthlyEur": 500,
+      "mlopsFteRequired": 0.25,
+      "mlopsFteAnnualCostEur": 95000,
+      "maxMonthlyTokensMillions": 7500,
+      "recommendedModel": "Multi-model serving (vLLM: 8B router + 70B workhorse, redundant)",
+      "dataControlScore": 96,
+      "notes": "4× L40S GPUs (192 GB VRAM) in managed rack colocation. Handles ~7,500M tokens/mo (~2,850 tok/s sustained) with redundant model routing for mid-market enterprises."
+    },
+    {
+      "id": "enterprise-cluster",
+      "name": "Enterprise AI Cluster (8× NVIDIA H200 SXM)",
+      "capexEur": 365000,
+      "depreciationYears": 4,
+      "annualMaintenancePct": 12,
+      "idlePowerKw": 2.2,
+      "peakPowerKw": 10.2,
+      "pue": 1.45,
+      "colocationMonthlyEur": 1500,
+      "mlopsFteRequired": 0.6,
+      "mlopsFteAnnualCostEur": 105000,
+      "maxMonthlyTokensMillions": 35000,
+      "recommendedModel": "Enterprise frontier open-weights (70B–405B / MoE) at high concurrency",
+      "dataControlScore": 98,
+      "notes": "8× H200 SXM GPUs (1,128 GB HBM3e, 38.4 TB/s) in full data-center colocation. Handles ~35,000M tokens/mo (~13,300 tok/s sustained) for large multi-department enterprises."
+    }
+  ],
+  "cloudInfra": {
+    "ragDbBaseEur": {
+      "simple": 0,
+      "standard": 180,
+      "complex": 420,
+      "agentic": 750
+    },
+    "embeddingEurPer1MInTokens": 0.1,
+    "ocrEurPer1kRuns": {
+      "simple": 0,
+      "standard": 10,
+      "complex": 45,
+      "agentic": 85
+    },
+    "hostingNetworkBaseEur": {
+      "simple": 75,
+      "standard": 150,
+      "complex": 280,
+      "agentic": 450
+    },
+    "guardrailsObsBaseEur": {
+      "low": 30,
+      "medium": 80,
+      "high": 190,
+      "critical": 360
+    },
+    "guardrailsEurPer1MTokens": 0.12
+  },
+  "branding": {
+    "companyName": "The Intelligent Enterprise Group",
+    "productName": "AI True-Cost Simulator",
+    "copyrightYears": "2026–2027",
+    "websiteUrl": ""
+  }
+}

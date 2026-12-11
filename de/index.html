@@ -193,17 +193,64 @@
             <!--<span class="blueprint-badge">Interaktive Demo</span>-->
             
             <h2 class="cta-headline">Erleben Sie die Kraft der KI&#x2011;Orchestrierung</h2>
-            <p class="cta-sub">Verlassen Sie sich nicht nur auf unser Wort. Entdecken Sie unsere drei interaktiven Live-Umgebungen: Beobachten Sie unser Multi-Agenten-KI-Team bei der L&#xF6;sung komplexer Aufgaben, testen Sie Ihre Unternehmensontologie im Kinetic Governance Lab oder pr&#xFC;fen Sie Ihre KI-Schutzma&#xDF;nahmen im KI-Risiko-Flugsimulator.</p>
+            <p class="cta-sub">&#xDC;berzeugen Sie sich selbst. Entdecken Sie unsere vier interaktiven Live-Umgebungen &#x2014; 100 % lokal im Browser f&#xFC;r Management, IT-Architekten und Risikoverantwortliche:</p>
             
-            <div class="cta-buttons" style="flex-wrap: wrap; gap: 1rem;">
-                <a href="demo.html" class="btn" style="min-width: 260px;">
-                    <i class="fas fa-users-gear" style="margin-right: 6px;"></i> Live&#x2011;Demo starten
+            <div class="live-demo-grid">
+                <a href="demo.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-users-gear"></i></span>
+                            <h3 class="ltc-title">KI-Team Live-Demos</h3>
+                        </div>
+                    </div>
+                    <div class="ltc-desc">Erleben Sie, wie unser souver&#xE4;nes On-Premise-KI-Spezialistenteam reale F&#xE4;lle in Luftfahrt, Gesundheitswesen, Finanzen und Fertigung l&#xF6;st &#x2014; von pr&#xE4;diktiver Triage bis zur ISO-konformen Ursachenanalyse.</div>
+                    <span class="ltc-cta">
+                        <span>Live&#x2011;Demo starten</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
                 </a>
-                <a href="stress-test-lab.html" class="btn btn-pulse" style="min-width: 260px; background: var(--badge-bg); color: var(--badge-text);">
-                    <i class="fas fa-atom" style="margin-right: 6px;"></i> Kinetic Stresstest-Labor starten
+
+                <a href="stress-test-lab.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-atom"></i></span>
+                            <h3 class="ltc-title">Kinetic Stress-Test Lab</h3>
+                        </div>
+                    </div>
+                    <div class="ltc-desc">Pr&#xFC;fen Sie Vertr&#xE4;ge, Megawatt-Netzlimits und Rabatte live in einem deterministischen Ontologie-Graphen mit automatisch optimierten Grenzen, menschlicher Freigabe und versiegeltem SHA-256-Audit-Log.</div>
+                    <span class="ltc-cta">
+                        <span>Kinetic Stresstest-Labor starten</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
                 </a>
-                <a href="ai-risk-simulator.html" class="btn-secondary" style="min-width: 260px; padding: 0.75rem 1.5rem;">
-                    <i class="fas fa-shield-halved" style="margin-right: 6px;"></i> KI-Risiko-Flugsimulator starten
+
+                <a href="ai-risk-simulator.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-shield-halved"></i></span>
+                            <h3 class="ltc-title">KI-Risiko-Flugsimulator</h3>
+                        </div>
+                    </div>
+                    <div class="ltc-desc">Pr&#xFC;fen Sie KI-Schutzma&#xDF;nahmen &#xFC;ber 17 Dom&#xE4;nen und 9 Hebel, decken Sie blinde Flecken per Vorfall-Simulation auf und validieren Sie PRIMER-Spezifikationen auf Basis des MIT AI Risk Mitigation Repository.</div>
+                    <span class="ltc-cta">
+                        <span>KI-Risiko-Flugsimulator starten</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
+                </a>
+
+                <a href="ai-cost-simulator.html" class="live-tool-card">
+                    <div class="ltc-head">
+                        <div class="ltc-title-wrap">
+                            <span class="ltc-icon"><i class="fas fa-calculator"></i></span>
+                            <h3 class="ltc-title">AI True-Cost Simulator</h3>
+                        </div>
+                        <span class="ltc-badge">Neu</span>
+                    </div>
+                    <div class="ltc-desc">Berechnen Sie die reale Unternehmens-TCO &#x2014; inkl. Pr&#xFC;fzeit, IT-Betrieb, Cloud-Plattform-Stack und Shelfware &#x2014; und vergleichen Sie Cloud-KI mit souver&#xE4;nen On-Premise-GPUs &#xFC;ber 3 Jahre bei Cashflow, Energie und Kontrolle.</div>
+                    <span class="ltc-cta">
+                        <span>AI True-Cost Simulator starten</span>
+                        <i class="fas fa-arrow-right ltc-arrow"></i>
+                    </span>
                 </a>
             </div>
 
@@ -536,6 +583,11 @@
                         <h4>Ressourcen &amp; Support</h4>
                         <ul>
                                 <li>
+                                    <a href="ai-cost-simulator.html">
+                                        AI True-Cost Simulator
+                                    </a>
+                                </li>
+                                <li>
                                     <a href="ai-risk-simulator.html">
                                         KI-Risiko-Flugsimulator
                                     </a>
@@ -634,8 +686,8 @@
         gsap.from(".testimonials blockquote", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1 });
         /*gsap.from(".cta-block .blueprint-badge", { duration: 1, opacity: 0, y: -20, ease: "power2.out", delay: 1.1 });*/
         gsap.from(".cta-block h2", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.3 });
-        gsap.from(".cta-block p", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.5 });
-        gsap.from(".cta-block .btn, .cta-block .btn-secondary", { duration: 1, opacity: 0, scale: 0.9, ease: "back.out(1.7)", delay: 1.7 });
+        gsap.from(".cta-block > p", { duration: 1, opacity: 0, y: 20, ease: "power2.out", delay: 1.5 });
+        gsap.from(".cta-block .live-tool-card", { duration: 0.85, opacity: 0, y: 22, ease: "power2.out", stagger: 0.12, delay: 1.6 });
     };
 </script>
 

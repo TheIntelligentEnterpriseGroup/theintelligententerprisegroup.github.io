@@ -1,0 +1,334 @@
+{
+  "metaVersion": "Version:",
+  "metaBaseline": "Preisbasis:",
+  "metaArch": "Architektur:",
+  "metaArchVal": "100 % Lokal HTML / JS / JSON",
+  "metaAudience": "Zielgruppe:",
+  "metaAudienceVal": "Management, IT & Prozessverantwortliche",
+  "toc": [
+    "Zielsetzung & Die Vier-Säulen-Philosophie",
+    "Schnellstart-Anleitung (Tabs 1 bis 6)",
+    "Globale Umgebung & Kopfleisten-Einstellungen",
+    "Abteilungs- & Prozessparameter Erklärt",
+    "Die 5 KI-Betriebs- & Abrechnungsmodelle",
+    "Ergebnisse, Diagramme & Signale Richtig Lesen",
+    "Finanzen Einfach Erklärt: 3-Jahres-Cashflow & J-Kurve",
+    "Zwei Szenarien Vergleichen (Tab 3: Vergleich A vs. B)",
+    "Szenarien Speichern, Laden & Preise Aktualisieren",
+    "Referenzformeln & Technische Anpassung",
+    "Verifizierte Datenquellen & Akademische Referenzen"
+  ],
+  "s1_h": "1. Zielsetzung & Die Vier-Säulen-Philosophie",
+  "s1_p": "Die meisten Online-KI-Rechner multiplizieren nur Token-Mengen mit API-Listenpreisen — und liefern winzige Cent-Beträge, die die wahren Kosten von KI im Unternehmen verschleiern. Der <strong>AI True-Cost Simulator</strong> modelliert vollständige Geschäftsprozesse über mehrere Abteilungen hinweg und vergleicht sie mit Ihrer <strong>Rein Menschlichen Basis</strong> entlang von vier Säulen:",
+  "s1_cards": [
+    [
+      "1. Finanzielle Gesamtbetriebskosten (TCO)",
+      "Summiert KI-Anbieter- oder Serverkosten, <strong>menschliche Prüfzeit (HITL)</strong> und <strong>monatlichen IT-Betrieb/Governance</strong>. Macht ungenutzte Lizenzen („Shelfware“) sichtbar und trennt reale Rechnungen von theoretischer Zeitersparnis."
+    ],
+    [
+      "2. Energie- & CO₂-Fußabdruck",
+      "Schätzt monatlichen Stromverbrauch (kWh) und Emissionen (kg CO₂e) anhand lokaler Netzintensität und wissenschaftlicher Studien — stets als ehrliche <strong>Niedrig–Mittel–Hoch-Spanne</strong> statt Scheingenauigkeit."
+    ],
+    [
+      "3. Datenkontrolle & Souveränität",
+      "Bewertet die organisatorische Kontrolle von 0 bis 100 je nach Datenfluss (Cloud-API, SaaS oder eigener On-Premise-Server), Datensensitivität und EU-AI-Act-Hochrisiko-Einstufung."
+    ],
+    [
+      "4. Menschliche Wirkung & Arbeitslast",
+      "Misst netto freigesetzte Arbeitszeit (in Vollzeitäquivalenten / FTE), KI-Prüfstunden und warnt vor <strong>Durchwink-Ermüdung</strong> (zu viele Prüfungen pro Person) oder <strong>Aufsichtslücken</strong>."
+    ]
+  ],
+  "s2_h": "2. Schnellstart-Anleitung (Tabs 1 bis 6)",
+  "s2_steps": [
+    "<strong>Unternehmenskontext setzen (Kopfleiste):</strong> Wählen Sie Sprache (<code>EN / NL / FR / DE / ES / PT-BR / ZH-CN / JA / AR</code>), Währung (<code>EUR €</code> oder <code>USD $</code>), Strom-/CO₂-Netzregion (Standard: Belgien) und die lokale On-Premise-GPU-Serverklasse.",
+    "<strong>Tab 1 — Unternehmensportfolio:</strong> Nutzen Sie die <strong>Schnellen Firmenprofile</strong> (<em>Großunternehmen</em> [Standard], <em>Mittelstand</em>, <em>Kleinunternehmen / KMU</em>, <em>Kleines Team (10–20)</em> oder <em>Leeren (0)</em>), oder aktivieren Sie einzelne Abteilungen und klicken Sie auf <strong>+ Prozess hinzufügen</strong>. Passen Sie vertraute Betriebszahlen an (Tickets, Verträge, Mitarbeitende, Prüfzeit, Stundensatz).",
+    "<strong>Tab 2 — 3-Jahres-Cashflow:</strong> Ergänzen Sie Einrichtungs- und Schulungskosten, Einführungsdauer in Monaten und den Prozentsatz, zu dem gewonnene Zeit tatsächlich finanziell wirksam wird.",
+    "<strong>Tab 3 — Vergleich A vs. B:</strong> Klicken Sie auf <strong>Aktuell vs. 100 % Lokal vergleichen</strong> für einen sofortigen Cloud-vs.-On-Premise-Vergleich, fixieren Sie Ihr Portfolio als A zum Live-Testen von B, oder laden Sie zwei <code>.json</code>-Szenarien.",
+    "<strong>Tab 4 — Methodik & Quellen:</strong> Prüfen Sie alle Formeln, Wechselkurse, Energieannahmen und anklickbaren Anbieterquellen.",
+    "<strong>Tabs 5 & 6 — Druckbarer Bericht & Handbuch:</strong> Passen Sie Titel und Hinweise an und drucken Sie Bericht oder Handbuch als sauberes A4-PDF in Ihrer gewählten Sprache."
+  ],
+  "s3_h": "3. Globale Umgebung & Kopfleisten-Einstellungen",
+  "s3_cols": [
+    "Einstellung",
+    "Bedeutung",
+    "Empfehlung"
+  ],
+  "s3_rows": [
+    [
+      "Sprachauswahl (EN / NL / FR / DE / ES / PT-BR / ZH-CN / JA / AR)",
+      "Erkennt beim ersten Besuch automatisch Ihre Browsersprache (oder via <code>?lang=en|nl|fr|de|es|pt-br|zh-cn|ja|ar</code>) und übersetzt UI, Diagramme, Berichte, Handbuch und Zahlenformate live aus <code>wwwroot/i18n/</code>.",
+      "Jederzeit oben rechts umschaltbar; Ihre Wahl wird lokal gespeichert."
+    ],
+    [
+      "EUR € / USD $ Umschalter",
+      "Rechnet alle Beträge dynamisch mit dem Kurs aus <code>pricing.json</code> um (aktuell 1 USD = €{fx}).",
+      "EUR für europäische Gremien; USD zum direkten Vergleich mit US-Anbieterrechnungen."
+    ],
+    [
+      "Strom- & CO₂-Netzregion",
+      "Legt sowohl den Gewerbestrompreis (€/kWh für lokale Server) als auch die CO₂-Intensität (gCO₂e/kWh) fest.",
+      "Wählen Sie den Standort Ihrer Server oder Cloud-Region (Belgien 145, Frankreich 55, EU-27 210, Deutschland 320, US 380 oder 100 % Erneuerbarer PPA)."
+    ],
+    [
+      "On-Premise-Hardwareklasse",
+      "Wählt die lokale GPU-Serverklasse für alle <em>On-Premise</em>-Abteilungen: Kleinteam-KI-Appliance (DGX Spark / Mac Studio 128GB, 7,5k €), KMU-KI-Server (2× RTX PRO 6000 96GB, 44k €), Mittelstands-Server (4× L40S, 105k €) oder Enterprise Cluster (8× H200, 365k €).",
+      "Passend zur Unternehmensgröße wählen. Zusätzliche Knoten werden automatisch erst bei Überschreitung einer Serverkapazität ergänzt."
+    ],
+    [
+      "Cloud-Plattform-Stack einbeziehen",
+      "Ergänzt verwaltete Cloud-Infrastruktur rund um Cloud-API-, Credit- und Hybrid-Workflows: RAG-Vektordatenbank &amp; Embeddings, Dokumenten-OCR, App-Hosting &amp; Private Link sowie Cloud-Guardrails/Observability. Strikt <strong>0 € bei On-Premise</strong> (lokale DBs/OCR).",
+      "Für realistische Cloud-vs.-Lokal-TCO EIN lassen (Standard); kurzzeitig deaktivieren, um reine LLM-Rechnungen zu isolieren."
+    ],
+    [
+      "Tokens & Kostenberechnung anzeigen",
+      "Blendet in jeder geöffneten Abteilungskarte die technische Aufschlüsselung ein (Läufe/Mon., LLM-Aufrufe, Mio. Tokens, KI-Kosten, HITL, Nettoersparnis).",
+      "Für Management-Demos AUS lassen; für IT-/Finanz-Audits EIN schalten."
+    ],
+    [
+      "Hellmodus / Dunkelmodus",
+      "Wechselt zwischen hellem und dunklem Bildschirmmodus. Der PDF-Druck erzwingt automatisch tintensparende weiße Seiten.",
+      "Nach Bildschirm- oder Beamer-Umgebung wählen."
+    ]
+  ],
+  "s4_h": "4. Abteilungs- & Prozessparameter Erklärt",
+  "s4_p": "Jede Abteilungskarte fragt normale betriebliche Kennzahlen ab, die Fachbereiche bereits kennen. Der Simulator übersetzt diese im Hintergrund in LLM-Aufrufe, Token-Volumen, Credit-Pakete oder GPU-Auslastung.",
+  "s4_cols": [
+    "Abteilungsparameter",
+    "Wirkung",
+    "Praxis-Richtwert"
+  ],
+  "s4_rows": [
+    [
+      "Abteilungs-Häkchen",
+      "Aktiviert oder deaktiviert die Abteilung in allen Summen, Diagrammen, Cashflows und Vergleichen.",
+      "Nur Abteilungen im geplanten Rollout-Umfang aktivieren."
+    ],
+    [
+      "Monatsvolumen",
+      "Anzahl monatlicher Fälle (Tickets, Verträge, Rechnungen, RFPs, Bewerbungen) oder lizenzierter Mitarbeitender.",
+      "Realistische Monatsdurchschnitte aus CRM, ERP oder Personalbestand nutzen."
+    ],
+    [
+      "Aufgabenkomplexität",
+      "Bestimmt den KI-Aufwand: vom einfachen Einzel-Prompt bis zum autonomen Multi-Agenten-Schwarm mit Prüfschleifen und Thinking-Tokens.",
+      "<em>Einfach</em> = Triage/Kurzantworten; <em>Standard</em> = RAG & Tools; <em>Komplex</em> = lange Verträge/RFPs; <em>Multi-Agenten-Schwarm</em> = Tiefenanalyse."
+    ],
+    [
+      "Lizenzen & Aktive Nutzung (%)",
+      "Bei Pro-Platz- und Hybrid-Tarifen: bezahlte Lizenzen im Verhältnis zur tatsächlichen wöchentlichen Nutzung.",
+      "Unternehmensweite Rollouts starten oft bei 35 %–55 %. Ungenutzte Plätze werden automatisch als „Shelfware“ ausgewiesen."
+    ],
+    [
+      "Menschlich Geprüfte Ergebnisse (%)",
+      "Anteil der KI-Entwürfe, die vor Versand manuell geprüft oder freigegeben werden.",
+      "100 % für Recht, HR und RFPs; 20 %–40 % für Support-Triage oder Rechnungsausnahmen."
+    ],
+    [
+      "Prüfzeit & Manuelle Basiszeit",
+      "Minuten zur Prüfung eines KI-Entwurfs im Vergleich zur heutigen Arbeitszeit <em>ohne KI</em>.",
+      "Realistisch schätzen — die Prüfung einer komplexen KI-Vertragsanalyse dauert weiterhin 20–30 Minuten."
+    ],
+    [
+      "Vollkosten je Stunde (€/Std.)",
+      "Volle Arbeitgeberkosten pro Stunde (Gehalt + Sozialabgaben + Gemeinkosten).",
+      "Richtwerte: Support 38–48 €/Std., Finanzen/HR 55–65 €/Std., IT 80–95 €/Std., Recht 100–140 €/Std."
+    ],
+    [
+      "Datensensitivität",
+      "Stuft Vertraulichkeit von <em>Niedrig</em> bis <em>Kritisch (EU AI Act Hochrisiko)</em> ein und passt Datenkontrolle & Compliance-Hinweise an.",
+      "<em>Kritisch</em> für HR-Auswahl, Kreditentscheidungen oder regulierte Gesundheitsdaten."
+    ],
+    [
+      "Monatliche Integration & IT-Betrieb (€)",
+      "Laufende monatliche Kosten für Schnittstellen, Prompt-/Agentenpflege, Qualitätsmonitoring und Sicherheitsprüfungen.",
+      "Im Produktivbetrieb nie auf 0 € setzen. Typisch: 400–1.500 €/Mon. je automatisiertem Prozess."
+    ]
+  ],
+  "s4_sub_h": "Wie Komplexität in Agenten-Schleifen & Tokens Umgesetzt Wird",
+  "s4_sub_p": "Komplexe Agentensysteme starten mehrere Sub-Agenten, wiederholen fehlgeschlagene Tool-Aufrufe, schleppen wachsenden Kontext mit und erzeugen verdeckte Thinking-Tokens. Diese kalibrierten Profile (bearbeitbar in <code>processes.json</code>) bilden das automatisch ab:",
+  "s4_ccols": [
+    "Komplexitätsprofil",
+    "Schritte (Agenten)",
+    "Wiederholung",
+    "LLM-Aufrufe / Lauf",
+    "Kontext / Thinking",
+    "Gesch. Tokens / Lauf",
+    "Credits"
+  ],
+  "s5_h": "5. Die 5 KI-Betriebs- & Abrechnungsmodelle",
+  "s5_p": "Unternehmen beschaffen KI auf fünf verschiedene Arten, die sich pro Abteilung frei kombinieren lassen:",
+  "s5_steps": [
+    "<strong>Cloud Pay-Per-Use API (Tokens):</strong> Abrechnung nach verarbeiteten Tokens bei Google, Anthropic oder OpenAI — inkl. Prompt-Cache-Leseanteil ({cache} %), <strong>Cache-Schreibzuschlag (10 % @ 1,25×)</strong>, <strong>Langkontext-Preisschwellen</strong> (z. B. 5× ab 100K bei Haiku 5.5), +{eu} % EU-Zuschlag sowie dem verwalteten <strong>Cloud-Plattform-Stack</strong> (RAG-Vektordatenbank, OCR, Hosting, Guardrails).",
+    "<strong>Unternehmenslizenzen pro Nutzer (Per-Seat SaaS):</strong> Fester Monatspreis je Person (Microsoft 365 Copilot, Google Workspace Gemini, ChatGPT Business, Claude Team) mit <strong>enthaltenen Token-Kontingenten pro aktivem Nutzer (2,0M–4,0M/Mon.)</strong> und automatischer <strong>Überverbrauchs-Abrechnung</strong> — während ungenutzte Plätze weiterhin als „Shelfware“ ausgewiesen werden.",
+    "<strong>Gemessene Agent-Credits (Microsoft Copilot Studio):</strong> Monatliche Credit-Pakete (200 $ für 25.000 Credits), Verbrauch von 4, 12, 32 oder 75 Credits pro Lauf.",
+    "<strong>Hybrid Lizenz + API-Verbrauch (z. B. Claude Enterprise):</strong> Feste monatliche Lizenzgebühr pro Nutzer <em>zuzüglich</em> nutzungsabhängiger Token-Abrechnung.",
+    "<strong>On-Premise Selbstgehosteter KI-Cluster (Eigener Server):</strong> Betreibt Open-Weights-Modelle (Llama, Qwen, Mistral via vLLM) auf eigener GPU-Hardware. <strong>Keine externen Token- oder Sitzplatzgebühren</strong> und maximale Datensouveränität (96–98/100) gegen eine feste Monatsbasis: 4-Jahres-Abschreibung, 3 %–12 % gestaffelte Hardware-Garantie ({maint} % aktiv), Colocation, lokaler Strom (PUE {pue}) und anteilige MLOps-Zeit. Mehrere lokale Abteilungen teilen sich denselben Server automatisch!"
+  ],
+  "s6_h": "6. Ergebnisse, Diagramme & Entscheidungssignale Richtig Lesen",
+  "s6_1_h": "6.1 Die Vier Dashboard-KPI-Karten (Tab 1)",
+  "s6_1_items": [
+    "<strong>1. Finanzielle TCO:</strong> Monatssumme aus <em>KI-Kosten + Menschlicher Prüfung + IT-Betrieb</em>. Grün = Gesamtkosten sinken ggü. manueller Arbeit; Rot = Mehrkosten.",
+    "<strong>2. Energie & CO₂:</strong> Mittlerer Monatsverbrauch (kWh) und kg CO₂e samt Niedrig–Hoch-Forschungsspanne und Haushaltsäquivalent (~290 kWh/Haushalt/Mon.).",
+    "<strong>3. Datenkontrolle (0–100):</strong> <strong>85–100</strong> = Hohe Souveränität (Lokal); <strong>70–84</strong> = Verwaltete Enterprise Cloud; <strong>&lt;70</strong> = Governance-Prüfung nötig.",
+    "<strong>4. Menschliche Wirkung (FTE):</strong> Rechnet netto eingesparte Stunden in Vollzeitäquivalente um ({fteHrs} Arbeitsstunden/FTE/Jahr)."
+  ],
+  "s6_2_h": "6.2 Diagramme & Signale in Tab 1 Verstehen",
+  "s6_2_items": [
+    "<strong>Wahre Monatskosten vs. Manuelle Basis:</strong> Zeigt den „Eisberg versteckter Kosten“ — menschliche Prüfung (Türkis) und IT-Betrieb (Amber) übersteigen oft die reinen KI-Gebühren (Blau).",
+    "<strong>Wirkung nach Abteilung:</strong> Jeder gestapelte Balken wird mit der <strong>gestrichelten vertikalen Linie</strong> (heutige manuelle Kosten) verglichen. Links der Linie = Ersparnis (grün <strong>Spart €...</strong>); rechts davon = Mehrkosten (rot <strong>+€... mehr</strong>).",
+    "<strong>Entscheidungssignale:</strong> Warnt automatisch vor <em>Versteckten Kosten</em> (≥65 % Nicht-KI), <em>Shelfware</em>, <em>On-Premise-Dimensionierung</em>, <em>Unwirtschaftlichen Abteilungen</em> und <em>Prüf-Ermüdung / Aufsichtslücken</em>."
+  ],
+  "s7_h": "7. Finanzen Einfach Erklärt: 3-Jahres-Cashflow & J-Kurve (Tab 2)",
+  "s7_p": "Für Tab 2 brauchen Sie keinen Finanzhintergrund. Er beantwortet die zentrale Frage jeder Geschäftsleitung: <strong>„Wie viel echtes Geld zahlen wir über 3 Jahre aus, und wann amortisiert sich die Investition?“</strong>",
+  "s7_cards": [
+    [
+      "Barausgaben vs. „Papier“-Zeitersparnis",
+      "<strong>Barausgaben (Out-of-Pocket)</strong> sind echte Rechnungen, die Ihr Firmenkonto verlassen: Beratung, Schulung, GPU-Server, Cloud-APIs, Copilot-Lizenzen und IT-Betrieb.<br><br><strong>Gesparte Zeit</strong> sind freiwerdende Mitarbeiterstunden. Spart jemand 20 Minuten am Tag, sinkt das Gehalt nicht automatisch! Erst vermiedene Neueinstellungen, weniger Überstunden/Dienstleister oder zusätzlicher Umsatz machen daraus echtes Geld."
+    ],
+    [
+      "Der Regler „Finanzielle Realisierung (%)“",
+      "Da 100 % gewonnener Minuten fast nie sofort bar wirksam werden, bietet Tab 2 den <strong>Realisierungsregler (Standard: 30 %)</strong>.<br><br><strong>0 %</strong> = Reine Barausgaben-Sicht.<br><strong>25 %–40 %</strong> = Realistischer CFO-Standard.<br><strong>100 %</strong> = Voller theoretischer Wert (z. B. Ersatz externer Agenturen)."
+    ],
+    [
+      "Was ist die „J-Kurve“ & Amortisationsdauer?",
+      "Fast jedes KI-Projekt startet im Minus: Einmalkosten in Monat 0 und danach eine <strong>Einführungsphase</strong> (z. B. Monate 1–6), in der fixe Lizenzen schon zu 100 % laufen. Die kumulierte Linie fällt zuerst ab und steigt dann wie ein <strong>J</strong>. Die <strong>Amortisationsdauer</strong> ist der genaue Monat beim Durchbrechen der 0-€-Linie."
+    ],
+    [
+      "CapEx vs. OpEx (Kaufen vs. Mieten)",
+      "<strong>OpEx</strong> ist wie Mieten: geringer Startbetrag, laufende Monatsrechnungen (Cloud-APIs, Copilot).<br><br><strong>CapEx</strong> ist wie ein eigener Serverkauf: höhere Einmalzahlung an Tag 1 (z. B. 7.500 € oder 44.000 €), danach deutlich geringere Monatskosten. Aktivieren Sie die Monat-0-CapEx-Option in Tab 2 (monatliche Abschreibung wird automatisch entfernt, um Doppelzählung auszuschließen)."
+    ]
+  ],
+  "s8_h": "8. Zwei Szenarien Direkt Vergleichen (Tab 3: Vergleich A vs. B)",
+  "s8_p": "Tab 3 vergleicht zwei komplette Unternehmenspläne transparent nebeneinander — z. B. <em>Szenario A: Aktueller Cloud-Mix</em> vs. <em>Szenario B: 100 % Lokaler Server</em>. Jede Annahme bleibt nachvollziehbar:",
+  "s8_items": [
+    "<strong>1-Klick Aktuell vs. 100 % Lokal:</strong> Klicken Sie auf <strong>Aktuell vs. 100 % Lokal vergleichen</strong>, um Ihr Setup als A zu fixieren und denselben Umfang auf Ihrem lokalen GPU-Server (inkl. Monat-0-CapEx) als B zu prüfen.",
+    "<strong>Live-„Was-wäre-wenn“-Modus:</strong> Klicken Sie auf <strong>Aktuell als A fixieren (B Live)</strong> und ändern Sie Parameter in Tab 1 & 2, um das Delta sofort zu sehen.",
+    "<strong>Zwei-Dateien-Modus:</strong> Laden Sie zwei exportierte <code>.json</code>-Dateien in A und B und klicken Sie auf <strong>Vergleich drucken / PDF</strong>."
+  ],
+  "s8_sub_h": "Die Zwei Ansichten im Vergleichsdiagramm",
+  "s8_cards": [
+    [
+      "Ansicht 1: Barausgaben (Standard & Empfohlen)",
+      "Zeigt <strong>ausschließlich echte Rechnungen</strong> über 36 Monate (Setup + Schulung + Hardware + monatliche KI & IT Ops) ohne weiche Zeitersparnis. <strong>Niedrigere Linie = günstiger.</strong> Markiert exakt den <strong>Schnittpunkt-Monat</strong>, ab dem niedrigere Monatskosten höhere Startkosten übertreffen."
+    ],
+    [
+      "Ansicht 2: Nettowert (inkl. Realisierter Arbeit)",
+      "Zeigt den kumulierten Nettowert über 36 Monate inkl. realisierter Zeitersparnis (Tab-2-Regler). <strong>Höhere Linie = höhere Wertschöpfung.</strong> Ideal beim Vergleich unterschiedlicher Automatisierungsumfänge."
+    ]
+  ],
+  "s9_h": "9. Szenarien Speichern, Laden & Preise Aktualisieren",
+  "s9_cards": [
+    [
+      "Szenario Exportieren & Laden",
+      "Klicken Sie oben auf <strong>Szenario exportieren</strong> für eine vollständige <code>.json</code>-Datei (Titel, Hinweise, Währung, Netzregion, Server, Abteilungen, Cashflow und eigene Preise). Über <strong>Szenario laden</strong> stellen Sie alles mit einem Klick wieder her."
+    ],
+    [
+      "Live-Anbieterpreise & Selbsttests",
+      "Unter <strong>Preise & JSON-Einstellungen</strong> ändern Sie Wechselkurse, Stromtarife, Token-Preise, Lizenzen oder Server-CapEx live. Legen Sie die heruntergeladene <code>pricing.json</code> in <code>wwwroot/data/</code> ab, um Änderungen dauerhaft zu speichern. Über <strong>Selbsttests starten</strong> (oder <code>?test=1</code>) prüfen Sie alle 59 Tests."
+    ]
+  ],
+  "s10_h": "10. Referenzformeln & Technische Anpassung",
+  "s10_note": "<strong>Branding & Sprachen Anpassen:</strong> Farben in <code>wwwroot/css/styles.css</code>, Benchmarks in <code>wwwroot/data/pricing.json</code> oder Übersetzungen in <code>wwwroot/i18n/{lang}.json</code> und <code>manual-{lang}.json</code> bearbeiten.",
+  "s11_h": "11. Verifizierte Datenquellen & Akademische Referenzen (Jan 2027)",
+  "s11_p": "Alle Standardpreise, Hardware-Schätzungen, Emissionsfaktoren und Energiespannen basieren auf öffentlichen Preislisten, europäischen Statistikämtern oder Peer-Review-Studien — markiert nach Sicherheit: <strong>Listenpreis</strong>, <strong>Offizielle Daten</strong> oder <strong>Studie / Marktschätzung</strong>.",
+  "s11_1_h": "11.1 Cloud-KI-Modelle & Unternehmenslizenzen",
+  "s11_2_h": "11.2 On-Premise-Hardware, Strom, CO₂ & Energieforschung",
+  "s11_cols1": [
+    "Anbieter",
+    "Referenzwerte in pricing.json",
+    "Sicherheit",
+    "Primärquelle (Geprüft 10. Dez. 2026)"
+  ],
+  "s11_cols2": [
+    "Bereich",
+    "Referenzwerte im Simulator",
+    "Sicherheit",
+    "Primärquelle"
+  ],
+  "s11_3_h": "11.3 Akademische Einordnung: Wann Schlägt Lokal Wirklich die Cloud?",
+  "s11_caveat_h": "Wichtige Abwägungen für Management & Wissenschaft",
+  "s11_caveat_p": "Ein lokaler Server kann über 3 Jahre 150.000–250.000 €+ gegenüber intensiver Cloud-KI einsparen — <strong>sofern drei reale Zielkonflikte berücksichtigt werden:</strong><br><br><strong>1. Office-Integration (UX):</strong> Ein großer Teil der Ersparnis entsteht durch den Ersatz von Sitzplatz-Abos wie Microsoft 365 Copilot (30 $/Nutzer/Mon.). Ein lokales Open-Weights-Modell läuft im eigenen Webportal (z. B. Open WebUI) und nicht nativ in Word, Excel, Outlook und Teams.<br><strong>2. Qualitätsabstand beim Spitzen-Reasoning:</strong> Open-Weights-Modelle (Llama, Qwen, Mistral auf 192 GB VRAM) erreichen bei 80–90 % der Routine-Triage, RAG und Entwürfe kommerzielles Niveau, doch proprietäre Spitzenmodelle bleiben bei den schwierigsten 10 % juristischer oder strategischer Analysen oft überlegen.<br><strong>3. Hochverfügbarkeit (Redundanz):</strong> Ein einzelner GPU-Server ist ein Single Point of Failure. Kritische 24/7-Umgebungen beschaffen oft <strong>zwei redundante Knoten</strong> (doppelter CapEx), was den Schnittpunkt um ~6–10 Monate nach hinten schiebt. Daher wählen viele Unternehmen eine <strong>Hybrid-Strategie</strong>: lokale Server für hohes Volumen & sensible Daten (HR/Recht) + Cloud-APIs nach Bedarf für Spitzen-Reasoning.",
+  "footer": "AI True-Cost Simulator v3.2.4 · Entwickelt für transparente, faktenbasierte KI-Entscheidungen. Alle Berechnungen laufen zu 100 % lokal in Ihrem Browser ohne externe Datenübertragung.",
+  "cert_vendor": "Listenpreis",
+  "cert_market": "Marktschätzung",
+  "cert_official": "Offizielle Daten",
+  "cert_academic": "Offiziell / Akademisch",
+  "cert_research": "Forschungsband",
+  "cert_fx": "Marktkurs",
+  "s10_formulas": [
+    "1. Manuelle Basis (€/Mon.) = (Monatsläufe × ManuelleMinuten / 60) × StundensatzEur",
+    "2. HITL-Prüfarbeit (€/Mon.) = (Monatsläufe × Prüf% × PrüfMinuten / 60) × StundensatzEur",
+    "3. Cloud-API (€/Mon.) = ((OhneCacheInM×In + CacheSchreibInM×In×{cwMult} + CacheLeseInM×Cache + OutM×Out) × LangCtx × EU) × Wechselkurs",
+    "4. Pro-Platz SaaS (€/Mon.) = ((Plätze × Gebühr) + Max(0, TokensM − AktivePlätze×LimitM) × Zusatzsatz) × Wechselkurs",
+    "5. Cloud-Plattform-Stack (Nur Cloud, 0 € Lokal) = Verwaltete RAG-Vektor-DB/Embeddings + Dokumenten-OCR + Cloud-Hosting/PrivateLink + Guardrails/Audit",
+    "6. On-Premise-Cluster (€/Mon.) = Knoten × (CapEx/48 + CapEx×Wart%/12 + Colo) + (Ø_kW × 730Std × TierPUE × €/kWh) + MLOps_FTE",
+    "7. Monatliche Barausgaben = LLM/Lizenzen/Cluster + Cloud-Plattform-Stack + IT-Betrieb (zzgl. Monat-0 Setup + Schulung + opt. GPU-CapEx)",
+    "8. Realisierter Monats-Nettowert = ((Manuelle Basis − HITL-Arbeit) × Anlauf% × Realisierung%) − Monatliche Barausgaben",
+    "9. CO₂-Fußabdruck (kg CO₂e/Mon.) = Gesamt_kWh × NetzCO2_g_pro_kWh / 1.000"
+  ],
+  "s11_rows1": [
+    [
+      "Google Gemini & Workspace",
+      "Gemini 3.5 Flash-Lite ($0,30/$2,50), 3.8 Flash ($1,50/$7,50 Standardtarif 1. Jan. 2027; Dez.-2026-Intro war $0,75/$3,75), Gemini 4 Argon ($4/$20, +10 % EU-Endpunkt); Workspace Business Standard ($14/Nutzer); Gemini Enterprise Standard ($30/Nutzer).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "Anthropic Claude",
+      "Haiku 5.5 ($0,10/$0,50 ≤100K Ctx), Sonnet 5.5 ($2/$10), Opus 5.5 ($4/$20), Fable 5.2 ($8/$40); Claude Team Standard ($20/Nutzer); Claude Enterprise ($20/Nutzer + API-Verbrauch).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "OpenAI API & ChatGPT",
+      "GPT-6 Luna ($0,10/$0,50), GPT-6.1 Terra ($1/$5), GPT-6.2 Sol ($2/$10), GPT-6.2 Astra ($8/$40); ChatGPT Business Standard ($20/Nutzer jährlich, $25 monatlich).",
+      "cert_vendor",
+      "badge-good"
+    ],
+    [
+      "Microsoft Copilot",
+      "Microsoft 365 Copilot Enterprise ($30/Nutzer/Mon.), Copilot Business ($21/Nutzer/Mon.), Copilot Studio ($200/Mon. je 25.000 Copilot Credits).",
+      "cert_vendor",
+      "badge-good"
+    ]
+  ],
+  "s11_rows2": [
+    [
+      "GPU-Server CapEx & Leistung",
+      "Kleinteam-Box (DGX Spark / Mac Studio 128GB = 7.500 €); KMU-Server (2× NVIDIA RTX PRO 6000 96GB = 44.000 € netto); Mittelstand (4× L40S = 105.000 €); Enterprise (8× H200 SXM = 365.000 €).",
+      "cert_market",
+      "badge-warn"
+    ],
+    [
+      "EU-Gewerbestrom",
+      "Simulatortarife: Belgien 0,24 €/kWh, EU-27 Ø 0,22 €/kWh, Deutschland 0,26 €/kWh, Frankreich 0,18 €/kWh (verankert in Eurostat Nicht-Haushalte nrg_pc_205 inkl. Netzentgelten).",
+      "cert_official",
+      "badge-info"
+    ],
+    [
+      "CO₂-Intensität Stromnetz",
+      "Belgien Ø 145 gCO₂e/kWh (Frankreich 55, EU-27 210, Deutschland 320, US 380).",
+      "cert_academic",
+      "badge-info"
+    ],
+    [
+      "KI-Inferenzenergie",
+      "Niedrig–Mittel–Hoch-Spannen auf Basis von Google Cloud (0,24 Wh), Epoch AI / OpenAI (~0,30–0,34 Wh), Jegham et al. (0,42–2,9 Wh) und ML.ENERGY H100/B200 Benchmarks.",
+      "cert_research",
+      "badge-warn"
+    ],
+    [
+      "Cloud-Plattform-Stack",
+      "Verwaltete RAG-Vektor-DB (180–750 €/Mon. + 0,10 €/1M In), Dokumenten-OCR (10–85 €/1k Läufe), App-Hosting & Private Link (75–450 €/Mon.), Guardrails & Audit (30–360 €/Mon. + 0,12 €/1M Tok). 0 € bei On-Premise.",
+      "cert_market",
+      "badge-warn"
+    ],
+    [
+      "USD / EUR Wechselkurs",
+      "1 USD = €{fx} (bearbeitbar unter Preise & JSON-Einstellungen).",
+      "cert_fx",
+      "badge-info",
+      "EZB / Marktkurs (10. Dez. 2026)"
+    ]
+  ]
+}
