@@ -767,11 +767,37 @@
         document.getElementById("btnExportScenario").addEventListener("click", exportScenarioReport);
         document.getElementById("fileLoadScenario").addEventListener("change", loadScenarioJson);
 
+        let selfTestLoadPromise = null;
+        function loadSelfTestScript() {
+            if (window.SimulatorSelfTest) return Promise.resolve();
+            if (selfTestLoadPromise) return selfTestLoadPromise;
+            selfTestLoadPromise = new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.src = "js/selftest.js";
+                script.onload = resolve;
+                script.onerror = () => {
+                    selfTestLoadPromise = null;
+                    reject(new Error("Failed to load js/selftest.js"));
+                };
+                document.head.appendChild(script);
+            });
+            return selfTestLoadPromise;
+        }
+
         const btnTests = document.getElementById("btnRunSelfTests");
         if (btnTests) {
-            btnTests.addEventListener("click", () => {
-                closeSettingsDrawer();
-                if (window.SimulatorSelfTest) window.SimulatorSelfTest.run({ showModal: true });
+            btnTests.addEventListener("click", async () => {
+                btnTests.disabled = true;
+                try {
+                    await loadSelfTestScript();
+                    closeSettingsDrawer();
+                    if (window.SimulatorSelfTest) window.SimulatorSelfTest.run({ showModal: true });
+                } catch (err) {
+                    console.error(err);
+                    showToast("Failed to load self-test suite.");
+                } finally {
+                    btnTests.disabled = false;
+                }
             });
         }
     }

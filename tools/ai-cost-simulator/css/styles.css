@@ -2439,3 +2439,168 @@ html[dir="rtl"] {
     border-left: 1px solid var(--border-subtle);
     border-right: 3px solid var(--border-strong);
 }
+
+
+/* ==========================================================================
+   Mobile & Narrow-Viewport Overrides (Desktop & A4 Print untouched)
+   ========================================================================== */
+@media screen and (max-width: 1080px) {
+    /* Stop wide children (e.g., min-width SVG charts & tables) from blowing out
+       single-column CSS Grid tracks beyond the viewport width */
+    .workspace-grid,
+    .cf-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+        .workspace-grid > *,
+        .cf-layout > *,
+        .dashboard-col,
+        .cf-controls,
+        .cf-results {
+            min-width: 0;
+            max-width: 100%;
+        }
+}
+
+@media screen and (max-width: 720px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+        /* Tighten outer spacing on phones (including ?embed=1 mode) */
+        .header-inner,
+        html[data-embed="1"] .header-inner {
+            padding: 0.65rem 0.75rem;
+            justify-content: flex-start;
+        }
+
+        .app-main,
+        html[data-embed="1"] .app-main {
+            padding: 0.85rem 0.75rem 2rem;
+        }
+
+    /* 1. Stack the 6 top navigation tabs vertically */
+    .nav-inner {
+        padding: 0.5rem 0.75rem 0.65rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.45rem;
+    }
+
+    .tab-list {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        overflow-x: visible;
+        width: 100%;
+        gap: 0.2rem;
+    }
+
+    .tab-btn {
+        width: 100%;
+        text-align: start;
+        white-space: normal;
+        padding: 0.58rem 0.78rem;
+        font-size: 0.88rem;
+        border-radius: var(--radius-sm);
+        border-bottom: none;
+        border-inline-start: 3px solid transparent;
+    }
+
+        .tab-btn.active {
+            background: var(--accent-primary-soft);
+            border-bottom-color: transparent;
+            border-inline-start-color: var(--accent-primary);
+        }
+
+    .pricing-stamp {
+        padding: 0.2rem 0.15rem 0;
+        font-size: 0.78rem;
+        flex-wrap: wrap;
+    }
+
+    /* 2 & 3. Keep all cards, process items, KPIs, and panels within viewport */
+    .tab-panel,
+    .card,
+    .kpi-card,
+    .process-card,
+    .enterprise-strip,
+    .sc-bar,
+    .sc-slot-card,
+    .sc-verdict-card,
+    .doc-toolbar,
+    .doc-sheet {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .process-head-left {
+        width: 100%;
+        min-width: 0;
+        align-items: flex-start;
+    }
+
+        .process-head-left > div {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+    .process-toggle {
+        margin-top: 0.2rem;
+    }
+
+    .process-name,
+    .process-meta-line,
+    .process-desc,
+    .kpi-sub,
+    .insight-item,
+    .card-title,
+    .card-subtitle {
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+
+    .process-head-right {
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 0;
+        padding-inline-start: 1.85rem;
+    }
+
+    /* Prevent KPI badges from clipping on narrow phones */
+    .kpi-eyebrow {
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    .kpi-value {
+        font-size: 1.42rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* Confine horizontal scrolling strictly to wide charts, tables & settings */
+    .chart-wrap,
+    .table-wrap,
+    .formula-box,
+    .settings-panels {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .doc-title {
+        font-size: 1.32rem;
+    }
+
+    .preset-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .process-toolbar {
+        align-items: flex-start;
+    }
+}
